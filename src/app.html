@@ -494,17 +494,17 @@ body.board .x{width:52px;height:52px;font-size:1.6rem;top:18px;left:18px}
 .hb2{background:rgba(255,255,255,.88);border-radius:14px;padding:4px 10px;font-weight:800;color:#1f2a44;box-shadow:0 4px 10px rgba(0,0,0,.1)}.hb2 .fe{width:1.2em;height:1.2em}
 .qcard{background:#fff;border-radius:20px;box-shadow:0 8px 22px rgba(27,42,74,.12);padding:6px 12px;margin:10px 0}
 /* quiz stage */
-.stage{position:relative;height:clamp(200px,30vh,250px);border-radius:24px;overflow:hidden;margin:6px 0}
+.stage{position:relative;height:clamp(170px,24vh,230px);border-radius:24px;overflow:hidden;margin:6px 0}
 .stage .lights{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 40% 70% at 50% 100%,rgba(255,240,170,.55),transparent 70%);pointer-events:none}
 .stg-st{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12px}
 .stg-st .av{width:150px;height:150px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
 .stg-nm{background:rgba(255,255,255,.95);color:#1f2a44;font-weight:800;font-size:1.5rem;border-radius:16px;padding:2px 18px;margin-top:-6px}
 .qring{position:absolute;top:12px;left:12px;width:70px;height:70px;z-index:3}.qring svg{width:100%;height:100%;transform:rotate(-90deg)}.qring b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.5rem;font-weight:800}
 .ktiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
-.kt2{min-height:76px;border-radius:18px;color:#fff;font-weight:800;font-size:clamp(1.1rem,3.8vw,1.6rem);display:flex;align-items:center;gap:10px;padding:10px 14px;text-align:right;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:opacity .3s;unicode-bidi:plaintext}
+.kt2{min-height:76px;border-radius:18px;color:#fff;font-weight:800;font-size:clamp(1.1rem,3.8vw,1.6rem);display:flex;align-items:center;gap:10px;padding:10px 14px;text-align:right;box-shadow:0 6px 0 rgba(0,0,0,.18);unicode-bidi:plaintext}
 .kt2 span{font-size:1.4rem;opacity:.85}.kt2:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .kt2.win{outline:5px solid #fff;box-shadow:0 0 0 9px #22b573,0 10px 24px rgba(0,0,0,.25);transform:scale(1.03)}.kt2.dim{opacity:.3}
-body.board .stage{height:46vh}body.board .stg-st .av{width:min(30vh,240px);height:min(30vh,240px)}body.board .stg-nm{font-size:2.6rem}body.board .kt2{min-height:16vh;font-size:clamp(1.6rem,3.4vw,3rem)}
+body.board .stage{height:34vh}body.board .stg-st .av{width:min(30vh,240px);height:min(30vh,240px)}body.board .stg-nm{font-size:2.6rem}body.board .kt2{min-height:16vh;font-size:clamp(1.6rem,3.4vw,3rem)}
 /* race */
 .rscene{position:relative;height:clamp(240px,46vh,520px);border-radius:24px;overflow:hidden;margin:6px 0}
 .rscene .fin{position:absolute;left:3%;top:4%;bottom:12%;width:16px;background:repeating-linear-gradient(0deg,#1f2a44 0 12px,#fff 12px 24px);border-radius:4px;box-shadow:0 0 0 3px rgba(255,255,255,.6);z-index:1}
@@ -875,10 +875,6 @@ body.board .rscene.rsm{height:34vh}
 /* live animated emoji + game music button */
 .emol{display:inline-block;width:1.5em;height:1.5em;vertical-align:middle;flex:none}
 .emol svg{display:block}
-.mbtn2{position:absolute;top:16px;left:180px;z-index:5;height:38px;min-width:42px;border-radius:12px;background:#eef1f8;font-size:1.2rem;display:grid;place-items:center;padding:0 10px;transition:.2s}
-.mbtn2.off{opacity:.6}
-#ov .sheet>.mbtn2{position:absolute}
-body.board .mbtn2{display:none}
 
 /* ---------- tug of war v2: team boards ---------- */
 .tside{position:relative;overflow:hidden;border:0;border-radius:26px;padding:10px 10px 12px;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 30%,#fff) 0%,#fff 46%,color-mix(in srgb,var(--c) 10%,#fff) 100%);
@@ -1227,7 +1223,7 @@ const SFX = {
   bad(){ if(play("bad",.7)) return; SFX.neg(); },
   click(){ if(play("click",.6)) return; SFX.tick(); },
   pull(){ if(play("pull",.9)) return; SFX.whoosh(); },
-  win(){ Music.duck(4); if(play("win",.9)) { setTimeout(()=>play("fanfare",.7),900); return; } SFX.level(); },
+  win(){ if(play("win",.9)) { setTimeout(()=>play("fanfare",.7),900); return; } SFX.level(); },
   lose(){ if(play("lose",.6)) return; SFX.neg(); },
   flip(){ if(play("flip",.8)) return; SFX.tick(); },
   chips(){ if(play("chips",.8)) return; play("coin")||SFX.pos(); },
@@ -1238,19 +1234,6 @@ const SFX = {
   shake(){ if(play("shake",.7)) return; SFX.tick(); },
   swoosh(){ if(play("swoosh",.7)) return; SFX.whoosh(); }
 };
-/* ---------- game music: a light CC0 loop under the games (🎵 button to mute) ---------- */
-const Music={ buf:null, src:null, gain:null, loading:false, on:false,
-  wanted(){ return S.sound && lsGet("saqr.music")!=="0"; },
-  load(){ const a=ac(); if(!a||this.buf||this.loading) return; this.loading=true;
-    fetch("sfx/music.mp3").then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>a.decodeAudioData(b,ok,no))).then(b=>{ this.buf=b; if(this.on) this._play(); }).catch(()=>{}); },
-  _play(){ const a=ac(); if(!a||!this.buf||this.src) return; const s=a.createBufferSource(), g=a.createGain(); s.buffer=this.buf; s.loop=true; s.loopStart=.03; s.loopEnd=this.buf.duration-.06;
-    g.gain.value=0; s.connect(g).connect(a.destination); s.start(); g.gain.linearRampToValueAtTime(.2,a.currentTime+1.2); this.src=s; this.gain=g; },
-  start(){ this.on=true; if(!this.wanted()) return; this.load(); this._play(); },
-  stop(){ this.on=false; const a=AC, s=this.src, g=this.gain; this.src=null; if(!s||!a) return; try{ g.gain.cancelScheduledValues(a.currentTime); g.gain.setValueAtTime(g.gain.value,a.currentTime); g.gain.linearRampToValueAtTime(0,a.currentTime+.5); s.stop(a.currentTime+.55); }catch(e){} },
-  duck(sec){ const a=AC, g=this.gain; if(!a||!g) return; try{ g.gain.cancelScheduledValues(a.currentTime); g.gain.setValueAtTime(g.gain.value,a.currentTime); g.gain.linearRampToValueAtTime(.04,a.currentTime+.2); g.gain.linearRampToValueAtTime(.2,a.currentTime+sec); }catch(e){} },
-  toggle(){ const off=lsGet("saqr.music")==="0"; lsSet("saqr.music",off?"1":"0"); if(off){ this.start(); } else { const was=this.on; this.stop(); this.on=was; } return off; }
-};
-
 /* ---------- confetti ---------- */
 const cv = document.getElementById("fx"), cx = cv.getContext("2d"); let parts=[], raf=null;
 function sizeCv(){ cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0) }
@@ -1339,19 +1322,15 @@ function refreshCard(id){ const s=stu(id), el=document.querySelector(`.card[data
 /* ---------- modal helpers ---------- */
 const BOARDABLE=/id="(spT|qzAv|rcQ|rf0|tTxt|nFace|spAv|agrid|rwAv|luAv|cgame|wheel|cdown|rwL|ceL|cgGo|rcGo|tugA|tgGo|eggB|chB|memG|mgGo|jepB|jpGo|wdS|wdGo|lbPod)"|class="groups"/;
 function openSheet(html, onClose){ $("#toast").classList.remove("show"); const pf=$("#ov")._close; if(pf && $("#ov").classList.contains("show")){ const ct=(document.querySelector(".tb.on")||{dataset:{}}).dataset.tab; $("#ov")._close=null; try{ pf(); }catch(e){} if(ct) setTab(ct); } $("#sheet").innerHTML = `<button class="x" onclick="closeSheet()">✕</button>` + (BOARDABLE.test(html)&&!BOARD?`<button class="bbtn" onclick="setBoard(true)">${icon("tv")} السبورة</button>`:"") + html; const was=$("#ov").classList.contains("show"); SHEET_TOKEN++; $("#ov").classList.add("show"); $("#ov")._close=onClose;
-  if(GAMEUI.test(html)){ Music.start(); const mb=document.createElement("button"); mb.className="mbtn2"+(Music.wanted()?"":" off"); mb.title="الموسيقى"; mb.innerHTML=Music.wanted()?"🎵":"🔇";
-    mb.onclick=()=>{ const on=Music.toggle(); mb.innerHTML=on?"🎵":"🔇"; mb.classList.toggle("off",!on); }; if(!$("#sheet .bbtn")) mb.style.left="64px"; $("#sheet").appendChild(mb); }
-  else Music.stop();
   setTimeout(()=>hydrateEmo($("#sheet")),30);
   gsap.killTweensOf("#sheet"); gsap.set("#ov",{opacity:1});
   if(NAVDIR!==null || !was){ const d=NAVDIR||0; NAVDIR=null; NAVANIM=true; $("#sheet").scrollTop=0;      // page change: slide in from the side of the tapped tab
     gsap.fromTo("#sheet",{x:d*48,opacity:0},{x:0,opacity:1,duration:.32,ease:"power3.out",clearProps:"transform",onComplete:()=>{ NAVANIM=false; }}); }
   else { NAVANIM=false; $("#sheet").scrollTop=0; gsap.fromTo("#sheet",{opacity:.4},{opacity:1,duration:.18,ease:"power1.out"}); } }
 let NAVDIR=null, NAVANIM=false, SHEET_TOKEN=0;
-const GAMEUI=/class="(gprev|cgame|tugscene|rscene|stage|wheelbox|eggscene|trs|memhud|jteams|jcard|wscene|podium|cend|tsplit|chpick)[ "]/;
 // redraw in place (same page): stop the small fade, but never cut a page transition
 function sheetStill(){ if(NAVANIM) return; gsap.killTweensOf("#sheet"); gsap.set("#sheet",{x:0,y:0,opacity:1}); }
-function closeSheet(){ setTab("home"); Music.stop(); const f=$("#ov")._close; $("#ov")._close=null; if(f) f();
+function closeSheet(){ setTab("home"); const f=$("#ov")._close; $("#ov")._close=null; if(f) f();
   if(!$("#ov").classList.contains("show")) return;
   const tok=SHEET_TOKEN, d=NAVDIR!==null?NAVDIR:0; NAVDIR=null; NAVANIM=false; gsap.killTweensOf("#sheet");
   gsap.to("#sheet",{x:-d*48,opacity:0,duration:.22,ease:"power2.in",onComplete:()=>{ if(tok!==SHEET_TOKEN) return; $("#ov").classList.remove("show"); gsap.set("#sheet",{x:0,opacity:1}); }});
@@ -2070,7 +2049,6 @@ function openAbout(){
       <li>إيموجي متحركة: Noto Emoji Animation من Google — رخصة CC BY 4.0</li>
       <li>إيموجي: Fluent Emoji من Microsoft — رخصة MIT</li>
       <li>أصوات الألعاب: Kenney.nl — رخصة CC0، و Juhani Junkala — رخصة CC0</li>
-      <li>موسيقى الألعاب: «Happy Clappy Loop» لـ OwlishMedia — رخصة CC0</li>
       <li>حركات الاحتفال: LottieFiles، والخط: Baloo Bhaijaan 2 — رخصة OFL</li></ul></div>`, ()=>setTab("home")); }
 function openSettings(){
   const cloud=MODE==="cloud"&&USER, nm=cloud?(USER.displayName||USER.email||"معلم"):"وضع التجربة";
@@ -2310,12 +2288,12 @@ function nextQ(){
 const qHTML=q=>(q.math?`<div class="qbig">${esc(q.q)}</div>`:`<div class="qtext">${esc(q.q)}</div>`)+(q.ch?`<div class="opts">${q.ch.map((o,i)=>`<div class="opt" ${o===q.a?"data-ok":""}><i>${"أبجد"[i]}</i>${esc(o)}</div>`).join("")}</div>`:"");
 const qCard=q=>q.oral?`<div class="oralq">${emo("🗣")}<div><b>اسأل سؤالك شفهياً</b><small>أي مادة، أي سؤال — وبعدين حدّد مين جاوب صح 👇</small></div></div>`:(q.math?`<div class="qbig">${esc(q.q)}</div>`:`<div class="qtext">${esc(q.q)}</div>`);
 const markOk=()=>document.querySelectorAll(".opt[data-ok]").forEach(o=>o.classList.add("ok"));
-function srcPicker(){ migrateQs(); const B=S.banks||[];
+function srcPicker(bankOnly){ migrateQs(); const B=S.banks||[];
   if(!srcInit){ srcInit=true; if(hasBankQs()) GSET.src="bank"; }
   if(GSET.src==="bank"&&!hasBankQs()) GSET.src="oral";
   if(GSET.src==="bank"&&!B.find(x=>x.id===GSET.bank)) GSET.bank=B[0]&&B[0].id;
   const b=B.find(x=>x.id===GSET.bank), u=b&&b.units.find(x=>x.id===GSET.unit);
-  return `<div class="seg2"><button data-src="oral" class="${GSET.src==="oral"?"on":""}">🎤 أسئلة المعلم</button><button data-src="bank" class="${GSET.src==="bank"?"on":""}">📚 بنك الأسئلة (${B.reduce((a,x)=>a+bankCount(x),0)})</button></div>
+  return `${bankOnly?"":`<div class="seg2"><button data-src="oral" class="${GSET.src==="oral"?"on":""}">🎤 أسئلة المعلم</button><button data-src="bank" class="${GSET.src==="bank"?"on":""}">📚 بنك الأسئلة (${B.reduce((a,x)=>a+bankCount(x),0)})</button></div>`}
   ${GSET.src==="bank"&&b?`<select class="bsel" id="gsB">${B.map(x=>`<option value="${x.id}" ${x.id===b.id?"selected":""}>${esc(x.title)}${bankLabel(x)&&!x.title.includes(x.subject||"#")?" — "+esc(bankLabel(x)):""} (${bankCount(x)})</option>`).join("")}</select>
     <div class="row" style="gap:6px"><select class="bsel" id="gsU" style="flex:1"><option value="*">كل الوحدات</option>${b.units.map(x=>`<option value="${x.id}" ${x.id===GSET.unit?"selected":""}>${esc(x.name)} (${unitCount(x)})</option>`).join("")}</select>
     <select class="bsel" id="gsL" style="flex:1"><option value="*">كل الدروس</option>${(u?u.lessons:[]).map(x=>`<option value="${x.id}" ${x.id===GSET.lesson?"selected":""}>${esc(x.name)} (${x.qs.length})</option>`).join("")}</select></div>`:""}`; }
@@ -2371,7 +2349,7 @@ function openGames(){
     ["memory","🃏","صقر الذاكرة","اقلب كارتين وطابقهم — فريقين بيتنافسوا مين ذاكرته أقوى!","#7b5cd6","#4b37a8"],
     ["jep","🧱","لوحة التحدي","فئات ونقاط ١٠٠–٥٠٠ زي برامج المسابقات — والصقر الذهبي بيضاعف!","#e0609a","#7b2a8f"],
     ["word","🔤","رتّب الحروف","حروف الكلمة متلخبطة على رمل الصحرا — مين يرتّبها الأول؟ عربي وإنجليزي","#f5b301","#c76a00"],
-    ["quiz","🎯","سؤال الصقر","الصقر يختار طالب وسط تشويق، وسؤال بعدّاد وقت واختيارات ملونة","#3d5bd9","#26318f"],
+    ["quiz","🎯","سؤال الصقر","الصقر يختار طالب وسط تشويق، وسؤال اختيار من متعدد بعدّاد وقت — الطالب يختار والدرجة تتسجل","#3d5bd9","#26318f"],
     ["bank","📚","بنوك الأسئلة",`أسئلة أي مادة بالوحدات والدروس (${(S.banks||[]).reduce((a,x)=>a+bankCount(x),0)} سؤال)`,"#5b6b8c","#27407a"]];
   openSheet(`<h2>🎮 الألعاب التعليمية</h2><p class="hint">ألعاب لأي مادة — اسأل شفهياً أو من بنك الأسئلة، واعرضها على السبورة (📺). النقاط بتتسجّل تلقائياً 🦅</p>
     <div class="gcards2">${G.map(([k,e,t,d,c1,c2])=>`<button class="gc2" data-g="${k}" style="--c1:${c1};--c2:${c2}"><span class="gsky">${k==="bank"?"":sceneSVG({night:k==="quiz"||k==="memory"||k==="jep"})}</span><span class="gface">${GLIVE[k]?emoL(GLIVE[k]):emo(e)}</span><span class="gtxt"><b>${t}</b><small>${d}</small></span></button>`).join("")}</div>`, ()=>setTab("home"));
@@ -2385,22 +2363,29 @@ function quizGame(){
   let last=null, cur=null, q=null, done=false, asked=0, right=0, tid=null, sec=20, left=sec;
   const C=2*Math.PI*30;
   const stop=()=>{ clearInterval(tid); tid=null; };
-  const pickNew=()=>{ let pool=here.filter(s=>s.id!==last); if(!pool.length) pool=here; cur=pool[rnd(0,pool.length-1)]; last=cur.id; q=withChoices(nextQ()); done=false; left=sec; };
-  const draw=(intro)=>{ openSheet(`<h2>🎯 سؤال الصقر</h2>${srcPicker()}
+  // سؤال الصقر is always multiple choice from the question bank
+  if(!hasBankQs()){ openSheet(`<h2>🎯 سؤال الصقر</h2><div class="gprev">${sceneSVG({night:true})}<div class="gprev-f"><span>${falconSVG({level:2,mood:"happy"})}</span></div></div>
+      <div class="empty"><b>سؤال الصقر اختيار من متعدد</b><br>محتاج أسئلة في بنك الأسئلة الأول — والطالب يختار الإجابة بنفسه</div>
+      <div class="row" style="justify-content:center;gap:8px"><button class="btn pri big" id="qzBank">📚 بنك الأسئلة</button><button class="btn vio big" id="qzAI">✨ صقر بيجهزلك الأسئلة</button></div>`, ()=>setTab("home"));
+    sheetStill(); $("#qzBank").onclick=()=>openBanks(); $("#qzAI").onclick=()=>openAIGen(); return; }
+  GSET.src="bank";
+  const mcQ=()=>{ for(let i=0;i<30;i++){ const x=withChoices(nextQ()); if(x.ch&&x.ch.length>1) return x; } return null; };
+  const pickNew=()=>{ let pool=here.filter(s=>s.id!==last); if(!pool.length) pool=here; cur=pool[rnd(0,pool.length-1)]; last=cur.id; q=mcQ(); done=false; left=sec; };
+  const draw=(intro)=>{ if(!q){ stop(); openSheet(`<h2>🎯 سؤال الصقر</h2>${srcPicker(true)}<div class="empty">الأسئلة اللي هنا مش كفاية نعمل منها اختيارات 🤔<br>ضيف أسئلة أكتر أو اختار وحدة/درس تاني</div>`, stop); sheetStill(); bindSrc(()=>{ q=mcQ(); if(q) roll(); else draw(); }); return; }
+    openSheet(`<h2>🎯 سؤال الصقر</h2>${srcPicker(true)}
     <div class="seg2"><span style="align-self:center;font-weight:700">النقاط:</span>${[1,2,3].map(v=>`<button data-pts="${v}" class="${GSET.pts===v?"on":""}">${v}</button>`).join("")}<span style="align-self:center;font-weight:700;margin-inline-start:8px">الوقت:</span>${[10,20,30].map(v=>`<button data-sec="${v}" class="${sec===v?"on":""}">${v}ث</button>`).join("")}</div>
     <div class="stage"><span class="lights"></span>${sceneSVG({night:true})}
       <div class="stg-st"><div class="av" id="qzAv">${avatar(cur,"idle")}</div><div class="stg-nm" id="qzNm">${esc(cur.name)}</div></div>
       <div class="qring"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" stroke="rgba(255,255,255,.25)" stroke-width="7" fill="none"/><circle id="qzArc" cx="35" cy="35" r="30" stroke="#ffd84d" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${C}"/></svg><b id="qzT">${left}</b></div></div>
     <div class="qcard" id="qzQ">${qCard(q)}</div>
-    ${q.ch?`<div class="ktiles">${q.ch.map((o,i)=>`<button class="kt2" data-o="${esc(o)}" style="background:${KCOL[i].c}"><span>${KCOL[i].s}</span>${esc(o)}</button>`).join("")}</div>`
-      :`<div class="qans" id="qzA"></div><div class="tbtns"><button style="background:#22b573" id="qzOk">✅ صح</button><button style="background:#e8384f" id="qzNo">❌ غلط</button></div>${q.oral?"":`<div class="row" style="justify-content:center;margin-top:8px"><button class="btn vio" id="qzShow">👀 الإجابة</button></div>`}`}
+    <div class="ktiles">${q.ch.map((o,i)=>`<button class="kt2" data-o="${esc(o)}" style="background:${KCOL[i].c}"><span>${KCOL[i].s}</span>${esc(o)}</button>`).join("")}</div>
     <div class="row" style="justify-content:space-between;margin-top:10px"><button class="btn" id="qzSkip">🔄 طالب تاني</button><span class="hint" style="margin:0">صح ${right} من ${asked}</span></div>`, stop);
     sheetStill();
-    bindSrc(()=>{ q=withChoices(nextQ()); done=false; left=sec; draw(); run(); });
+    bindSrc(()=>{ q=mcQ(); done=false; left=sec; draw(); if(q) run(); });
     document.querySelectorAll("[data-pts]").forEach(b=>b.onclick=()=>{ GSET.pts=+b.dataset.pts; draw(); run(); });
     document.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>{ sec=+b.dataset.sec; left=sec; draw(); run(); });
     $("#qzSkip").onclick=()=>{ stop(); roll(); };
-    gsap.from(".kt2",{y:40,opacity:0,stagger:.08,duration:.45,ease:"back.out(1.8)",delay:intro?.6:0});
+    gsap.fromTo(".kt2",{y:40,opacity:0},{y:0,opacity:1,stagger:.08,duration:.45,ease:"back.out(1.8)",delay:intro?.6:0,clearProps:"opacity,transform"});
     const finish=(ok,btn)=>{ if(done) return; done=true; stop(); asked++;
       document.querySelectorAll(".kt2").forEach(t=>{ if(t.dataset.o===q.a) t.classList.add("win"); else t.classList.add("dim"); });
       react(ok,btn||$("#qzAv"));
@@ -2410,8 +2395,6 @@ function quizGame(){
       else { SFX.bad(); $("#qzAv").innerHTML=avatar(cur,"sad"); if(btn) gsap.fromTo(btn,{x:-10},{x:0,duration:.5,ease:"elastic.out(1,.3)"}); const a=$("#qzA"); if(a) a.textContent=q.a; }
       setTimeout(()=>{ if(stillOpen("qzAv")) roll(); },ok?1900:2400); };
     document.querySelectorAll(".kt2").forEach(b=>b.onclick=()=>finish(b.dataset.o===q.a,b));
-    if($("#qzOk")) $("#qzOk").onclick=()=>finish(true); if($("#qzNo")) $("#qzNo").onclick=()=>finish(false);
-    if($("#qzShow")) $("#qzShow").onclick=()=>{ $("#qzA").textContent=q.a; SFX.pick(); };
   };
   const run=()=>{ stop(); tid=setInterval(()=>{ if(!stillOpen("qzT")){ stop(); return; } left--; $("#qzT").textContent=Math.max(0,left); $("#qzArc").style.strokeDashoffset=C*(1-left/sec);
       if(left<=5&&left>0) SFX.tick(); if(left<=0){ stop(); SFX.alarm(); document.querySelectorAll(".kt2").forEach(t=>t.dataset.o===q.a?t.classList.add("win"):t.classList.add("dim")); const a=$("#qzA"); if(a) a.textContent=q.a; done=true; asked++; setTimeout(()=>{ if(stillOpen("qzAv")) roll(); },2400); } },1000); };
