@@ -922,6 +922,7 @@ body.board .tsfal{width:80px;height:80px}body.board .tsw{height:56px;min-width:5
 .rturn .emol{width:42px;height:42px}
 .wemo{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:4;pointer-events:none}.wemo .emol{width:clamp(64px,10vh,110px);height:clamp(64px,10vh,110px)}
 .wemo.wside{justify-content:space-between;padding:0 8%;top:18%}
+.credits{line-height:2;color:#46506a;font-weight:600;padding-inline-start:20px}
 </style>
 </head>
 <body>
@@ -2080,6 +2081,14 @@ function setZoom(on){ lsSet("saqr.zoom",on?"1":"0"); document.documentElement.cl
 // iOS Safari ignores user-scalable=no for pinch: block the gesture too while zoom is off
 ["gesturestart","gesturechange"].forEach(ev=>document.addEventListener(ev,e=>{ if(!zoomOn()) e.preventDefault(); },{passive:false}));
 let lastTouchEnd=0; document.addEventListener("touchend",e=>{ const n=Date.now(); if(!zoomOn() && n-lastTouchEnd<300 && !e.target.closest("input,textarea,select")) e.preventDefault(); lastTouchEnd=n; },{passive:false});
+function openAbout(){
+  openSheet(`<h2>🦅 عن صقر</h2><p style="font-size:1.1rem">صقر — إدارة الفصل بروح الصقور، من تصميم أ. محمد رجب.</p>
+    <div class="rsec"><h3>🎨 حقوق الرسومات والأصوات</h3><ul class="credits">
+      <li>إيموجي متحركة: Noto Emoji Animation من Google — رخصة CC BY 4.0</li>
+      <li>إيموجي: Fluent Emoji من Microsoft — رخصة MIT</li>
+      <li>أصوات الألعاب: Kenney.nl — رخصة CC0، و Juhani Junkala — رخصة CC0</li>
+      <li>موسيقى الألعاب: «Happy Clappy Loop» لـ OwlishMedia — رخصة CC0</li>
+      <li>حركات الاحتفال: LottieFiles، والخط: Baloo Bhaijaan 2 — رخصة OFL</li></ul></div>`, ()=>setTab("home")); }
 function openSettings(){
   const cloud=MODE==="cloud"&&USER, nm=cloud?(USER.displayName||USER.email||"معلم"):"وضع التجربة";
   const row=(k,ic,c,t,sub,extra="")=>`<button class="srow" data-s="${k}"><span class="sb" style="background:${c}">${icon(ic)}</span><span class="grow">${t}${sub?`<small>${sub}</small>`:""}</span>${extra||'<span class="chev">‹</span>'}</button>`;
@@ -2121,7 +2130,7 @@ function openSettings(){
     else if(k==="sound"){ S.sound=!S.sound; save(); if(S.sound) SFX.pos(); openSettings(); }
     else if(k==="zoom"){ setZoom(!zoomOn()); openSettings(); toast(zoomOn()?"🔍 التكبير اتفتح":"🔒 التكبير اتقفل"); }
     else if(k==="ai") openAIKey(); else if(k==="dev") contactDev(); else if(k==="school") openSchool();
-    else if(k==="about") toast("🦅 صقر — إدارة الفصل بروح الصقور، من تصميم أ. محمد رجب"); });
+    else if(k==="about") openAbout(); });
 }
 function cloudOnly(fn){ if(MODE==="cloud") fn(); else toast("سجّل دخول عشان كل طالب ياخد كود 🔑"); }
 
