@@ -2,7 +2,9 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" id="vp" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<script>/* التكبير مقفول افتراضياً (ضغطتين بالغلط بتكبّر الشاشة) — بيتفتح من الإعدادات */
+try{ if(localStorage.getItem("saqr.zoom")==="1"){ document.getElementById("vp").content="width=device-width, initial-scale=1, viewport-fit=cover"; document.documentElement.classList.add("zoomok"); } }catch(e){}</script>
 <meta name="theme-color" content="#1b2a4a">
 <title>صقر – إدارة الفصل</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -833,6 +835,48 @@ body.board .wscene{min-height:72vh}
 @media(min-width:900px){#ov .sheet{padding:24px 24px 36px}#ov .sheet h2{font-size:1.75rem}}
 #ov{transition:none}#ov .sheet{will-change:transform,opacity}
 body.board #ov .sheet{padding:24px 4vw 30px}
+
+/* ---------- no accidental zoom (double tap / pinch) unless enabled in settings ---------- */
+html:not(.zoomok),html:not(.zoomok) body{touch-action:pan-x pan-y}
+html:not(.zoomok) button,html:not(.zoomok) a,html:not(.zoomok) .card,html:not(.zoomok) input,html:not(.zoomok) select,html:not(.zoomok) textarea{touch-action:manipulation}
+
+/* cloud catch: the question sits in its own band at the top, the clouds fly below it — never covered */
+.cgame{display:flex;flex-direction:column;height:clamp(460px,72vh,820px)}
+.ctop{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 12px 4px}
+.ctop .ghud{position:static;align-self:stretch;padding:0}
+.ctop .cq{position:static;transform:none;max-width:min(96%,900px);font-size:clamp(1.25rem,4vw,2.2rem);line-height:1.55;padding:10px 22px}
+.ctop .cq.long{font-size:clamp(1.05rem,3vw,1.7rem)}.ctop .cq.xlong{font-size:clamp(.95rem,2.4vw,1.35rem)}
+.csky{position:relative;flex:1;min-height:230px;z-index:2}
+.cgame .cbird{right:auto;left:50%;margin-left:calc(clamp(70px,12vh,120px) / -2);bottom:2%;width:clamp(70px,12vh,120px);height:clamp(70px,12vh,120px)}
+body.board .cgame{height:84vh}
+
+/* tug of war: split screen, same question for both teams */
+.tugscene.tsmall{height:clamp(170px,26vh,300px)}
+.tsplit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.tside{border-radius:22px;padding:10px;background:#fff;border:4px solid var(--c);box-shadow:0 8px 20px rgba(27,42,74,.10);display:flex;flex-direction:column;gap:8px;transition:opacity .3s,filter .3s,transform .3s}
+.tsh{display:flex;justify-content:space-between;align-items:center;background:var(--c);color:#fff;border-radius:14px;padding:6px 12px;font-weight:800;font-size:clamp(.95rem,2.2vw,1.3rem)}
+.tsh b{background:rgba(255,255,255,.28);border-radius:10px;padding:0 10px}
+.tside .tsq{margin:2px 0;font-size:clamp(1.05rem,2.4vw,1.8rem);line-height:1.5}.tside .qbig.tsq{font-size:clamp(1.8rem,5vw,3.4rem)}
+.tsopts{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:900px){.tsopts{grid-template-columns:1fr 1fr}}
+.tso{display:flex;align-items:center;gap:8px;min-height:60px;padding:8px 12px;border-radius:16px;background:#f6f8fd;border:3px solid #e3e8f3;font-weight:800;font-size:clamp(1rem,2.2vw,1.6rem);text-align:right;box-shadow:0 4px 0 #e3e8f3;unicode-bidi:plaintext;transition:transform .1s}
+.tso i{font-style:normal;width:30px;height:30px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;flex:none;font-size:1rem}
+.tso:active{transform:translateY(3px);box-shadow:0 1px 0 #e3e8f3}
+.tso.ok{background:#e8faf1;border-color:var(--pos);box-shadow:0 4px 0 #9fe3c2}.tso.ok i{background:var(--pos)}
+.tso.no{background:#fff0f0;border-color:var(--neg);box-shadow:0 4px 0 #ffb8b8}.tso.no i{background:var(--neg)}
+.tso.dim{opacity:.45}
+.tside.out{opacity:.7;filter:grayscale(.5)}.tside.win{transform:scale(1.02);box-shadow:0 0 0 6px rgba(34,181,115,.35),0 12px 28px rgba(27,42,74,.15)}.tside.lose{opacity:.6}
+.tsmsg{text-align:center;font-weight:800;min-height:1.4em;font-size:clamp(.95rem,2vw,1.3rem)}
+body.board .tugscene.tsmall{height:24vh}body.board .tso{min-height:12vh;font-size:clamp(1.4rem,2.6vw,2.4rem)}body.board .tside .tsq{font-size:clamp(1.4rem,2.8vw,2.6rem)}
+
+.rturn{display:flex;align-items:center;gap:10px;background:var(--c);color:#fff;border-radius:18px;padding:6px 14px;font-weight:800;font-size:clamp(1rem,2.6vw,1.4rem);margin-top:8px}
+.rturn .fal{width:44px;height:44px;flex:none}.rturn b{text-decoration:underline}
+body.board .rturn{font-size:2rem}body.board .rturn .fal{width:70px;height:70px}
+.wteams span.on{box-shadow:0 0 0 3px #fff,0 0 0 6px rgba(255,255,255,.4);transform:scale(1.08)}
+.rscene.rsm{height:clamp(190px,30vh,360px)}
+.rscene.rsm ~ .qcard .qbig{font-size:clamp(2rem,5.5vw,3.4rem);margin:4px 0}.rscene.rsm ~ .qcard .qtext{font-size:clamp(1.15rem,3vw,1.8rem);margin:4px 0}
+.rscene.rsm ~ .ktiles .kt2{min-height:62px}
+body.board .rscene.rsm{height:34vh}
 </style>
 </head>
 <body>
@@ -1103,7 +1147,7 @@ const CODE_ABC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 function genCode(){ let c=""; const r=new Uint32Array(6); crypto.getRandomValues(r); r.forEach(v=>c+=CODE_ABC[v%CODE_ABC.length]); return c; }
 function ensureCodes(){ S.classes.forEach(c=>c.students.forEach(s=>{ if(!s.code) s.code=genCode(); })); }
 let kidsReady=false;
-function monthAtt(c,sid){ const m=todayKey().slice(0,7), r={days:0,a:0,l:0,x:0}; Object.keys(c.att||{}).forEach(d=>{ if(!d.startsWith(m)) return; r.days++; const st=attOf(c,d,sid); if(st!=="p") r[st]++; }); return r; }
+function monthAtt(c,sid){ const m=todayKey().slice(0,7), r={days:0,a:0,l:0,x:0}; Object.keys(c.att||{}).forEach(d=>{ if(!d.startsWith(m)||isWeekend(d)) return; r.days++; const st=attOf(c,d,sid); if(st!=="p") r[st]++; }); return r; }
 function weekOf(c,sid){ const t0=Date.now()-7*864e5, r={pos:0,neg:0}; c.log.forEach(l=>{ if(l.sid===sid&&l.t>=t0){ l.v>0?r.pos+=l.v:r.neg-=l.v; } }); return r; }
 let KIDMETA={};
 function kidPayloads(){ const m=new Map(), teacher=(USER&&USER.displayName)||"";
@@ -1200,7 +1244,7 @@ function renderStats(){
   const golds=c.students.filter(s=>levelOf(s.points).lv===2).length;
   $("#stats").innerHTML = `<span class="stat">👥 الطلاب <b>${c.students.length}</b></span><span class="stat">⭐ نقاط الفصل <b>${total}</b></span><span class="stat">📅 نقاط اليوم <b>${todayN}</b></span><span class="stat">👑 صقور ذهبية <b>${golds}</b></span>`
     + (c.att&&c.att[todayKey()] ? `<span class="stat">📋 حاضر اليوم <b>${c.students.filter(x=>!isOut(x.id)).length}/${c.students.length}</b></span>` : "");
-  $("#attTool .dot").hidden = !!(c.att&&c.att[todayKey()]) || !c.students.length;
+  $("#attTool .dot").hidden = !!(c.att&&c.att[todayKey()]) || !c.students.length || isWeekend(todayKey());
 }
 function cardHTML(s){
   const L=levelOf(s.points), p=s.points;
@@ -1478,6 +1522,7 @@ function stopMic(){ if(mic){ cancelAnimationFrame(mic.raf); mic.stream.getTracks
 
 /* ---------- icon set (hand-drawn SVG, stroke style) ---------- */
 const ICONS={
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 7.5v6M7.5 10.5h6"/>',
   trophy:'<path d="M8 3h8v6a4 4 0 0 1-8 0z"/><path d="M8 5H5a2.5 2.5 0 0 0 3 4M16 5h3a2.5 2.5 0 0 1-3 4"/><path d="M12 13v4M8.5 21h7M9.5 17h5v4h-5z"/>',
   send:'<path d="M20.5 3.6 3.9 10.2c-.8.3-.8 1.4 0 1.7l6.4 2.1 2.1 6.4c.3.8 1.4.8 1.7 0L20.5 3.6z"/><path d="m10.3 14 4.6-4.6"/>',
   users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18 13.8c2.1.8 3.5 2.9 3.5 5.2"/>',
@@ -1944,6 +1989,12 @@ function contactDev(){
 }
 
 /* ---------- settings ---------- */
+const zoomOn=()=>document.documentElement.classList.contains("zoomok");
+function setZoom(on){ lsSet("saqr.zoom",on?"1":"0"); document.documentElement.classList.toggle("zoomok",on);
+  $("#vp").content=on?"width=device-width, initial-scale=1, viewport-fit=cover":"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"; }
+// iOS Safari ignores user-scalable=no for pinch: block the gesture too while zoom is off
+["gesturestart","gesturechange"].forEach(ev=>document.addEventListener(ev,e=>{ if(!zoomOn()) e.preventDefault(); },{passive:false}));
+let lastTouchEnd=0; document.addEventListener("touchend",e=>{ const n=Date.now(); if(!zoomOn() && n-lastTouchEnd<300 && !e.target.closest("input,textarea,select")) e.preventDefault(); lastTouchEnd=n; },{passive:false});
 function openSettings(){
   const cloud=MODE==="cloud"&&USER, nm=cloud?(USER.displayName||USER.email||"معلم"):"وضع التجربة";
   const row=(k,ic,c,t,sub,extra="")=>`<button class="srow" data-s="${k}"><span class="sb" style="background:${c}">${icon(ic)}</span><span class="grow">${t}${sub?`<small>${sub}</small>`:""}</span>${extra||'<span class="chev">‹</span>'}</button>`;
@@ -1969,6 +2020,7 @@ function openSettings(){
     </div>
     <div class="sgh">عام</div><div class="sgrp">
       ${row("sound",S.sound?"sound":"mute","#2e9c9a","الأصوات",S.sound?"شغالة":"مقفولة",`<span class="sw2 ${S.sound?"on":""}"></span>`)}
+      ${row("zoom","search","#5b6b8c","تكبير الشاشة بالأصابع",zoomOn()?"مفتوح — تقدر تكبّر بإصبعين":"مقفول عشان الضغط بالغلط",`<span class="sw2 ${zoomOn()?"on":""}"></span>`)}
       ${row("ai","sparkle","#7b5cd6","الذكاء الاصطناعي",aiKey()?"مفعّل ✅ — لتحويل الكتب لبنوك أسئلة":"أضف المفتاح المجاني")}
       ${row("about","info","#97a0b8","عن صقر","الإصدار 2.0 · صُمّم للمعلم السعودي 🦅")}
     </div>
@@ -1982,6 +2034,7 @@ function openSettings(){
     if(k==="classes") openClassMenu(); else if(k==="add") openAdd(); else if(k==="skills") openSkills(); else if(k==="codes") cloudOnly(openCodes);
     else if(k==="print") cloudOnly(openPrintCards); else if(k==="ann") openAnn(); else if(k==="banks") openBanks();
     else if(k==="sound"){ S.sound=!S.sound; save(); if(S.sound) SFX.pos(); openSettings(); }
+    else if(k==="zoom"){ setZoom(!zoomOn()); openSettings(); toast(zoomOn()?"🔍 التكبير اتفتح":"🔒 التكبير اتقفل"); }
     else if(k==="ai") openAIKey(); else if(k==="dev") contactDev(); else if(k==="school") openSchool();
     else if(k==="about") toast("🦅 صقر — إدارة الفصل بروح الصقور، من تصميم أ. محمد رجب"); });
 }
@@ -2314,22 +2367,25 @@ function raceSetup(){
     document.querySelectorAll("[data-gl]").forEach(b=>b.onclick=()=>{ goal=+b.dataset.gl; draw(); });
     bindSrc(draw);
     $("#rcGo").onclick=()=>{ const arr=[...here].sort(()=>Math.random()-.5), teams=TEAMS.slice(0,n).map(t=>({name:t.n,color:t.c,members:[],score:0}));
-      arr.forEach((s,i)=>teams[i%n].members.push(s.id)); RACE={teams,goal,q:withChoices(nextQ()),shown:false,done:false}; raceView(true); };
+      arr.forEach((s,i)=>teams[i%n].members.push(s.id)); RACE={teams,goal,turn:0,q:withChoices(nextQ()),shown:false,done:false}; raceView(true); };
   };
   draw();
 }
 function raceView(countdown){
   const R=RACE, pos=t=>Math.min(1,t.score/R.goal);
   openSheet(`<h2>🏁 سباق الأسراب</h2>
-    <div class="rscene">${sceneSVG()}<div class="fin"><span>🏁</span></div>
+    <div class="rscene ${!R.done&&R.q.ch?"rsm":""}">${sceneSVG()}<div class="fin"><span>🏁</span></div>
       ${R.teams.map((t,i)=>`<div class="rlane" style="top:${8+i*(84/R.teams.length)}%;height:${84/R.teams.length}%"><span class="rtag" style="background:${t.color}">${t.name.replace("سرب ","")} <b>${t.score}</b></span>
         <span class="rbird" id="rb${i}" style="right:calc(${pos(t)*84}% + 4%)">${falconSVG({level:t.score>=R.goal?2:1,body:t.color,mood:"happy"})}</span></div>`).join("")}
       <div class="cdown" id="cdown"></div></div>
-    ${R.done?"":`<div class="qcard">${qCard(R.q)}
-      ${R.q.ch?`<div class="opts">${R.q.ch.map((o,i)=>`<div class="opt" ${o===R.q.a?"data-ok":""}><i style="background:${KCOL[i].c}">${KCOL[i].s}</i>${esc(o)}</div>`).join("")}</div>`:""}<div class="qans" id="rcA">${R.shown?esc(R.q.a):""}</div></div>
+    ${R.done?"":R.q.ch?`<div class="rturn" style="--c:${R.teams[R.turn].color}">${falconSVG({level:1,body:R.teams[R.turn].color,mood:"happy"})}<span>الدور على <b>${esc(R.teams[R.turn].name)}</b> — اختاروا الإجابة 👇</span></div>
+      <div class="qcard">${qCard(R.q)}</div>
+      <div class="ktiles">${R.q.ch.map((o,i)=>`<button class="kt2" data-o="${esc(o)}" style="background:${KCOL[i].c}"><span>${KCOL[i].s}</span>${esc(o)}</button>`).join("")}</div>
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="rcNext">⏭ سؤال تاني</button><button class="btn" id="rcMem">👥 الأعضاء</button></div>`
+    :`<div class="qcard">${qCard(R.q)}<div class="qans" id="rcA">${R.shown?esc(R.q.a):""}</div></div>
     <p class="hint" style="text-align:center;margin:4px 0 8px">مين جاوب صح؟ دوس على السرب 👇</p>
     <div class="tbtns">${R.teams.map((t,i)=>`<button style="background:${t.color}" data-tm="${i}">${t.name}</button>`).join("")}</div>
-    <div class="row" style="justify-content:center;margin-top:10px">${R.q.oral?"":`<button class="btn vio" id="rcShow">👀 الإجابة</button><button class="btn" id="rcNext">سؤال تاني ⬅</button>`}<button class="btn" id="rcMem">👥 الأعضاء</button></div>`}`, ()=>setTab("home"));
+    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="rcNext">سؤال تاني ⬅</button><button class="btn" id="rcMem">👥 الأعضاء</button></div>`}`, ()=>setTab("home"));
   sheetStill();
   document.querySelectorAll(".rbird .fal").forEach(f=>f.classList.add("flap"));
   document.querySelectorAll(".rbird").forEach((b,i)=>gsap.to(b,{y:-6,duration:.7+i*.13,yoyo:true,repeat:-1,ease:"sine.inOut"}));
@@ -2337,16 +2393,22 @@ function raceView(countdown){
     const tick=()=>{ if(!stillOpen("cdown")) return; if(k<seq.length){ el.textContent=seq[k]; k===3?SFX.level():SFX.tick(); gsap.fromTo(el,{scale:2.4,opacity:0},{scale:1,opacity:1,duration:.45,ease:"back.out(2)"}); k++; setTimeout(tick,750); } else gsap.to(el,{opacity:0,duration:.3}); };
     tick(); }
   if(R.done) return;
-  if($("#rcShow")) $("#rcShow").onclick=()=>{ R.shown=true; $("#rcA").textContent=R.q.a; markOk(); SFX.pick(); };
   if($("#rcNext")) $("#rcNext").onclick=()=>{ R.q=withChoices(nextQ()); R.shown=false; raceView(); };
   $("#rcMem").onclick=()=>{ openSheet(`<h2>👥 أعضاء الأسراب</h2><div class="groups">${R.teams.map(t=>`<div class="grp" style="border-top:6px solid ${t.color}"><h3>${t.name}</h3>${t.members.map(id=>stu(id)).filter(Boolean).map(s=>`<div class="m"><span class="av">${avatar(s)}</span>${esc(s.name)}</div>`).join("")}</div>`).join("")}</div>
     <div class="row" style="margin-top:12px"><button class="btn pri" id="rcBack">↩ رجوع للسباق</button></div>`); $("#rcBack").onclick=()=>raceView(); };
-  document.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.tm, t=R.teams[i]; if(R.lock) return; R.lock=true; t.score++; SFX.whoosh(); SFX.pos();
+  // teams answer in turn: tap a tile → right answer moves that team's falcon, then the next team plays
+  document.querySelectorAll(".rscene ~ .ktiles .kt2, .ktiles .kt2").forEach(b=>b.onclick=()=>{ if(R.lock) return; R.lock=true; const ok=b.dataset.o===R.q.a, i=R.turn;
+    document.querySelectorAll(".ktiles .kt2").forEach(t=>t.dataset.o===R.q.a?t.classList.add("win"):t.classList.add("dim"));
+    R.turn=(R.turn+1)%R.teams.length;
+    if(ok){ R.lock=false; advance(i,b); } else { SFX.neg(); gsap.fromTo(b,{x:-10},{x:0,duration:.5,ease:"elastic.out(1,.3)"}); setTimeout(()=>{ R.lock=false; if(!stillOpen("cdown")) return; R.q=withChoices(nextQ()); raceView(); },1900); } });
+  document.querySelectorAll("[data-tm]").forEach(b=>b.onclick=()=>advance(+b.dataset.tm,b));
+  function advance(i,b){ const t=R.teams[i]; if(R.lock) return; R.lock=true; t.score++; SFX.whoosh(); SFX.pos();
+    if(b){ const r=b.getBoundingClientRect(); burstAt(r.left+r.width/2,r.top+r.height/2,"stars",180); }
     const bird=$("#rb"+i), lane=bird.parentElement; const trail=document.createElement("span"); trail.className="trail"; trail.style.background=`linear-gradient(90deg,transparent,${t.color})`; trail.style.right=bird.style.right; lane.appendChild(trail);
     gsap.to(bird,{right:`calc(${pos(t)*84}% + 4%)`,duration:.9,ease:"power3.out"}); gsap.fromTo(bird,{rotate:0},{rotate:-12,duration:.3,yoyo:true,repeat:1});
     gsap.fromTo(trail,{opacity:.9,width:0},{width:140,opacity:0,duration:1.1,onComplete:()=>trail.remove()});
     lane.querySelector(".rtag b").textContent=t.score;
-    setTimeout(()=>{ R.lock=false; if(t.score>=R.goal){ R.done=true; raceWin(t); return; } R.q=withChoices(nextQ()); R.shown=false; raceView(); },1100); });
+    setTimeout(()=>{ R.lock=false; if(!stillOpen("cdown")) return; if(t.score>=R.goal){ R.done=true; raceWin(t); return; } R.q=withChoices(nextQ()); R.shown=false; raceView(); },1300); }
 }
 function raceWin(t){
   const R=RACE, top=[...R.teams].sort((a,b)=>b.score-a.score);
@@ -2392,9 +2454,10 @@ function cloudRound(){
   G.round++; let locked=false;
   openSheet(`<h2>☁️ صيد الغيوم</h2>
     <div class="cgame" id="cgame">${sceneSVG()}
-      ${gameHUD([["🎯",`${G.round} / ${G.rounds}`],["⭐",G.score,"cgS"],["🔥",G.streak,"cgK"]])}
-      <div class="cq">${q.math?`<span dir="ltr">${esc(q.q)}</span>`:esc(q.q)}</div>
-      ${q.ch.map((o,i)=>`<button class="cloud" data-o="${esc(o)}" style="--x:${[27,73,30,68][i]}%;--y:${[34,30,58,56][i]}%;--d:${i*.6}s"><svg viewBox="0 0 200 110"><g fill="#fff"><ellipse cx="100" cy="62" rx="88" ry="38"/><ellipse cx="62" cy="48" rx="44" ry="36"/><ellipse cx="128" cy="40" rx="50" ry="40"/></g><ellipse cx="100" cy="86" rx="80" ry="12" fill="#dbeeff"/></svg><b>${esc(o)}</b></button>`).join("")}
+      <div class="ctop">${gameHUD([["🎯",`${G.round} / ${G.rounds}`],["⭐",G.score,"cgS"],["🔥",G.streak,"cgK"]])}
+        <div class="cq ${String(q.q).length>90?"xlong":String(q.q).length>40?"long":""}">${q.math?`<span dir="ltr">${esc(q.q)}</span>`:esc(q.q)}</div></div>
+      <div class="csky">
+      ${q.ch.map((o,i)=>`<button class="cloud" data-o="${esc(o)}" style="--x:${[28,72,30,70][i]}%;--y:${[4,8,50,54][i]}%;--d:${i*.6}s"><svg viewBox="0 0 200 110"><g fill="#fff"><ellipse cx="100" cy="62" rx="88" ry="38"/><ellipse cx="62" cy="48" rx="44" ry="36"/><ellipse cx="128" cy="40" rx="50" ry="40"/></g><ellipse cx="100" cy="86" rx="80" ry="12" fill="#dbeeff"/></svg><b>${esc(o)}</b></button>`).join("")}</div>
       <span class="cbird" id="cbird">${falconSVG({level:1,body:"#9a6235",mood:"idle"})}</span>
     </div>`, ()=>setTab("home"));
   sheetStill();
@@ -2491,44 +2554,61 @@ function tugSetup(){
   let goal=5;
   const draw=()=>{ openSheet(`<h2>🪢 شد الحبل</h2>
     <div class="gprev">${sceneSVG()}<div class="gprev-f"><span>${falconSVG({level:1,body:"#ff8a3d",mood:"happy"})}</span><span style="font-size:2.4rem;width:auto;height:auto">🪢</span><span>${falconSVG({level:1,body:"#2d7ff9",mood:"happy"})}</span></div></div>
-    <p class="hint">الفصل بيتقسم فريقين. اسأل سؤال، واللي يجاوب صح فريقه يشد الحبل خطوة. أول فريق يسحب الشريطة لعنده يكسب!</p>
+    <p class="hint">الفصل بيتقسم فريقين، والشاشة بتتقسم نصّين بنفس السؤال. أول فريق يدوس الإجابة الصح في نصّه يشد الحبل خطوة — ولو غلط يستنى السؤال الجاي. أول فريق يسحب الشريطة لعنده يكسب!</p>
     <b>قوة الحبل</b><div class="seg2">${[[3,"قصير"],[5,"متوسط"],[7,"طويل"]].map(([k,t])=>`<button data-gl="${k}" class="${k===goal?"on":""}">${t} (${k})</button>`).join("")}</div>
     <b>الأسئلة</b>${srcPicker()}
     <div class="row" style="margin-top:12px;justify-content:center"><button class="btn pri big" id="tgGo">🪢 يلا نشد!</button></div>`, ()=>setTab("home"));
     sheetStill(); document.querySelectorAll(".gprev .fal").forEach(f=>f.classList.add("flap"));
     document.querySelectorAll("[data-gl]").forEach(b=>b.onclick=()=>{ goal=+b.dataset.gl; draw(); });
     bindSrc(draw);
-    $("#tgGo").onclick=()=>{ TUG={teams:teamsOf(2),goal,pos:0,q:withChoices(nextQ()),lock:false}; tugView(true); };
+    $("#tgGo").onclick=()=>{ TUG={teams:teamsOf(2),goal,pos:0,wins:[0,0],q:withChoices(nextQ()),lock:false}; tugView(true); };
   };
   draw();
 }
 function tugView(intro){
-  const T=TUG, A=T.teams[0], B=T.teams[1];
+  const T=TUG, A=T.teams[0], B=T.teams[1], q=T.q, split=!!(q.ch&&q.ch.length>1);
   const crew=(t,side)=>[0,1,2].map(i=>`<span class="tf tf${side}" style="--i:${i}">${falconSVG({level:1,body:t.color,mood:"happy"})}</span>`).join("");
+  // each team gets its own copy of the question with the choices in a different order (no peeking at the other side)
+  const order=[0,1].map(()=>split?[...q.ch].sort(()=>Math.random()-.5):[]);
+  const qTxt=`<div class="${q.math?"qbig":"qtext"} tsq">${esc(q.q)}</div>`;
+  const side=(t,i)=>`<div class="tside" id="ts${i}" style="--c:${t.color}"><div class="tsh"><span>💪 ${esc(t.name)}</span><b>${T.wins[i]}</b></div>${qTxt}
+      <div class="tsopts">${order[i].map((o,k)=>`<button class="tso" data-side="${i}" data-o="${esc(o)}"><i>${"أبجد"[k]}</i><span>${esc(o)}</span></button>`).join("")}</div><div class="tsmsg" id="tm${i}"></div></div>`;
   openSheet(`<h2>🪢 شد الحبل</h2>
-    <div class="tugscene" id="tugA">${sceneSVG()}
+    <div class="tugscene ${split?"tsmall":""}" id="tugA">${sceneSVG()}
       <div class="tsc"><span style="background:${A.color}">${esc(A.name)}</span><span style="background:${B.color}">${esc(B.name)}</span></div>
       <div class="tline"></div><div class="tzone za" style="background:${A.color}"></div><div class="tzone zb" style="background:${B.color}"></div>
       <div class="tmove" id="tugM"><div class="rope"><i class="rib"></i></div><div class="crew ca">${crew(A,"a")}</div><div class="crew cb">${crew(B,"b")}</div></div>
       <div class="cdown" id="cdown"></div></div>
-    <div class="qcard">${qCard(T.q)}${T.q.ch?`<div class="opts">${T.q.ch.map((o,i)=>`<div class="opt" ${o===T.q.a?"data-ok":""}><i style="background:${KCOL[i].c}">${KCOL[i].s}</i>${esc(o)}</div>`).join("")}</div>`:""}<div class="qans" id="tgAns"></div></div>
-    <p class="hint" style="text-align:center;margin:4px 0 8px">مين جاوب صح؟ 👇</p>
-    <div class="tbtns"><button style="background:${A.color}" data-tt="0">💪 ${esc(A.name)}</button><button style="background:${B.color}" data-tt="1">💪 ${esc(B.name)}</button></div>
-    <div class="row" style="justify-content:center;margin-top:10px">${T.q.oral?"":`<button class="btn vio" id="tgShow">👀 الإجابة</button>`}<button class="btn" id="tgNext">سؤال تاني ⬅</button><button class="btn" id="tgMem">👥 الفريقين</button></div>`, ()=>setTab("home"));
+    ${split?`<div class="tsplit">${side(A,0)}${side(B,1)}</div>
+      <div class="row" style="justify-content:center;margin-top:8px"><button class="btn" id="tgNext">⏭ سؤال تاني</button><button class="btn" id="tgMem">👥 الفريقين</button></div>`
+    :`<div class="qcard">${qCard(q)}<div class="qans" id="tgAns"></div></div>
+      <p class="hint" style="text-align:center;margin:4px 0 8px">مين جاوب صح؟ 👇</p>
+      <div class="tbtns"><button style="background:${A.color}" data-tt="0">💪 ${esc(A.name)}</button><button style="background:${B.color}" data-tt="1">💪 ${esc(B.name)}</button></div>
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="tgNext">سؤال تاني ⬅</button><button class="btn" id="tgMem">👥 الفريقين</button></div>`}`, ()=>setTab("home"));
   sheetStill();
   const place=(anim)=>{ const x=(T.pos/T.goal)*26; gsap.to("#tugM",{xPercent:x,duration:anim?.8:0,ease:"elastic.out(1,.5)"}); };
   place(false);
   document.querySelectorAll(".tf .fal").forEach(f=>f.classList.add("flap"));
   gsap.to(".tf",{rotate:(i,el)=>el.classList.contains("tfa")?10:-10,duration:.5,yoyo:true,repeat:-1,ease:"sine.inOut",stagger:.12});
+  if(split) gsap.from(".tso",{y:24,opacity:0,stagger:.04,duration:.35,ease:"back.out(1.8)",delay:intro?2.6:0});
   if(intro){ const el=$("#cdown"); const seq=["3","2","1","شُدّ!"]; let k=0;
     const tick=()=>{ if(!stillOpen("cdown")) return; if(k<seq.length){ el.textContent=seq[k]; k===3?SFX.level():SFX.tick(); gsap.fromTo(el,{scale:2.4,opacity:0},{scale:1,opacity:1,duration:.45,ease:"back.out(2)"}); k++; setTimeout(tick,700); } else gsap.to(el,{opacity:0,duration:.3}); }; tick(); }
-  if($("#tgShow")) $("#tgShow").onclick=()=>{ $("#tgAns").textContent=T.q.a; markOk(); SFX.pick(); };
-  $("#tgNext").onclick=()=>{ T.q=withChoices(nextQ()); tugView(); };
+  const next=()=>{ T.q=withChoices(nextQ()); tugView(); };
+  $("#tgNext").onclick=next;
   $("#tgMem").onclick=()=>{ openSheet(`<h2>👥 الفريقين</h2><div class="groups">${T.teams.map(t=>`<div class="grp" style="border-top:6px solid ${t.color}"><h3>${esc(t.name)}</h3>${t.members.map(id=>stu(id)).filter(Boolean).map(s=>`<div class="m"><span class="av">${avatar(s)}</span>${esc(s.name)}</div>`).join("")}</div>`).join("")}</div><div class="row" style="margin-top:12px"><button class="btn pri" id="tgBack">↩ رجوع</button></div>`); $("#tgBack").onclick=()=>tugView(); };
-  document.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>{ if(T.lock) return; T.lock=true; const i=+b.dataset.tt; T.pos+=i===0?1:-1; SFX.whoosh(); SFX.pos();
+  const pull=(i,el)=>{ T.pos+=i===0?1:-1; T.wins[i]++; SFX.whoosh(); SFX.pos();
     gsap.fromTo(`.crew.c${i?"b":"a"} .tf`,{scale:1},{scale:1.18,duration:.18,yoyo:true,repeat:1,stagger:.05}); place(true);
-    const r=b.getBoundingClientRect(); burstAt(r.left+r.width/2,r.top,"stars",160);
-    setTimeout(()=>{ T.lock=false; if(Math.abs(T.pos)>=T.goal){ winScreen(T.teams[T.pos>0?0:1],tugSetup); return; } T.q=withChoices(nextQ()); tugView(); },1000); });
+    if(el){ const r=el.getBoundingClientRect(); burstAt(r.left+r.width/2,r.top+r.height/2,"stars",180); confetti(r.left+r.width/2,r.top,60,[T.teams[i].color,"#fff","#ffd84d"]); } };
+  const after=(ms)=>setTimeout(()=>{ if(!stillOpen("tugA")) return; if(Math.abs(T.pos)>=T.goal){ winScreen(T.teams[T.pos>0?0:1],tugSetup); return; } next(); },ms);
+  if(split){ const ans=[null,null]; let over=false;
+    const reveal=()=>document.querySelectorAll(".tso").forEach(b=>{ if(b.dataset.o===q.a) b.classList.add("ok"); else if(!b.classList.contains("no")) b.classList.add("dim"); });
+    document.querySelectorAll(".tso").forEach(b=>b.onclick=()=>{ const i=+b.dataset.side; if(over||ans[i]!=null) return; ans[i]=b.dataset.o;
+      if(b.dataset.o===q.a){ over=true; b.classList.add("ok"); $("#ts"+i).classList.add("win"); $("#ts"+(1-i)).classList.add("lose"); $("#tm"+i).textContent="✅ صح! شدّوا 💪"; reveal(); pull(i,b); after(1500); }
+      else { SFX.neg(); b.classList.add("no"); $("#ts"+i).classList.add("out"); $("#tm"+i).textContent="❌ غلط — استنوا السؤال الجاي"; gsap.fromTo("#ts"+i,{x:-10},{x:0,duration:.5,ease:"elastic.out(1,.3)"});
+        if(ans[1-i]!=null){ over=true; reveal(); $("#tm"+(1-i)).textContent=""; setTimeout(()=>{ const m=$("#tm"+i); if(m) m.textContent="الإجابة الصح: "+q.a; },300); after(2200); } } });
+  } else {
+    document.querySelectorAll("[data-tt]").forEach(b=>b.onclick=()=>{ if(T.lock) return; T.lock=true; const i=+b.dataset.tt; pull(i,b); setTimeout(()=>{ T.lock=false; },900); after(1000); });
+  }
 }
 
 /* ===== بيضة المفاجأة ===== */
@@ -2707,20 +2787,24 @@ function jepCell(ci,ri,btn){
       ${q.ch?`<div class="ktiles">${q.ch.map((o,i)=>`<button class="kt2" data-o="${esc(o)}" style="background:${KCOL[i].c}"><span>${KCOL[i].s}</span>${esc(o)}</button>`).join("")}</div>`:""}
       <div class="qans" id="jA"></div>
       <div class="row" style="justify-content:center;margin:6px 0">${q.oral?"":`<button class="btn vio" id="jShow">👀 الإجابة</button>`}</div>
-      <p class="hint" style="text-align:center;margin:4px 0">مين جاوب صح؟</p>
+      ${q.ch?`<div class="rturn" style="--c:${J.teams[J.turn].color};justify-content:center"><span>الدور على <b>${esc(J.teams[J.turn].name)}</b> — اختاروا الإجابة 👆</span></div>`
+      :`<p class="hint" style="text-align:center;margin:4px 0">مين جاوب صح؟</p>
       <div class="tbtns">${J.teams.map((t,i)=>`<button style="background:${t.color}" data-jt="${i}">${esc(t.name)} ${sgn(val)}</button>`).join("")}</div>
-      <div class="row" style="justify-content:center;margin-top:8px"><button class="btn" id="jNone">😶 محدش جاوب</button></div></div>`, ()=>setTab("home"));
+      <div class="row" style="justify-content:center;margin-top:8px"><button class="btn" id="jNone">😶 محدش جاوب</button></div>`}</div>`, ()=>setTab("home"));
     sheetStill();
     gsap.from("#jcard",{scale:.2,rotateY:180,opacity:0,duration:.6,ease:"back.out(1.4)"});
     if(c.dd){ SFX.level(); confetti(innerWidth/2,innerHeight/3,120,["#ffd84d","#fff","#f2b01e"]); const f=$(".jdd .fal"); if(f) f.classList.add("flap"); } else SFX.pick();
     const reveal=()=>{ if(q.a){ $("#jA").textContent=q.a; document.querySelectorAll("#jcard .kt2").forEach(t=>t.dataset.o===q.a?t.classList.add("win"):t.classList.add("dim")); } };
     if($("#jShow")) $("#jShow").onclick=()=>{ reveal(); SFX.pick(); };
-    document.querySelectorAll("#jcard .kt2").forEach(b=>b.onclick=()=>{ reveal(); b.dataset.o===q.a?SFX.pos():SFX.neg(); });
-    const end=(ti)=>{ c.used=true; c.got=ti; if(ti!=null){ J.teams[ti].score+=val; SFX.pos(); const rr=$(`[data-jt="${ti}"]`).getBoundingClientRect(); burstAt(rr.left+rr.width/2,rr.top,"stars",200); } else SFX.neg();
+    let picked=false;
+    document.querySelectorAll("#jcard .kt2").forEach(b=>b.onclick=()=>{ if(picked) return; picked=true; reveal(); const ok=b.dataset.o===q.a;   // the team whose turn it is answers → scored automatically
+      if(!ok){ SFX.neg(); gsap.fromTo(b,{x:-10},{x:0,duration:.5,ease:"elastic.out(1,.3)"}); }
+      setTimeout(()=>end(ok?J.turn:null,b),ok?500:1500); });
+    const end=(ti,el)=>{ c.used=true; c.got=ti; if(ti!=null){ J.teams[ti].score+=val; SFX.pos(); const src=el||$(`[data-jt="${ti}"]`); if(src){ const rr=src.getBoundingClientRect(); burstAt(rr.left+rr.width/2,rr.top,"stars",200); } } else SFX.neg();
       J.turn=(J.turn+1)%J.teams.length;
       setTimeout(()=>{ if(J.cats.every(x=>x.cells.every(y=>y.used))){ const top=[...J.teams].sort((a,b)=>b.score-a.score); if(top[0].score===top[1].score){ toast("🤝 تعادل!"); jepBoard(); } else winScreen(top[0],jepSetup,`<p style="text-align:center;font-weight:800">${J.teams.map(t=>`${esc(t.name.replace("سرب ",""))}: ${t.score}`).join(" • ")}</p>`); } else jepBoard(); },ti!=null?900:400); };
     document.querySelectorAll("[data-jt]").forEach(b=>b.onclick=()=>{ reveal(); end(+b.dataset.jt); });
-    $("#jNone").onclick=()=>{ reveal(); setTimeout(()=>end(null),q.a?1200:0); };
+    if($("#jNone")) $("#jNone").onclick=()=>{ reveal(); setTimeout(()=>end(null),q.a?1200:0); };
   };
   gsap.to(btn,{scale:1.25,rotateY:90,duration:.25,onComplete:show});
 }
@@ -2747,7 +2831,7 @@ function wordSetup(){
       if(!ws.length){ toast("مفيش إجابات من كلمة واحدة في البنك"); return; } $("#wdL").value=ws.join("\n"); keep(); toast(`📚 ${ws.length} كلمة`); };
     $("#wdGo").onclick=()=>{ keep(); const list=c.words.split(/\n+/).map(l=>{ const [w,...h]=l.split(/\s+-\s+/); return {w:(w||"").replace(/\s+/g,"").trim(),h:h.join(" - ").trim()}; }).filter(x=>x.w.length>=2&&x.w.length<=14);
       if(!list.length){ toast("اكتب كلمة واحدة على الأقل"); return; }
-      WG={list:list.sort(()=>Math.random()-.5),i:0,teams:teams?teamsOf(teams):null,solved:0}; wordRound(); };
+      WG={list:list.sort(()=>Math.random()-.5),i:0,teams:teams?teamsOf(teams):null,turn:0,solved:0}; wordRound(); };
   };
   draw();
 }
@@ -2759,7 +2843,7 @@ function wordRound(){
   openSheet(`<h2>🔤 رتّب الحروف</h2>
     <div class="wscene" id="wdS">${sceneSVG()}
       ${gameHUD([["🔤",`${G.i+1} / ${G.list.length}`],["✅",G.solved]])}
-      ${G.teams?`<div class="wteams">${G.teams.map(t=>`<span style="background:${t.color}">${esc(t.name.replace("سرب ",""))} <b>${t.score}</b></span>`).join("")}</div>`:""}
+      ${G.teams?`<div class="wteams">${G.teams.map((t,i)=>`<span style="background:${t.color}" class="${i===G.turn?"on":""}">${i===G.turn?"🎯 ":""}${esc(t.name.replace("سرب ",""))} <b>${t.score}</b></span>`).join("")}</div>`:""}
       ${it.h?`<div class="whint">💡 ${esc(it.h)}</div>`:""}
       <div class="wslots" dir="${lat?"ltr":"rtl"}">${L.map((_,i)=>`<button class="ws" data-s="${i}"></button>`).join("")}</div>
       <div class="wtiles" dir="${lat?"ltr":"rtl"}">${tiles.map((t,k)=>`<button class="wt2" data-k="${k}">${esc(t.ch)}</button>`).join("")}</div>
@@ -2779,10 +2863,13 @@ function wordRound(){
     if(!skipped){ G.solved++; SFX.pos(); setTimeout(()=>SFX.level(),250); const r=$(".wslots").getBoundingClientRect(); confetti(r.left+r.width/2,r.top,140); burstAt(r.left+r.width/2,r.top+r.height/2,"stars",260);
       gsap.fromTo(".ws",{y:0},{y:-18,duration:.25,yoyo:true,repeat:1,stagger:.05}); const bd=$(".wbird"); bd.innerHTML=falconSVG({level:1,body:"#9a6235",mood:"happy"}); bd.querySelector(".fal").classList.add("flap"); gsap.fromTo(bd,{y:0},{y:-40,yoyo:true,repeat:3,duration:.3}); }
     else SFX.pick();
-    $("#wdWin").innerHTML=G.teams&&!skipped?`<p class="hint" style="text-align:center;margin:6px 0">مين حلّها؟</p><div class="tbtns">${G.teams.map((t,i)=>`<button style="background:${t.color}" data-wt="${i}">${esc(t.name)}</button>`).join("")}</div>`
-      :`<div class="row" style="justify-content:center"><button class="btn pri big" id="wdN">الكلمة اللي بعدها ⬅</button></div>`;
+    if(G.teams){   // teams play in turn: the team whose turn it is gets the point automatically
+      const t=G.teams[G.turn]; if(!skipped){ t.score++; play("coin"); }
+      $("#wdWin").innerHTML=`<div class="rturn" style="--c:${t.color};justify-content:center"><span>${skipped?"الكلمة اتكشفت — الدور ينتقل":`🎉 نقطة لـ <b>${esc(t.name)}</b>`}</span></div>`;
+      G.turn=(G.turn+1)%G.teams.length; G.i++;
+      setTimeout(()=>{ if(stillOpen("wdS")) wordRound(); },skipped?2200:1800); }
+    else $("#wdWin").innerHTML=`<div class="row" style="justify-content:center"><button class="btn pri big" id="wdN">الكلمة اللي بعدها ⬅</button></div>`;
     gsap.from("#wdWin > *",{y:20,opacity:0,stagger:.08});
-    document.querySelectorAll("[data-wt]").forEach(b=>b.onclick=()=>{ G.teams[+b.dataset.wt].score++; play("coin")||SFX.pos(); G.i++; wordRound(); });
     if($("#wdN")) $("#wdN").onclick=()=>{ G.i++; wordRound(); }; };
   document.querySelectorAll(".wt2").forEach(b=>b.onclick=()=>{ if(done) return; const k=+b.dataset.k; if(slots.includes(k)) return; const i=slots.indexOf(null); if(i<0) return;
     slots[i]=k; SFX.tick(); const from=b.getBoundingClientRect(), to=sb(i).getBoundingClientRect(); paint();
@@ -2810,6 +2897,10 @@ const ORDER=["p","a","l","x"];
 const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const todayKey=()=>dkey(new Date());
 const fromKey=k=>{ const [y,m,d]=k.split("-").map(Number); return new Date(y,m-1,d); };
+// الجمعة والسبت إجازة: مفيش تحضير فيهم
+const isWeekend=k=>{ const g=fromKey(k).getDay(); return g===5||g===6; };
+const lastSchoolDay=k=>{ const d=fromKey(k); while(d.getDay()===5||d.getDay()===6) d.setDate(d.getDate()-1); return dkey(d); };
+const stepSchoolDay=(k,dir)=>{ const d=fromKey(k); do{ d.setDate(d.getDate()+dir); }while(d.getDay()===5||d.getDay()===6); return dkey(d); };
 function attOf(c,day,sid){ const d=c&&c.att&&c.att[day]; return d ? (d.s[sid]||"p") : null; }
 const isOut=sid=>{ const st=attOf(cls(),todayKey(),sid); return st==="a"||st==="x"; };
 function fmtDay(k){ const d=fromKey(k); let g="",h="";
@@ -2819,12 +2910,13 @@ function fmtDay(k){ const d=fromKey(k); let g="",h="";
 
 function openAttendance(day){
   const c=cls(); if(!c.students.length){ toast("ضيف طلاب الأول"); return; }
-  day=day||todayKey(); c.att=c.att||{};
+  const lastDay=lastSchoolDay(todayKey()); day=day?lastSchoolDay(day):lastDay; c.att=c.att||{};
   const draw=()=>{ const rec=c.att[day], cnt={p:0,a:0,l:0,x:0}; c.students.forEach(s=>cnt[attOf(c,day,s.id)||"p"]++);
-    const {g,h}=fmtDay(day), isToday=day===todayKey();
+    const {g,h}=fmtDay(day), isToday=day===todayKey(), atEnd=day>=lastDay;
     openSheet(`<h2>📋 الحضور والغياب</h2>
       <div class="tabs"><button class="tab p on">تحضير</button><button class="tab" id="attRep">📊 تقرير الشهر</button></div>
-      <div class="dnav"><button id="dPrev" title="اليوم السابق">›</button><div class="dt"><b>${esc(g)}${isToday?" · اليوم":""}</b><small>${esc(h)}</small></div><button id="dNext" title="اليوم التالي" ${isToday?"disabled style='opacity:.3'":""}>‹</button></div>
+      <div class="dnav"><button id="dPrev" title="اليوم السابق">›</button><div class="dt"><b>${esc(g)}${isToday?" · اليوم":""}</b><small>${esc(h)}</small></div><button id="dNext" title="اليوم التالي" ${atEnd?"disabled style='opacity:.3'":""}>‹</button></div>
+      ${isWeekend(todayKey())&&day===lastDay?`<p class="hint" style="text-align:center">📅 النهارده إجازة نهاية الأسبوع — ده تحضير آخر يوم دراسي</p>`:""}
       <div class="asum">${ORDER.map(k=>`<span style="background:${ATT[k].c}">${emo(ATT[k].e)} ${ATT[k].t} ${cnt[k]}</span>`).join("")}</div>
       <div class="row" style="margin-bottom:8px"><button class="btn pri" id="allP">✅ الكل حاضر</button>${rec?`<button class="btn red" id="clrDay">مسح تحضير اليوم ده</button>`:""}</div>
       <p class="legend">اضغط على الطالب لتغيير حالته: حاضر ← غائب ← متأخر ← مستأذن${rec?"":" — التحضير بيتسجّل مع أول ضغطة"}</p>
@@ -2838,8 +2930,8 @@ function openAttendance(day){
       const nx=ORDER[(ORDER.indexOf(cur)+1)%4]; if(nx==="p") delete r.s[b.dataset.id]; else r.s[b.dataset.id]=nx; SFX.tick(); commit(); };
     $("#allP").onclick=()=>{ const r=ensure(); r.s={}; SFX.pos(); commit(); toast("✅ تم تحضير الفصل"); };
     if($("#clrDay")) $("#clrDay").onclick=()=>ask("مسح تحضير "+g+"؟",()=>{ delete c.att[day]; commit(); });
-    $("#dPrev").onclick=()=>{ const d=fromKey(day); d.setDate(d.getDate()-1); day=dkey(d); draw(); };
-    $("#dNext").onclick=()=>{ if(day===todayKey()) return; const d=fromKey(day); d.setDate(d.getDate()+1); day=dkey(d); draw(); };
+    $("#dPrev").onclick=()=>{ day=stepSchoolDay(day,-1); draw(); };
+    $("#dNext").onclick=()=>{ if(day>=lastDay) return; day=stepSchoolDay(day,1); draw(); };
     $("#attRep").onclick=()=>attReport(day.slice(0,7));
   };
   draw();
@@ -2847,7 +2939,7 @@ function openAttendance(day){
 
 function attReport(month){
   const c=cls(); c.att=c.att||{};
-  const days=Object.keys(c.att).filter(k=>k.startsWith(month)).sort();
+  const days=Object.keys(c.att).filter(k=>k.startsWith(month)&&!isWeekend(k)).sort();
   const rows=c.students.map(s=>{ const r={s,a:0,l:0,x:0}; days.forEach(d=>{ const st=attOf(c,d,s.id); if(st!=="p") r[st]++; });
     r.pct = days.length ? Math.round(100*(days.length-r.a-r.x)/days.length) : 100; return r; }).sort((a,b)=>b.a-a.a||b.l-a.l);
   const [y,m]=month.split("-").map(Number); let mName=month; try{ mName=new Date(y,m-1,1).toLocaleDateString("ar-EG",{month:"long",year:"numeric"}); }catch(e){}
@@ -2887,7 +2979,7 @@ function statsFor(c,a,b){
   c.students.forEach(s=>per[s.id]={s,pos:0,neg:0,ab:0,late:0,ex:0,days:0});
   logs.forEach(l=>{ const r=per[l.sid]; if(!r) return; l.v>0?r.pos+=l.v:r.neg-=l.v; skills[l.k]=(skills[l.k]||0)+1;
     const dk=dkey(new Date(l.t)); days[dk]=days[dk]||{p:0,n:0}; l.v>0?days[dk].p+=l.v:days[dk].n-=l.v; });
-  const attDays=Object.keys(c.att||{}).filter(k=>{ const d=fromKey(k); return d>=a&&d<b; });
+  const attDays=Object.keys(c.att||{}).filter(k=>{ const d=fromKey(k); return d>=a&&d<b&&!isWeekend(k); });
   attDays.forEach(k=>c.students.forEach(s=>{ const st=attOf(c,k,s.id), r=per[s.id]; r.days++; if(st==="a") r.ab++; else if(st==="l") r.late++; else if(st==="x") r.ex++; }));
   const rows=Object.values(per); const tot={pos:0,neg:0,ab:0,late:0,slots:0};
   rows.forEach(r=>{ tot.pos+=r.pos; tot.neg+=r.neg; tot.ab+=r.ab; tot.late+=r.late; tot.slots+=r.days; });
