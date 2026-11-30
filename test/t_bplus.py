@@ -1,0 +1,18 @@
+# BoardPlus inside صقر: same account through the token handshake (BoardPlus emulator on :8787)
+from helpers import *
+r = Run()
+t = teacher(r)
+t.evaluate("localStorage.setItem('saqr.bpurl','http://localhost:8787/')"); t.reload(); t.wait_for_selector("#grid .card, #grid .empty", timeout=8000); t.wait_for_timeout(800)
+t.set_viewport_size({"width":1280,"height":820})
+t.evaluate("Cloud.idToken=async()=> 'devsq:teacher1:t@saqr.test:'+encodeURIComponent('محمد رجب')")
+t.route("**/www.gstatic.com/**", lambda rt: rt.abort()); t.route("**/cdn.jsdelivr.net/npm/firebase**", lambda rt: rt.abort())
+t.evaluate("openKit()"); t.wait_for_timeout(700); r.shot(t, "bp_kit")
+t.click('.kt[data-k="bplus"]'); t.wait_for_timeout(6000)
+r.shot(t, "bp_open")
+f = t.frame_locator("#bpFrame")
+fr = [x for x in t.frames if "8787" in x.url][0]
+print("bp ME:", fr.evaluate("JSON.stringify({uid:ME.uid,name:ME.name})"), "code:", fr.evaluate("document.querySelector('#tCode')&&document.querySelector('#tCode').textContent"))
+t.click("#bpBack"); t.wait_for_timeout(500); print("hidden:", t.evaluate("$('#bpOv').hidden"))
+t.evaluate("openBoardPlus()"); t.wait_for_timeout(600); print("shown again:", not t.evaluate("$('#bpOv').hidden"), "same frame code:", fr.evaluate("document.querySelector('#tCode').textContent"))
+t.evaluate("openSettings()"); t.wait_for_timeout(600); r.shot(t, "bp_settings")
+r.close()
