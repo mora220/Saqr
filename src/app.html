@@ -913,6 +913,77 @@ body.board .tsfal{width:80px;height:80px}body.board .tsw{height:56px;min-width:5
 .wemo{position:absolute;top:8px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:4;pointer-events:none}.wemo .emol{width:clamp(64px,10vh,110px);height:clamp(64px,10vh,110px)}
 .wemo.wside{justify-content:space-between;padding:0 8%;top:18%}
 .credits{line-height:2;color:#46506a;font-weight:600;padding-inline-start:20px}
+
+/* ===== صقرقر ===== */
+.pkhero{position:relative;height:clamp(150px,24vh,210px);border-radius:24px;overflow:hidden;margin:6px 0 10px}
+.pkhero .scene{position:absolute;inset:0;width:100%;height:100%}
+.pkhero-i{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;gap:18px;padding-bottom:8%}
+.pkhf .fal{width:clamp(90px,14vh,130px);height:auto}
+.pkfan{display:flex;gap:6px;align-items:flex-end}
+.pkfan span{width:clamp(56px,9vh,78px);aspect-ratio:1;background:#fff;border-radius:12px;box-shadow:0 8px 18px rgba(0,0,0,.2);display:grid;place-items:center;font-weight:800;font-size:1.6rem;color:#1b2a4a;border:6px solid #1b2a4a}
+.pkfan span:nth-child(1){transform:rotate(-12deg)}.pkfan span:nth-child(2){transform:translateY(-14px)}.pkfan span:nth-child(3){transform:rotate(12deg)}
+.pksteps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+.pksteps>div{background:#fff;border-radius:16px;box-shadow:0 4px 14px rgba(27,42,74,.08);padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;position:relative;font-weight:700;font-size:.9rem}
+.pksteps>div b{position:absolute;top:6px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--violet);color:#fff;font-size:.8rem;display:grid;place-items:center}
+.pksteps .fe{width:36px;height:36px}
+.pkgo{justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pkroster{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pkr{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 10px;box-shadow:0 3px 10px rgba(27,42,74,.07);font-weight:700}
+.pkr b{min-width:34px;height:34px;border-radius:10px;background:#1b2a4a;color:#fff;display:grid;place-items:center}.pkr .fal{width:34px;height:34px}
+.pkno{font-size:.95rem;color:var(--muted);font-weight:700;margin-inline-start:6px}
+.pkq{margin:6px 0}
+.pkopts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.pko{background:var(--k);color:#fff;border-radius:16px;min-height:58px;display:flex;align-items:center;gap:10px;padding:8px 12px;font-weight:800;font-size:clamp(1.05rem,3.4vw,1.5rem);box-shadow:0 5px 0 rgba(0,0,0,.18);unicode-bidi:plaintext}
+.pko i{font-style:normal;flex:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.95);color:var(--k);display:grid;place-items:center;font-size:1.5rem}
+.pko.win{outline:5px solid #fff;box-shadow:0 0 0 9px #22b573}.pko.dim{opacity:.3}
+.pkopts.big .pko{min-height:110px;justify-content:center}.pkopts.big .pko i{width:70px;height:70px;font-size:2.6rem}
+.pkcam{position:relative;border-radius:20px;overflow:hidden;background:#0d1530;aspect-ratio:16/9;max-height:40vh;margin:0 auto 8px;width:100%}
+.pkcam.off{display:none}
+.pkcam video,.pkcam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pkcamh{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;padding:5px 12px;border-radius:999px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.pkbar{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.pkcount{font-weight:800;font-size:1.2rem;white-space:nowrap}.pkcount b{font-size:1.7rem;color:#22b573}.pkcount span{font-size:.9rem;color:var(--muted)}
+.pkprog{flex:1;height:14px;background:#e9edf5;border-radius:999px;overflow:hidden}.pkprog i{display:block;height:100%;background:linear-gradient(90deg,#22b573,#7be3a8);border-radius:999px;transition:width .4s}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px}
+.pkst{display:flex;align-items:center;gap:6px;background:#eef1f8;border-radius:12px;padding:5px 8px;font-weight:700;font-size:.85rem;color:#8a93a8;transition:background .3s,color .3s;overflow:hidden}
+.pkst b{flex:none;width:26px;height:26px;border-radius:8px;background:#c9d0de;color:#fff;display:grid;place-items:center;font-size:.8rem}
+.pkst span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkst.in{background:#22b573;color:#fff}.pkst.in b{background:#fff;color:#22b573}
+.pkctl{justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pkres{display:flex;gap:14px;align-items:stretch;background:#fff;border-radius:22px;box-shadow:0 8px 22px rgba(27,42,74,.1);padding:14px;margin:8px 0}
+.pkpct{flex:none;width:clamp(110px,22vw,170px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pkpct b{font-size:clamp(2.2rem,7vw,3.4rem);font-weight:800;color:#22b573;line-height:1}.pkpct span{font-weight:700;color:var(--muted)}.pkpct .emol{width:64px;height:64px}
+.pkbars{flex:1;display:flex;gap:10px;align-items:flex-end;min-height:200px}
+.pkb{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.pkbt{width:100%;height:clamp(140px,26vh,240px);display:flex;align-items:flex-end;background:#f3f5fa;border-radius:14px;overflow:hidden}
+.pkbt i{display:block;width:100%;background:var(--k);border-radius:14px 14px 0 0;position:relative;min-height:6px}
+.pkbn{font-style:normal;font-weight:800;font-size:1.5rem;color:#1b2a4a;line-height:1}
+.pkb>b{width:40px;height:40px;border-radius:12px;background:var(--k);color:#fff;display:grid;place-items:center;font-size:1.4rem}
+.pkb small{font-weight:700;text-align:center;font-size:.85rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}
+.pkb.win .pkbt{box-shadow:0 0 0 4px #22b573}.pkb.win>b::after{content:"✓";position:absolute;margin:-30px 0 0 34px;background:#22b573;border-radius:50%;width:22px;height:22px;font-size:.8rem;display:grid;place-items:center}
+.pkb.win>b{position:relative}.pkb.dim{opacity:.45}
+.pklists{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pklists.one{grid-template-columns:1fr}
+.pklists>div{background:#fff;border-radius:16px;padding:10px;box-shadow:0 3px 12px rgba(27,42,74,.07)}
+.pklists h4{margin:0 0 6px;font-size:1rem}.pklists span{display:inline-block;margin:3px;padding:4px 10px;border-radius:999px;font-weight:700;font-size:.88rem}
+.pklists .ok span{background:#e3f8ec;color:#14935b}.pklists .no span{background:#ffe9ec;color:#c4314a}.pklists .no small{opacity:.7}
+.pksum{display:flex;flex-direction:column;gap:6px}
+.pksr{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 10px;box-shadow:0 3px 10px rgba(27,42,74,.06)}
+.pksr .pksa .fal{width:34px;height:34px}.pksr b{width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pksr em{font-style:normal;font-weight:800;width:44px;text-align:center}
+.pkwait{text-align:center}.pkwait h3{margin:14px 0 4px}
+body.board .pko{min-height:12vh;font-size:clamp(1.6rem,3vw,2.8rem)}body.board .pko i{width:64px;height:64px;font-size:2.2rem}
+body.board .pkgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}body.board .pkst{font-size:1.15rem;padding:8px 10px}body.board .pkst b{width:34px;height:34px;font-size:1rem}
+@media (max-width:560px){ .pksteps{grid-template-columns:1fr}.pksteps>div{flex-direction:row;text-align:right;padding-inline-start:36px}.pkres{flex-direction:column}.pkpct{width:auto;flex-direction:row;gap:10px}.pklists{grid-template-columns:1fr} }
+/* printed cards: 2 per A4 */
+.pkpage{width:210mm;height:297mm;display:flex;flex-direction:column;page-break-after:always;break-after:page;background:#fff;color:#000}
+.pkc{height:148.5mm;position:relative;display:grid;place-items:center;border-bottom:.3mm dashed #bbb;box-sizing:border-box}
+.pkc:last-child{border-bottom:none}
+.pkm{position:relative;width:96mm;height:96mm}.pkm svg{display:block;width:100%;height:100%}
+.pl{position:absolute;font:800 8mm/1 'Baloo Bhaijaan 2',sans-serif;color:#9aa1ad}
+.pl.t{top:-14mm;left:50%;transform:translateX(-50%)}.pl.b{bottom:-14mm;left:50%;transform:translateX(-50%) rotate(180deg)}
+.pl.r{right:-14mm;top:50%;transform:translateY(-50%) rotate(90deg)}.pl.l{left:-14mm;top:50%;transform:translateY(-50%) rotate(-90deg)}
+.pkn{position:absolute;top:8mm;left:10mm;font:800 11mm/1 'Baloo Bhaijaan 2',sans-serif;color:#c4c9d2}.pkn.r{top:auto;left:auto;bottom:8mm;right:10mm;transform:rotate(180deg)}
+.pkf{position:absolute;bottom:5mm;left:0;right:0;text-align:center;font:700 3.2mm 'Baloo Bhaijaan 2',sans-serif;color:#9aa1ad;display:flex;align-items:center;justify-content:center;gap:2mm}
+.pkf span .fal{width:6mm;height:6mm;display:block}
 </style>
 </head>
 <body>
@@ -1320,7 +1391,7 @@ function render(){
 function refreshCard(id){ const s=stu(id), el=document.querySelector(`.card[data-id="${id}"]`); if(!s||!el) return; el.outerHTML = cardHTML(s); renderStats(); }
 
 /* ---------- modal helpers ---------- */
-const BOARDABLE=/id="(spT|qzAv|rcQ|rf0|tTxt|nFace|spAv|agrid|rwAv|luAv|cgame|wheel|cdown|rwL|ceL|cgGo|rcGo|tugA|tgGo|eggB|chB|memG|mgGo|jepB|jpGo|wdS|wdGo|lbPod)"|class="groups"/;
+const BOARDABLE=/id="(pkQ|spT|qzAv|rcQ|rf0|tTxt|nFace|spAv|agrid|rwAv|luAv|cgame|wheel|cdown|rwL|ceL|cgGo|rcGo|tugA|tgGo|eggB|chB|memG|mgGo|jepB|jpGo|wdS|wdGo|lbPod)"|class="groups"/;
 function openSheet(html, onClose){ $("#toast").classList.remove("show"); const pf=$("#ov")._close; if(pf && $("#ov").classList.contains("show")){ const ct=(document.querySelector(".tb.on")||{dataset:{}}).dataset.tab; $("#ov")._close=null; try{ pf(); }catch(e){} if(ct) setTab(ct); } $("#sheet").innerHTML = `<button class="x" onclick="closeSheet()">✕</button>` + (BOARDABLE.test(html)&&!BOARD?`<button class="bbtn" onclick="setBoard(true)">${icon("tv")} السبورة</button>`:"") + html; const was=$("#ov").classList.contains("show"); SHEET_TOKEN++; $("#ov").classList.add("show"); $("#ov")._close=onClose;
   setTimeout(()=>hydrateEmo($("#sheet")),30);
   gsap.killTweensOf("#sheet"); gsap.set("#ov",{opacity:1});
@@ -2049,6 +2120,7 @@ function openAbout(){
       <li>إيموجي متحركة: Noto Emoji Animation من Google — رخصة CC BY 4.0</li>
       <li>إيموجي: Fluent Emoji من Microsoft — رخصة MIT</li>
       <li>أصوات الألعاب: Kenney.nl — رخصة CC0، و Juhani Junkala — رخصة CC0</li>
+      <li>ماسح كروت صقرقر: js-aruco2 — رخصة MIT، وقاموس العلامات ArUco لـ Rafael Muñoz Salinas — رخصة BSD</li>
       <li>حركات الاحتفال: LottieFiles، والخط: Baloo Bhaijaan 2 — رخصة OFL</li></ul></div>`, ()=>setTab("home")); }
 function openSettings(){
   const cloud=MODE==="cloud"&&USER, nm=cloud?(USER.displayName||USER.email||"معلم"):"وضع التجربة";
@@ -2338,7 +2410,7 @@ function withChoices(q){
   return {...q, ch:[a,...w].sort(()=>Math.random()-.5)};
 }
 
-const GLIVE={cloud:"sparkles",tug:"muscle",race:"rocket",chest:"gem",memory:"mind",jep:"trophy",word:"idea",quiz:"target",wheel:"star",egg:"gift"};
+const GLIVE={cloud:"sparkles",tug:"muscle",race:"rocket",chest:"gem",memory:"mind",jep:"trophy",word:"idea",quiz:"target",plk:"eagle",wheel:"star",egg:"gift"};
 function openGames(){
   const G=[["cloud","☁️","صيد الغيوم","الإجابات طايرة في السما — الطالب يلمس الغيمة الصح والصقر يطير يصطادها!","#4fb3ff","#2d7ff9"],
     ["tug","🪢","شد الحبل","فريقين بيشدّوا الحبل — كل إجابة صح الحبل يتسحب ناحيتكم!","#ff8a3d","#c2452d"],
@@ -2350,11 +2422,12 @@ function openGames(){
     ["jep","🧱","لوحة التحدي","فئات ونقاط ١٠٠–٥٠٠ زي برامج المسابقات — والصقر الذهبي بيضاعف!","#e0609a","#7b2a8f"],
     ["word","🔤","رتّب الحروف","حروف الكلمة متلخبطة على رمل الصحرا — مين يرتّبها الأول؟ عربي وإنجليزي","#f5b301","#c76a00"],
     ["quiz","🎯","سؤال الصقر","الصقر يختار طالب وسط تشويق، وسؤال اختيار من متعدد بعدّاد وقت — الطالب يختار والدرجة تتسجل","#3d5bd9","#26318f"],
+    ["plk","🪪","صقرقر","كل طالب يرفع كارت ورقي بإجابته، وانت تمسح الفصل كله بكاميرا الموبايل في ثواني — من غير أجهزة للطلاب","#0fa3a3","#0b5e6b"],
     ["bank","📚","بنوك الأسئلة",`أسئلة أي مادة بالوحدات والدروس (${(S.banks||[]).reduce((a,x)=>a+bankCount(x),0)} سؤال)`,"#5b6b8c","#27407a"]];
   openSheet(`<h2>🎮 الألعاب التعليمية</h2><p class="hint">ألعاب لأي مادة — اسأل شفهياً أو من بنك الأسئلة، واعرضها على السبورة (📺). النقاط بتتسجّل تلقائياً 🦅</p>
     <div class="gcards2">${G.map(([k,e,t,d,c1,c2])=>`<button class="gc2" data-g="${k}" style="--c1:${c1};--c2:${c2}"><span class="gsky">${k==="bank"?"":sceneSVG({night:k==="quiz"||k==="memory"||k==="jep"})}</span><span class="gface">${GLIVE[k]?emoL(GLIVE[k]):emo(e)}</span><span class="gtxt"><b>${t}</b><small>${d}</small></span></button>`).join("")}</div>`, ()=>setTab("home"));
   gsap.from(".gc2",{y:30,opacity:0,stagger:.06,duration:.45,ease:"back.out(1.6)"});
-  document.querySelectorAll(".gc2").forEach(b=>b.onclick=()=>{ ac(); const g=b.dataset.g; ({cloud:cloudSetup,tug:tugSetup,race:raceSetup,egg:eggGame,wheel:wheelGame,chest:chestGame,memory:memSetup,jep:jepSetup,word:wordSetup,quiz:quizGame,bank:openBanks})[g](); });
+  document.querySelectorAll(".gc2").forEach(b=>b.onclick=()=>{ ac(); const g=b.dataset.g; ({cloud:cloudSetup,tug:tugSetup,race:raceSetup,egg:eggGame,wheel:wheelGame,chest:chestGame,memory:memSetup,jep:jepSetup,word:wordSetup,quiz:quizGame,plk:openPlk,bank:openBanks})[g](); });
 }
 
 /* ===== سؤال الصقر — stage, drumroll pick, coloured answer tiles, timer ===== */
@@ -2405,6 +2478,186 @@ function quizGame(){
     step(); };
   roll();
 }
+
+/* ===== صقرقر — paper answer cards scanned by the camera =====
+   كل طالب معاه كارت مطبوع برقمه. يرفع الكارت والحرف اللي فوق هو إجابته (أ ب ج د).
+   الموبايل يمسح الفصل كله في ثواني، والنتيجة تظهر على السبورة. */
+const PLK_L=["أ","ب","ج","د"], PLK_MAX=100;
+let PLK=null, PLK_LIB=null, PLK_SHOW=null, LAST_LIVE=null;
+function loadPlk(){ if(window.AR&&AR.DICTIONARIES&&AR.DICTIONARIES.ARUCO_MIP_25h7) return Promise.resolve();
+  if(PLK_LIB) return PLK_LIB;
+  PLK_LIB=new Promise((ok,no)=>{ const s=document.createElement("script"); s.src="plk.js"; s.onload=()=>ok(); s.onerror=()=>{ PLK_LIB=null; no(); }; document.head.appendChild(s); });
+  return PLK_LIB; }
+// every student gets a card number (1..100) that stays with them in this class
+function plkCards(c){ const used=new Set(c.students.map(s=>s.card).filter(Boolean)); let n=1, ch=false;
+  c.students.forEach(s=>{ if(s.card&&s.card<=PLK_MAX) return; while(used.has(n)) n++; if(n>PLK_MAX) return; s.card=n; used.add(n); ch=true; });
+  if(ch) save(); return c.students.filter(s=>s.card).sort((a,b)=>a.card-b.card); }
+function plkMarkerSVG(num){ const code=AR.DICTIONARIES.ARUCO_MIP_25h7.codeList[num-1], bits=code.toString(2).padStart(25,"0"); let r="";
+  for(let y=0;y<5;y++) for(let x=0;x<5;x++) if(bits[y*5+x]==="1") r+=`<rect x="${x+1}" y="${y+1}" width="1.02" height="1.02" fill="#fff"/>`;
+  return `<svg viewBox="0 0 7 7" shape-rendering="crispEdges"><rect width="7" height="7" fill="#000"/>${r}</svg>`; }
+function plkCardHTML(num, name, cname){
+  return `<div class="pkc"><div class="pkn">${num}</div><div class="pkn r">${num}</div>
+    <div class="pkm">${plkMarkerSVG(num)}<b class="pl t">أ</b><b class="pl r">ب</b><b class="pl b">ج</b><b class="pl l">د</b></div>
+    <div class="pkf"><span>${falconSVG({level:1,mood:"happy"})}</span>صقرقر · كارت ${num}${name?` · ${esc(name)}`:""}${cname?` · ${esc(cname)}`:""}</div></div>`; }
+function plkPrintHTML(list){ let h=""; for(let i=0;i<list.length;i+=2) h+=`<div class="pkpage">${list.slice(i,i+2).map(x=>plkCardHTML(x.n,x.name,x.cn)).join("")}</div>`; return h; }
+
+function openPlk(){ const c=cls(); if(!c.students.length){ toast("ضيف طلاب الأول"); return; }
+  plkCamStop(); PLK=null; PLK_SHOW=null; const list=plkCards(c); if(!hasBankQs()) GSET.plkQuick=true;
+  openSheet(`<h2>${emoL("eagle")} صقرقر</h2>
+    <div class="pkhero">${sceneSVG()}<div class="pkhero-i"><div class="pkfan"><span>أ</span><span>ب</span><span>ج</span></div><span class="pkhf">${falconSVG({level:3,mood:"happy"})}</span></div></div>
+    <div class="pksteps"><div><b>1</b>${emo("📋")}<span>اطبع كارت لكل طالب — مرة واحدة بس</span></div><div><b>2</b>${emo("✋")}<span>الطالب يرفع الكارت والحرف اللي فوق هو إجابته</span></div><div><b>3</b>${emo("📱")}<span>امسح الفصل بالموبايل والنتيجة تطلع في ثواني</span></div></div>
+    <b>الأسئلة</b>
+    <div class="seg2"><button data-pm="bank" class="${GSET.plkQuick?"":"on"}">📚 من البنك</button><button data-pm="quick" class="${GSET.plkQuick?"on":""}">🗣 سؤال سريع (أقوله أنا)</button>
+      <span style="align-self:center;font-weight:700;margin-inline-start:8px">النقاط:</span>${[1,2,3].map(v=>`<button data-pts="${v}" class="${GSET.pts===v?"on":""}">${v}</button>`).join("")}</div>
+    ${GSET.plkQuick?"":srcPicker(true)}
+    <div class="row pkgo"><button class="btn pri big" id="pkGo">📷 ابدأ وامسح من الجهاز ده</button>${MODE==="cloud"?`<button class="btn vio big" id="pkShow">📺 شاشة العرض (للسبورة)</button>`:""}</div>
+    <div class="row" style="justify-content:center;gap:8px;margin-top:6px"><button class="btn" id="pkPr">🖨 اطبع كروت الفصل (${list.length})</button><button class="btn" id="pkPr0">🖨 كروت من غير أسماء</button><button class="btn" id="pkList">🪪 مين معاه أنهي كارت</button></div>
+    ${MODE==="cloud"?`<p class="hint" style="text-align:center">💡 افتح «شاشة العرض» على كمبيوتر الفصل وامسح بموبايلك — الاتنين بنفس الحساب، والسؤال والنتيجة بيظهروا على السبورة لوحدهم</p>`:""}`, ()=>setTab("home"));
+  sheetStill(); gsap.from(".pkfan span",{rotate:0,y:30,opacity:0,stagger:.1,duration:.6,ease:"back.out(1.8)"}); gsap.from(".pksteps>div",{y:20,opacity:0,stagger:.08,duration:.4,delay:.15});
+  const hf=$(".pkhf .fal"); if(hf) hf.classList.add("flap");
+  bindSrc(openPlk);
+  document.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{ if(b.dataset.pm==="bank"&&!hasBankQs()){ toast("ضيف أسئلة في بنك الأسئلة الأول"); openBanks(); return; } GSET.plkQuick=b.dataset.pm==="quick"; openPlk(); });
+  document.querySelectorAll("[data-pts]").forEach(b=>b.onclick=()=>{ GSET.pts=+b.dataset.pts; openPlk(); });
+  $("#pkGo").onclick=()=>{ ac(); if(!GSET.plkQuick&&!hasBankQs()){ toast("مفيش أسئلة في البنك — اختار «سؤال سريع» أو ضيف أسئلة"); return; } PLK={cid:c.id,n:0,hist:[],camOn:true}; plkNext(); };
+  if($("#pkShow")) $("#pkShow").onclick=()=>plkDisplay();
+  const pr=names=>loadPlk().then(()=>{ SFX.level(); printDoc(plkPrintHTML(names?list.map(s=>({n:s.card,name:s.name,cn:c.name})):Array.from({length:Math.max(40,list.length)},(_,i)=>({n:i+1}))),false); }).catch(()=>toast("تعذّر تحميل الكروت — اتأكد من النت"));
+  $("#pkPr").onclick=()=>pr(true); $("#pkPr0").onclick=()=>pr(false);
+  $("#pkList").onclick=()=>{ openSheet(`<h2>🪪 كروت ${esc(c.name)}</h2><p class="hint">كل طالب ليه رقم كارت ثابت. لو طبعت كروت من غير أسماء، ادّي كل طالب الكارت اللي برقمه.</p>
+      <div class="pkroster">${list.map(s=>`<div class="pkr"><b>${s.card}</b>${avatar(s)}<span>${esc(s.name)}</span></div>`).join("")}</div>
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="pkBk">↩ صقرقر</button></div>`, ()=>setTab("home")); sheetStill(); $("#pkBk").onclick=openPlk; };
+}
+function plkQuestion(){ if(GSET.plkQuick) return {quick:true,q:"",ch:PLK_L.slice(),a:null};
+  for(let i=0;i<30;i++){ const x=withChoices(nextQ()); if(x.ch&&x.ch.length>1){ let ch=x.ch.slice(); if(ch.length>4){ ch=[x.a,...ch.filter(o=>o!==x.a).slice(0,3)].sort(()=>Math.random()-.5); } return {q:x.q,math:x.math,ch,a:x.a}; } }
+  return {quick:true,q:"",ch:PLK_L.slice(),a:null}; }
+function plkNext(){ PLK.q=plkQuestion(); PLK.ans={}; PLK.reveal=false; PLK.n++; PLK.right=null; plkView(true); plkPush(); }
+function plkStudents(){ const c=S.classes.find(x=>x.id===PLK.cid)||cls(); return c.students.filter(s=>s.card&&!isOut(s.id)).sort((a,b)=>a.card-b.card); }
+function plkQHTML(q,remote){ const corr=q.a!=null?q.ch.indexOf(q.a):-1;
+  return `<div class="qcard pkq" id="pkQ">${q.quick?`<div class="oralq">${emo("🗣")}<div><b>اسأل سؤالك واكتب الاختيارات على السبورة</b><small>الطلاب يرفعوا الكارت على الحرف اللي اختاروه</small></div></div>`:(q.math?`<div class="qbig">${esc(q.q)}</div>`:`<div class="qtext">${esc(q.q)}</div>`)}</div>
+    <div class="pkopts">${q.ch.map((o,i)=>`<div class="pko ${PLK&&PLK.reveal&&i===corr?"win":""} ${PLK&&PLK.reveal&&corr>=0&&i!==corr?"dim":""}" style="--k:${KCOL[i].c}"><i>${PLK_L[i]}</i><span>${q.quick?"":esc(o)}</span></div>`).join("")}</div>`; }
+function plkView(intro){ const st=plkStudents(), q=PLK.q, got=Object.keys(PLK.ans).length;
+  PLK.redraw=true;
+  openSheet(`<h2>${emoL("eagle")} صقرقر <small class="pkno">سؤال ${PLK.n}</small></h2>
+    ${plkQHTML(q)}
+    <div class="pkcam ${PLK.camOn?"":"off"}" id="pkCam"><video id="pkV" playsinline muted></video><canvas id="pkO"></canvas><div class="pkcamh" id="pkCamH">📷 وجّه الكاميرا على الفصل…</div></div>
+    <div class="pkbar"><div class="pkcount"><b id="pkGot">${got}</b> / ${st.length} <span>جاوبوا</span></div><div class="pkprog"><i id="pkProg" style="width:${st.length?100*got/st.length:0}%"></i></div></div>
+    <div class="pkgrid" id="pkGrid">${st.map(s=>`<div class="pkst ${PLK.ans[s.id]!=null?"in":""}" data-sid="${s.id}"><b>${s.card}</b><span>${esc(s.name)}</span></div>`).join("")}</div>
+    <div class="row pkctl"><button class="btn ${PLK.camOn?"":"pri"}" id="pkCamB">${PLK.camOn?"⏸ وقّف الكاميرا":"📷 امسح الكروت"}</button><button class="btn vio big" id="pkRev">👀 النتيجة</button><button class="btn" id="pkSkip">⏭ سؤال تاني</button></div>`, ()=>{ if(!PLK||!PLK.redraw) plkCamStop(); setTab("home"); });
+  PLK.redraw=false; sheetStill();
+  if(intro){ gsap.from(".pko",{y:30,opacity:0,stagger:.07,duration:.4,ease:"back.out(1.7)",clearProps:"opacity,transform"}); }
+  $("#pkCamB").onclick=()=>{ PLK.camOn=!PLK.camOn; if(PLK.camOn){ $("#pkCam").classList.remove("off"); plkCamStart(); } else { plkCamStop(); $("#pkCam").classList.add("off"); } $("#pkCamB").textContent=PLK.camOn?"⏸ وقّف الكاميرا":"📷 امسح الكروت"; $("#pkCamB").classList.toggle("pri",!PLK.camOn); };
+  $("#pkRev").onclick=()=>plkReveal();
+  $("#pkSkip").onclick=()=>plkNext();
+  if(PLK.camOn) plkCamStart();
+}
+/* ---- camera + detection ---- */
+let PCAM={stream:null,raf:0,det:null,cv:null,last:0,seen:{}};
+function plkCamStop(){ cancelAnimationFrame(PCAM.raf); PCAM.raf=0; if(PCAM.stream){ PCAM.stream.getTracks().forEach(t=>t.stop()); PCAM.stream=null; } }
+async function plkCamStart(){ const v=$("#pkV"); if(!v) return;
+  try{ await loadPlk(); }catch(e){ $("#pkCamH").textContent="تعذّر تحميل الماسح — اتأكد من النت"; return; }
+  if(!PCAM.det) PCAM.det=new AR.Detector({dictionaryName:"ARUCO_MIP_25h7",maxHammingDistance:3});
+  if(!PCAM.stream){ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ $("#pkCamH").textContent="الكاميرا مش متاحة في المتصفح ده"; return; }
+    try{ PCAM.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:"environment"},width:{ideal:1920},height:{ideal:1080}}}); }
+    catch(e){ $("#pkCamH").textContent="🚫 لازم تسمح باستخدام الكاميرا عشان صقرقر يمسح الكروت"; PLK.camOn=false; return; } }
+  if(!$("#pkV")) return; v.srcObject=PCAM.stream; try{ await v.play(); }catch(e){}
+  $("#pkCamH").textContent="📷 وجّه الكاميرا على الفصل… امشي بيها ببطء"; cancelAnimationFrame(PCAM.raf); PCAM.raf=requestAnimationFrame(plkTick); }
+function plkTick(t){ const v=$("#pkV"); if(!v||!PCAM.stream||!PLK){ PCAM.raf=0; return; } PCAM.raf=requestAnimationFrame(plkTick);
+  if(t-PCAM.last<90||!v.videoWidth||PLK.reveal) return; PCAM.last=t;
+  const k=Math.min(1,1280/v.videoWidth), w=Math.round(v.videoWidth*k), h=Math.round(v.videoHeight*k);
+  if(!PCAM.cv){ PCAM.cv=document.createElement("canvas"); PCAM.cx=PCAM.cv.getContext("2d",{willReadFrequently:true}); }
+  if(PCAM.cv.width!==w){ PCAM.cv.width=w; PCAM.cv.height=h; }
+  PCAM.cx.drawImage(v,0,0,w,h); let ms=[]; try{ ms=PCAM.det.detect(PCAM.cx.getImageData(0,0,w,h)); }catch(e){}
+  plkFound(ms,w,h); }
+// which side of the card is up → the student's answer
+function plkSide(cn){ const cx=(cn[0].x+cn[1].x+cn[2].x+cn[3].x)/4, cy=(cn[0].y+cn[1].y+cn[2].y+cn[3].y)/4, tx=(cn[0].x+cn[1].x)/2-cx, ty=(cn[0].y+cn[1].y)/2-cy;
+  if(Math.abs(ty)>=Math.abs(tx)) return ty<0?0:2; return tx>0?3:1; }
+function plkFound(ms,w,h){ const o=$("#pkO"); if(!o) return; const st=plkStudents(), byCard={}; st.forEach(s=>byCard[s.card]=s);
+  const r=o.getBoundingClientRect(); if(o.width!==w){ o.width=w; o.height=h; } const g=o.getContext("2d"); g.clearRect(0,0,w,h);
+  const nOpt=PLK.q.ch.length;
+  ms.forEach(m=>{ const s=byCard[m.id+1], side=plkSide(m.corners), cn=m.corners; const ok=s&&side<nOpt;
+    g.lineWidth=Math.max(3,w/240); g.strokeStyle=ok?"#22b573":"#ff8a3d"; g.fillStyle=ok?"rgba(34,181,115,.25)":"rgba(255,138,61,.2)";
+    g.beginPath(); cn.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y)); g.closePath(); g.fill(); g.stroke();
+    const cx=(cn[0].x+cn[2].x)/2, top=Math.min(...cn.map(p=>p.y)); const lab=s?(ok?"✓ "+s.name:s.name):"كارت "+(m.id+1)+"؟";
+    g.font=`700 ${Math.max(16,w/50)}px 'Baloo Bhaijaan 2',sans-serif`; g.textAlign="center"; const tw=g.measureText(lab).width+16, fh=Math.max(16,w/50)+10;
+    g.fillStyle=ok?"#22b573":"#ff8a3d"; g.fillRect(cx-tw/2,top-fh-6,tw,fh); g.fillStyle="#fff"; g.fillText(lab,cx,top-12);
+    if(!ok) return; const prev=PLK.ans[s.id]; if(prev===side) return;
+    PLK.ans[s.id]=side; const el=document.querySelector(`.pkst[data-sid="${s.id}"]`);
+    if(el){ const first=!el.classList.contains("in"); el.classList.add("in"); if(first){ gsap.fromTo(el,{scale:1.25},{scale:1,duration:.45,ease:"back.out(2)",clearProps:"transform"}); SFX.pop(); if(navigator.vibrate) try{ navigator.vibrate(25); }catch(e){} } }
+    plkCount(); plkPush(); }); }
+function plkCount(){ const st=plkStudents(), got=st.filter(s=>PLK.ans[s.id]!=null).length; const a=$("#pkGot"), p=$("#pkProg"); if(a) a.textContent=got; if(p) p.style.width=(st.length?100*got/st.length:0)+"%";
+  if(st.length&&got===st.length&&!PLK.allIn){ PLK.allIn=true; SFX.ok(); toast("🎉 الفصل كله جاوب!"); } }
+/* ---- results ---- */
+function plkReveal(pick){ const q=PLK.q, st=plkStudents();
+  if(q.quick&&pick===undefined&&q.a==null){ // the teacher just taps the right letter (or none for a poll)
+    cancelAnimationFrame(PCAM.raf); PCAM.raf=0; PLK.redraw=true;
+    openSheet(`<h2>${emoL("eagle")} صقرقر <small class="pkno">سؤال ${PLK.n}</small></h2><p class="hint" style="text-align:center;font-size:1.1rem">أنهي حرف هو الإجابة الصح؟</p>
+      <div class="pkopts big">${q.ch.map((o,i)=>`<button class="pko" data-pk="${i}" style="--k:${KCOL[i].c}"><i>${PLK_L[i]}</i></button>`).join("")}</div>
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="pkPoll">📊 مفيش صح — ده استطلاع رأي</button></div>`, ()=>{ if(!PLK||!PLK.redraw) plkCamStop(); setTab("home"); });
+    PLK.redraw=false; sheetStill();
+    document.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{ q.a=q.ch[+b.dataset.pk]; plkReveal(true); }); $("#pkPoll").onclick=()=>{ q.poll=true; plkReveal(true); }; return; }
+  PLK.reveal=true; cancelAnimationFrame(PCAM.raf); PCAM.raf=0;
+  const corr=q.a!=null?q.ch.indexOf(q.a):-1, cnt=q.ch.map(()=>0); st.forEach(s=>{ const v=PLK.ans[s.id]; if(v!=null&&v<cnt.length) cnt[v]++; });
+  const answered=st.filter(s=>PLK.ans[s.id]!=null), right=corr>=0?answered.filter(s=>PLK.ans[s.id]===corr):[], wrong=corr>=0?answered.filter(s=>PLK.ans[s.id]!==corr):[], none=st.filter(s=>PLK.ans[s.id]==null);
+  if(!PLK.awarded){ PLK.awarded=true; if(right.length) awardQuiet(right.map(s=>s.id),{...GAME_OK,v:GSET.pts}); PLK.hist.push({q:q.quick?"سؤال "+PLK.n:q.q,a:{...PLK.ans},corr,ids:st.map(s=>s.id)}); }
+  const max=Math.max(1,...cnt), pct=answered.length&&corr>=0?Math.round(100*right.length/answered.length):null;
+  PLK.redraw=true;
+  openSheet(`<h2>${emoL("eagle")} صقرقر <small class="pkno">سؤال ${PLK.n}</small></h2>
+    ${q.quick?"":`<div class="qcard pkq">${q.math?`<div class="qbig">${esc(q.q)}</div>`:`<div class="qtext">${esc(q.q)}</div>`}</div>`}
+    <div class="pkres" id="pkRes">${pct!==null?`<div class="pkpct"><b>${pct}%</b><span>جاوبوا صح</span>${emoL(pct>=80?"party":pct>=50?"clap":"think")}</div>`:`<div class="pkpct"><b>${answered.length}</b><span>رأي</span>${emoL("idea")}</div>`}
+      <div class="pkbars">${q.ch.map((o,i)=>`<div class="pkb ${i===corr?"win":""} ${corr>=0&&i!==corr?"dim":""}" style="--k:${KCOL[i].c}"><em class="pkbn">${cnt[i]}</em><div class="pkbt"><i style="height:${100*cnt[i]/max}%"></i></div><b>${PLK_L[i]}</b><small>${q.quick?"":esc(o)}</small></div>`).join("")}</div></div>
+    ${corr>=0?`<div class="pklists"><div class="ok"><h4>✅ صح (+${GSET.pts}) — ${right.length}</h4>${right.map(s=>`<span>${esc(s.name)}</span>`).join("")||"<i>—</i>"}</div>
+      <div class="no"><h4>❌ غلط — ${wrong.length}</h4>${wrong.map(s=>`<span>${esc(s.name)} <small>${PLK_L[PLK.ans[s.id]]}</small></span>`).join("")||"<i>—</i>"}</div></div>`:""}
+    ${none.length?`<p class="hint" style="text-align:center">😶 ما جاوبوش: ${none.map(s=>esc(s.name)).join("، ")}</p>`:""}
+    <div class="row pkctl"><button class="btn pri big" id="pkNx">⬅ السؤال الجاي</button><button class="btn" id="pkSum">📊 ملخص الحصة</button><button class="btn" id="pkEnd">🏁 إنهاء</button></div>`, ()=>{ if(!PLK||!PLK.redraw) plkCamStop(); setTab("home"); });
+  PLK.redraw=false; sheetStill(); plkPush();
+  gsap.from(".pkbt i",{height:0,duration:.9,stagger:.12,ease:"power3.out"}); gsap.from(".pkpct",{scale:.6,opacity:0,duration:.6,ease:"back.out(2)"});
+  if(corr>=0){ setTimeout(()=>{ const w=$(".pkb.win"); if(!w) return; const r=w.getBoundingClientRect(); if(pct>=50){ SFX.win(); confetti(r.left+r.width/2,r.top,120); } else SFX.ok(); },900); }
+  $("#pkNx").onclick=()=>{ PLK.awarded=false; PLK.allIn=false; plkNext(); };
+  $("#pkSum").onclick=plkSummary; $("#pkEnd").onclick=()=>{ plkSummary(); };
+}
+function plkSummary(){ const c=S.classes.find(x=>x.id===PLK.cid)||cls(), H=PLK.hist.filter(h=>h.corr>=0);
+  const rows=c.students.filter(s=>s.card).map(s=>{ let ok=0,n=0; H.forEach(h=>{ if(!h.ids.includes(s.id)) return; n++; if(h.a[s.id]===h.corr) ok++; }); return {s,ok,n}; }).filter(r=>r.n).sort((a,b)=>b.ok-a.ok||a.s.card-b.s.card);
+  PLK.redraw=true; plkCamStop();
+  openSheet(`<h2>📊 ملخص صقرقر</h2><p class="hint">${H.length} سؤال بإجابة صح · ${PLK.hist.length-H.length} استطلاع</p>
+    ${rows.length?`<div class="pksum">${rows.map(r=>{ const p=Math.round(100*r.ok/r.n); return `<div class="pksr"><span class="pksa">${avatar(r.s)}</span><b>${esc(r.s.name)}</b><div class="pkprog"><i style="width:${p}%;background:${p>=80?"#22b573":p>=50?"#f5b301":"#e8384f"}"></i></div><em>${r.ok}/${r.n}</em></div>`; }).join("")}</div>`:`<div class="empty">لسه مفيش أسئلة اتصححت</div>`}
+    <div class="row pkctl"><button class="btn pri" id="pkMore">⬅ نكمّل أسئلة</button><button class="btn" id="pkHome">🏠 صقرقر</button></div>`, ()=>{ if(!PLK||!PLK.redraw) plkCamStop(); setTab("home"); });
+  PLK.redraw=false; sheetStill(); gsap.from(".pksr",{x:30,opacity:0,stagger:.04,duration:.35});
+  $("#pkMore").onclick=()=>{ PLK.awarded=false; PLK.allIn=false; plkNext(); }; $("#pkHome").onclick=openPlk; }
+/* ---- live mirror to the board screen (same teacher account on another device) ---- */
+let plkPushT=null;
+function plkPush(){ if(MODE!=="cloud"||!window.Cloud||!PLK) return; clearTimeout(plkPushT); plkPushT=setTimeout(()=>{ if(!PLK) return; const q=PLK.q;
+  try{ Cloud.saveMe({live:{kind:"plk",at:Date.now(),cid:PLK.cid,n:PLK.n,q:{q:q.q||"",ch:q.ch,a:PLK.reveal?q.a:null,quick:!!q.quick,math:!!q.math,poll:!!q.poll},ans:PLK.ans,reveal:!!PLK.reveal,pts:GSET.pts}}); }catch(e){} },400); }
+function plkDisplay(){ plkCamStop(); PLK=null; PLK_SHOW={live:LAST_LIVE&&LAST_LIVE.kind==="plk"&&Date.now()-LAST_LIVE.at<15*60e3?LAST_LIVE:null}; setBoard(true); plkShowDraw(); }
+function plkOnLive(L){ LAST_LIVE=L||null; if(!PLK_SHOW||!L||L.kind!=="plk") return; const prev=PLK_SHOW.live; PLK_SHOW.live=L;
+  if(prev&&prev.n===L.n&&prev.reveal===L.reveal&&$("#pkGrid")){ // same question: just light up new students
+    const st=plkShowStudents(); Object.keys(L.ans||{}).forEach(id=>{ const el=document.querySelector(`.pkst[data-sid="${id}"]`); if(el&&!el.classList.contains("in")){ el.classList.add("in"); gsap.fromTo(el,{scale:1.3},{scale:1,duration:.5,ease:"back.out(2)",clearProps:"transform"}); SFX.pop(); } });
+    const got=st.filter(s=>L.ans[s.id]!=null).length; $("#pkGot").textContent=got; $("#pkProg").style.width=(st.length?100*got/st.length:0)+"%"; return; }
+  plkShowDraw(); }
+function plkShowStudents(){ const L=PLK_SHOW.live, c=S.classes.find(x=>x.id===(L&&L.cid))||cls(); return plkCards(c).filter(s=>!isOut(s.id)); }
+function plkShowDraw(){ const L=PLK_SHOW&&PLK_SHOW.live;
+  const close=()=>{ if(PLK_SHOW&&!PLK_SHOW.redraw){ PLK_SHOW=null; setBoard(false); } setTab("home"); };
+  if(!L){ PLK_SHOW.redraw=true;
+    openSheet(`<h2>${emoL("eagle")} صقرقر — شاشة العرض</h2><div class="pkwait"><div class="pkhero">${sceneSVG()}<div class="pkhero-i"><span class="pkhf">${falconSVG({level:3,mood:"happy"})}</span></div></div>
+      <h3>افتح صقرقر من موبايلك بنفس الحساب واضغط «ابدأ»</h3><p class="hint">السؤال والطلاب اللي جاوبوا والنتيجة هيظهروا هنا لوحدهم 🦅</p></div>`, close);
+    PLK_SHOW.redraw=false; sheetStill(); const f=$(".pkhf .fal"); if(f) f.classList.add("flap"); return; }
+  const st=plkShowStudents(), q=L.q, got=st.filter(s=>L.ans&&L.ans[s.id]!=null).length;
+  PLK_SHOW.redraw=true;
+  if(!L.reveal){
+    openSheet(`<h2>${emoL("eagle")} صقرقر <small class="pkno">سؤال ${L.n}</small></h2>${plkQHTML(q)}
+      <div class="pkbar"><div class="pkcount"><b id="pkGot">${got}</b> / ${st.length} <span>جاوبوا</span></div><div class="pkprog"><i id="pkProg" style="width:${st.length?100*got/st.length:0}%"></i></div></div>
+      <div class="pkgrid" id="pkGrid">${st.map(s=>`<div class="pkst ${L.ans&&L.ans[s.id]!=null?"in":""}" data-sid="${s.id}"><b>${s.card}</b><span>${esc(s.name)}</span></div>`).join("")}</div>`, close);
+    gsap.from(".pko",{y:30,opacity:0,stagger:.07,duration:.4,ease:"back.out(1.7)",clearProps:"opacity,transform"});
+  } else {
+    const corr=q.a!=null?q.ch.indexOf(q.a):-1, cnt=q.ch.map(()=>0); st.forEach(s=>{ const v=L.ans[s.id]; if(v!=null&&v<cnt.length) cnt[v]++; });
+    const ans=st.filter(s=>L.ans[s.id]!=null), right=corr>=0?ans.filter(s=>L.ans[s.id]===corr):[], pct=ans.length&&corr>=0?Math.round(100*right.length/ans.length):null, max=Math.max(1,...cnt);
+    openSheet(`<h2>${emoL("eagle")} صقرقر <small class="pkno">سؤال ${L.n}</small></h2>
+      ${q.quick?"":`<div class="qcard pkq">${q.math?`<div class="qbig">${esc(q.q)}</div>`:`<div class="qtext">${esc(q.q)}</div>`}</div>`}
+      <div class="pkres">${pct!==null?`<div class="pkpct"><b>${pct}%</b><span>جاوبوا صح</span>${emoL(pct>=80?"party":pct>=50?"clap":"think")}</div>`:`<div class="pkpct"><b>${ans.length}</b><span>رأي</span>${emoL("idea")}</div>`}
+      <div class="pkbars">${q.ch.map((o,i)=>`<div class="pkb ${i===corr?"win":""} ${corr>=0&&i!==corr?"dim":""}" style="--k:${KCOL[i].c}"><em class="pkbn">${cnt[i]}</em><div class="pkbt"><i style="height:${100*cnt[i]/max}%"></i></div><b>${PLK_L[i]}</b><small>${q.quick?"":esc(o)}</small></div>`).join("")}</div></div>
+      ${corr>=0&&right.length?`<div class="pklists one"><div class="ok"><h4>🌟 أبطال السؤال (+${L.pts||1})</h4>${right.map(s=>`<span>${esc(s.name)}</span>`).join("")}</div></div>`:""}`, close);
+    gsap.from(".pkbt i",{height:0,duration:.9,stagger:.12,ease:"power3.out"});
+    if(corr>=0) setTimeout(()=>{ const w=$(".pkb.win"); if(!w) return; const r=w.getBoundingClientRect(); if(pct>=50){ SFX.win(); confetti(r.left+r.width/2,r.top,140); } else SFX.ok(); },900);
+  }
+  PLK_SHOW.redraw=false; sheetStill(); }
 
 // award without re-rendering the grid animations (used inside games)
 function awardQuiet(ids, skill){ const c=cls(), t=Date.now();
@@ -3911,7 +4164,7 @@ function startCloud(user){
       Cloud.listenNewSubs(processSubs);
       Cloud.listenThreads(l=>{ const before=liveThreads().filter(tUnread).length; THREADS=l; drawMsgBadge();
         if(liveThreads().filter(tUnread).length>before && !CHAT) SFX.msg(); });
-      Cloud.listenMe((d,local)=>{ if(local) return; setSchoolCode(d.school||null); S.banks=d.banks||[]; if(d.geminiKey!==undefined){ S.geminiKey=d.geminiKey; if(d.geminiKey) lsSet(AI_KEY,d.geminiKey); } migrateQs(); });
+      Cloud.listenMe((d,local)=>{ if(local) return; if(d.live) plkOnLive(d.live); setSchoolCode(d.school||null); S.banks=d.banks||[]; if(d.geminiKey!==undefined){ S.geminiKey=d.geminiKey; if(d.geminiKey) lsSet(AI_KEY,d.geminiKey); } migrateQs(); });
       Cloud.listenKids(kl=>{ kidsReady=true; let changed=false; const oldMeta=KIDMETA; KIDMETA={}; kl.forEach(k=>KIDMETA[k.code]=k);
         kl.forEach(k=>{ const o=oldMeta[k.code]; if(k.req && (!o || !o.req || o.req.at!==k.req.at) && Object.keys(oldMeta).length){ SFX.msg(); toast(`🙋 ${k.name} طالب «${k.req.t}» من المتجر`); changed=true; }
           if(!k.req && o && o.req) changed=true; });

@@ -30,3 +30,11 @@ for f in pathlib.Path("src/lottie").glob("*.json"): shutil.copy(f,"dist/lottie/"
 pathlib.Path("dist/lottie/emo").mkdir(exist_ok=True)
 for f in pathlib.Path("src/lottie/emo").glob("*.json"): shutil.copy(f,"dist/lottie/emo/"+f.name)
 subprocess.run(["npx","esbuild","node_modules/qrcode-generator/dist/qrcode.js","--minify","--outfile=dist/qr.js"],check=True)
+# صقرقر: card scanner (js-aruco2, MIT) + ARUCO_MIP_25h7 dictionary (BSD) — loaded lazily
+plk = "(function(){\n" + "".join(pathlib.Path("src/vendor/aruco/"+f).read_text(encoding="utf-8")+"\n" for f in ("cv.js","aruco.js","aruco_mip_25h7.js")) + "}).call(window);\n"
+pathlib.Path("dist/plk.src.js").write_text(plk, encoding="utf-8")
+subprocess.run(["npx","esbuild","dist/plk.src.js","--minify","--legal-comments=none","--banner:js=/* js-aruco2 (MIT) Damiano Falcioni & Juan Mellado; ARUCO_MIP_25h7 dictionary (BSD) Rafael Munoz Salinas. Licenses: plk-LICENSE.txt */","--outfile=dist/plk.js"],check=True)
+pathlib.Path("dist/plk.src.js").unlink()
+import re as _re
+_dic = pathlib.Path("src/vendor/aruco/aruco_mip_25h7.js").read_text(encoding="utf-8")
+pathlib.Path("dist/plk-LICENSE.txt").write_text("js-aruco2\n"+pathlib.Path("src/vendor/aruco/LICENSE.txt").read_text(encoding="utf-8")+"\n\nARUCO_MIP_25h7 dictionary\n"+_re.search(r"/\*\*?(.*?)\*/",_dic,_re.S).group(1), encoding="utf-8")
