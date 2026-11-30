@@ -15,6 +15,28 @@ export function check(op, path, before, after, auth, get) {
     if (op === "create") return after.owner === uid ? "" : deny("owner mismatch");
     if (op === "update") return before.owner === uid && after.owner === uid ? "" : deny("not owner");
   }
+  if (p[0] === "live" && p.length === 2) {
+    if (op === "get") return "";
+    if (!uid) return "no auth";
+    if (op === "create") { const c = get("classes/" + p[1]); return after.owner === uid && c && c.owner === uid ? "" : deny("live create"); }
+    if (op === "update") return before.owner === uid && after.owner === uid ? "" : deny("live update");
+    if (op === "delete") return before.owner === uid ? "" : deny();
+    return deny("live list");
+  }
+  if (p[0] === "live" && p[2] === "p" && p.length === 4) {
+    const cid = p[1], code = p[3], L = get("live/" + cid) || {};
+    if (op === "get") return "";
+    if (op === "list" || op === "delete") return uid && L.owner === uid ? "" : deny("live p list");
+    const d = after, k = kid(code);
+    if (!Object.keys(d).every(x => ["g", "sid", "name", "n", "i", "at"].includes(x))) return "live p keys";
+    if (!k || k.cid !== cid || k.sid !== d.sid) return "live p kid";
+    if (typeof d.name !== "string" || d.name.length > 40 || !Number.isInteger(d.n) || !Number.isInteger(d.i) || !Number.isInteger(d.at) || d.i < -1 || d.i >= 6) return "live p shape";
+    if (L.on !== true || L.g !== d.g) return "live p off";
+    if (d.i === -1) return "";
+    if (d.n !== L.n || L.ph !== "q") return "live p not now";
+    if (before && before.g === d.g && before.n === d.n && before.i !== -1) return "live p answered";
+    return "";
+  }
   if ((p[0] === "users" || p[0] === "parents") && p.length === 2) return uid && uid === p[1] ? "" : deny("not self");
   if (p[0] === "kids" && p.length === 2) {
     if (op === "get") return "";

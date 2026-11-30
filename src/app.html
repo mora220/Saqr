@@ -984,6 +984,61 @@ body.board .pkgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}bod
 .pkn{position:absolute;top:8mm;left:10mm;font:800 11mm/1 'Baloo Bhaijaan 2',sans-serif;color:#c4c9d2}.pkn.r{top:auto;left:auto;bottom:8mm;right:10mm;transform:rotate(180deg)}
 .pkf{position:absolute;bottom:5mm;left:0;right:0;text-align:center;font:700 3.2mm 'Baloo Bhaijaan 2',sans-serif;color:#9aa1ad;display:flex;align-items:center;justify-content:center;gap:2mm}
 .pkf span .fal{width:6mm;height:6mm;display:block}
+
+/* ===== الألعاب عن بعد ===== */
+.rgbanner{margin:14px 0 4px;border-radius:24px;padding:12px;background:linear-gradient(135deg,#e9f9f5,#eef1ff);border:2px dashed #9fd9cb}
+.rgbanner.on{border:2px solid #14a38b;background:linear-gradient(135deg,#dff7f0,#e8ecff)}
+.rgbh b{display:block;font-size:1.15rem}.rgbh small{color:var(--muted);font-weight:700}
+.rgmini,.rgmodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.rgm{position:relative;border-radius:20px;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2));padding:10px 10px 12px;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:center;gap:4px;min-height:120px}
+.rgm .gface .emol{width:58px;height:58px;display:block}.rgm b{font-size:1rem;line-height:1.3}.rgm small{font-size:.74rem;opacity:.92;line-height:1.45;font-weight:600}
+.rgmodes .rgm{opacity:.6;min-height:170px}.rgmodes .rgm.on{opacity:1;outline:4px solid #fff;box-shadow:0 0 0 7px var(--c1),0 10px 24px rgba(0,0,0,.2)}
+.seg2 .sl{align-self:center;font-weight:700;margin-inline-start:6px}
+.rlobby{background:linear-gradient(160deg,#3d5bd9,#26318f);color:#fff;border-radius:24px;padding:14px;margin:6px 0 10px}
+.rlhow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rlhow>div{background:rgba(255,255,255,.14);border-radius:16px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;font-weight:800;position:relative}
+.rlhow>div b{position:absolute;top:6px;right:8px;width:22px;height:22px;border-radius:50%;background:#ffd84d;color:#26318f;font-size:.8rem;display:grid;place-items:center}
+.rlhow .fe{width:40px;height:40px}.rlurl{text-align:center;margin-top:10px;font-weight:800;font-size:1.15rem;background:rgba(0,0,0,.2);border-radius:12px;padding:6px;word-break:break-all}
+.rlcount{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:1.2rem}.rlcount b{font-size:2.4rem;color:#22b573}.rlcount .emol{width:46px;height:46px}
+.rljoin{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:90px;align-content:flex-start;padding:6px}
+.rlj{display:flex;flex-direction:column;align-items:center;width:78px;font-weight:800;font-size:.85rem}.rlj .fal{width:58px;height:58px}
+.rlj b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:78px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.rlcd{font-size:min(40vw,260px);font-weight:800;text-align:center;color:var(--violet);line-height:1.2;margin-top:6vh}
+.rlq{position:relative}.rlring{position:absolute;top:-6px;left:-4px;width:64px;height:64px}.rlring b{color:var(--ink);font-size:1.35rem}
+.rlq .pkq{padding-inline-start:70px}
+.pkst b i{display:block;width:14px;height:14px;border-radius:50%}
+.rltop{background:#fff;border-radius:20px;box-shadow:0 6px 18px rgba(27,42,74,.08);padding:12px;margin:8px 0}.rltop h3{margin:0 0 8px}
+.rlrow{display:flex;align-items:center;gap:8px;margin:6px 0}.rlrow .rk{width:30px;text-align:center;font-weight:800;font-size:1.2rem}.rlrow .av .fal{width:40px;height:40px}
+.rlrow b{width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rlrow em{font-style:normal;font-weight:800;min-width:50px;text-align:center}
+.rlrow .pkprog i{background:linear-gradient(90deg,#7b5cd6,#b49cf5)}
+.rltug,.rlrace{height:clamp(190px,30vh,260px);margin:8px 0}
+#klive{position:fixed;inset:0;z-index:60;background:linear-gradient(170deg,#26318f,#3d5bd9 45%,#7b5cd6);color:#fff;overflow:auto;padding:12px 14px 30px;display:flex;flex-direction:column}
+.klh{display:flex;align-items:center;gap:8px;font-weight:800}.klh>span:first-child{flex:1}.kltm{padding:4px 12px;border-radius:999px}
+.klx{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-size:1.1rem}
+.klc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.klc h2{margin:0;font-size:clamp(1.6rem,6vw,2.4rem)}.klc p{margin:0;font-size:1.15rem;font-weight:700}
+.klav .fal{width:150px;height:150px}.klbig .emol{width:130px;height:130px;display:block}
+.klc.ok{text-shadow:0 2px 0 rgba(0,0,0,.15)}.klpts{font-size:3rem;font-weight:800;color:#ffd84d}
+.kltbig{padding:10px 22px;border-radius:18px;font-weight:800;font-size:1.3rem;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.kldots i{font-style:normal;animation:kdot 1.2s infinite}.kldots i:nth-child(2){animation-delay:.2s}.kldots i:nth-child(3){animation-delay:.4s}
+@keyframes kdot{0%,100%{opacity:.2}50%{opacity:1}}
+.klq{flex:1;display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.klnum{font-weight:800;opacity:.85}.kltime{height:10px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}.kltime i{display:block;height:100%;width:100%;border-radius:999px;transition:width .2s linear}
+.klqt{background:#fff;color:var(--ink);border-radius:20px;padding:16px;font-weight:800;font-size:clamp(1.3rem,5.5vw,2rem);text-align:center;unicode-bidi:plaintext;line-height:1.5}
+.klqt.m{direction:ltr;font-size:clamp(2rem,9vw,3.4rem)}
+.klopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;align-content:start}
+.klopts .pko{min-height:min(22vh,150px);font-size:clamp(1.1rem,4.6vw,1.6rem);flex-direction:column;justify-content:center;text-align:center}
+.klopts .pko:disabled{opacity:.5}.klopts .pko.pick{opacity:1;outline:4px solid #fff}
+.kldone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}.kldone .emol{width:100px;height:100px}.kldone b{font-size:1.5rem}
+.kldone .pko{min-width:220px}
+.pko.sm{display:inline-flex;min-height:0;padding:4px 10px;font-size:1rem;vertical-align:middle}.pko.sm i{width:28px;height:28px;font-size:1rem}
+.kltug{display:flex;align-items:center;gap:8px;width:100%;max-width:420px}.kltug span{padding:4px 10px;border-radius:10px;font-weight:800}.kltug .pkprog{height:16px;background:rgba(255,255,255,.25)}
+.klrace{width:100%;max-width:420px;display:flex;flex-direction:column;gap:6px}.klrace>div{display:flex;align-items:center;gap:8px}.klrace b{width:80px;background:#fff;border-radius:8px;padding:2px 6px}.klrace .pkprog{background:rgba(255,255,255,.25)}
+.kltop{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.kltop span{background:rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-weight:800}
+.kliveb{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:59;background:#e8384f;color:#fff;font-weight:800;padding:12px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(232,56,79,.4);animation:bob2 2s ease-in-out infinite}
+@media (max-width:560px){ .rgmini,.rgmodes{grid-template-columns:1fr}.rgm{flex-direction:row;min-height:0;text-align:right}.rgmodes .rgm{min-height:0}.rgm .gface .emol{width:44px;height:44px}.rlhow{grid-template-columns:1fr}.rlhow>div{flex-direction:row} }
+body.board .klqt,body.board .rlq .qtext{font-size:2.6rem}
 </style>
 </head>
 <body>
@@ -2430,9 +2485,13 @@ function openGames(){
     ["quiz","🎯","سؤال الصقر","الصقر يختار طالب وسط تشويق، وسؤال اختيار من متعدد بعدّاد وقت — الطالب يختار والدرجة تتسجل","#3d5bd9","#26318f"],
     ["plk","🪪","صقرقر","كل طالب يرفع كارت ورقي بإجابته، وانت تمسح الفصل كله بكاميرا الموبايل في ثواني — من غير أجهزة للطلاب","#0fa3a3","#0b5e6b"],
     ["bank","📚","بنوك الأسئلة",`أسئلة أي مادة بالوحدات والدروس (${(S.banks||[]).reduce((a,x)=>a+bankCount(x),0)} سؤال)`,"#5b6b8c","#27407a"]];
-  openSheet(`<h2>🎮 الألعاب التعليمية</h2><p class="hint">ألعاب لأي مادة — اسأل شفهياً أو من بنك الأسئلة، واعرضها على السبورة (📺). النقاط بتتسجّل تلقائياً 🦅</p>
+  const RG=`<div class="rgbanner ${S.remote?"on":""}"><div class="rgbh"><b>💻 ألعاب عن بعد</b><small>${S.remote?"وضع الحصة عن بعد شغّال — الطلاب يجاوبوا من أجهزتهم":"الطلاب يدخلوا من حساباتهم ويلعبوا معاك من بيوتهم"}</small></div>
+    <div class="rgmini">${Object.entries(RMODES).map(([k,m])=>`<button class="rgm" data-rg="${k}" style="--c1:${m.c1};--c2:${m.c2}"><span class="gface">${emoL(m.live)}</span><b>${m.t}</b></button>`).join("")}</div></div>`;
+  openSheet(`<h2>🎮 الألعاب التعليمية</h2>${S.remote?RG+`<div class="sgh" style="margin-top:14px">🖥 ألعاب تشاركها على الشاشة</div>`:`<p class="hint">ألعاب لأي مادة — اسأل شفهياً أو من بنك الأسئلة، واعرضها على السبورة (📺). النقاط بتتسجّل تلقائياً 🦅</p>`}
     <div class="gcards2">${G.map(([k,e,t,d,c1,c2])=>`<button class="gc2" data-g="${k}" style="--c1:${c1};--c2:${c2}"><span class="gsky">${k==="bank"?"":sceneSVG({night:k==="quiz"||k==="memory"||k==="jep"})}</span><span class="gface">${GLIVE[k]?emoL(GLIVE[k]):emo(e)}</span><span class="gtxt"><b>${t}</b><small>${d}</small></span></button>`).join("")}</div>`, ()=>setTab("home"));
-  gsap.from(".gc2",{y:30,opacity:0,stagger:.06,duration:.45,ease:"back.out(1.6)"});
+  gsap.from(".gc2,.rgm",{y:30,opacity:0,stagger:.05,duration:.45,ease:"back.out(1.6)"});
+  if(!S.remote) $(".gcards2").insertAdjacentHTML("afterend",RG);
+  document.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>{ ac(); openRemoteGames(b.dataset.rg); });
   document.querySelectorAll(".gc2").forEach(b=>b.onclick=()=>{ ac(); const g=b.dataset.g; ({cloud:cloudSetup,tug:tugSetup,race:raceSetup,egg:eggGame,wheel:wheelGame,chest:chestGame,memory:memSetup,jep:jepSetup,word:wordSetup,quiz:quizGame,plk:openPlk,bank:openBanks})[g](); });
 }
 
@@ -2664,6 +2723,211 @@ function plkShowDraw(){ const L=PLK_SHOW&&PLK_SHOW.live;
     if(corr>=0) setTimeout(()=>{ const w=$(".pkb.win"); if(!w) return; const r=w.getBoundingClientRect(); if(pct>=50){ SFX.win(); confetti(r.left+r.width/2,r.top,140); } else SFX.ok(); },900);
   }
   PLK_SHOW.redraw=false; sheetStill(); }
+
+/* ===== الألعاب عن بعد: الطالب يدخل من حسابه (كود الطالب) ويجاوب من جهازه في نفس اللحظة ===== */
+const RMODES={
+  quiz:{t:"مسابقة الصقر المباشرة",e:"🎯",d:"كل طالب يجاوب من جهازه — الأصح والأسرع يتصدر",c1:"#3d5bd9",c2:"#26318f",live:"target"},
+  tug:{t:"شد الحبل عن بعد",e:"🪢",d:"الفصل فريقين — إجابات كل فريق الصح بتشد الحبل ناحيته",c1:"#ff8a3d",c2:"#c2452d",live:"muscle"},
+  race:{t:"سباق الأسراب عن بعد",e:"🏁",d:"أسراب بتتسابق — كل ما الإجابات الصح تزيد السرب يطير لقدام",c1:"#22b573",c2:"#0f8c6e",live:"rocket"}};
+const RSET={mode:"quiz",nq:10,dur:20,nt:2};
+let RL=null, rlUnsub=null, rlTick=null, rlNextT=null;
+function rlCloudOk(){ if(MODE==="cloud"&&window.Cloud) return true; toast("الألعاب عن بعد محتاجة تسجيل دخول بحساب المعلم 🔑"); return false; }
+function openRemoteGames(mode){ if(!rlCloudOk()) return; const c=cls(); if(!c.students.length){ toast("ضيف طلاب الأول"); return; }
+  if(mode) RSET.mode=mode;
+  if(!hasBankQs()){ openSheet(`<h2>💻 الألعاب عن بعد</h2><div class="gprev">${sceneSVG()}<div class="gprev-f"><span>${falconSVG({level:2,mood:"happy"})}</span></div></div>
+      <div class="empty"><b>الألعاب عن بعد بتشتغل بأسئلة اختيار من متعدد</b><br>ضيف أسئلة في بنك الأسئلة الأول — والطلاب يجاوبوا من أجهزتهم</div>
+      <div class="row" style="justify-content:center;gap:8px"><button class="btn pri big" id="rgBank">📚 بنك الأسئلة</button><button class="btn vio big" id="rgAI">✨ صقر بيجهزلك الأسئلة</button></div>`, ()=>setTab("home"));
+    sheetStill(); $("#rgBank").onclick=()=>openBanks(); $("#rgAI").onclick=()=>openAIGen(); return; }
+  GSET.src="bank";
+  openSheet(`<h2>💻 الألعاب عن بعد</h2><p class="hint">الطلاب يدخلوا صقر من أجهزتهم بكود الطالب، واللعبة بتظهرلهم لوحدها. انت تشارك شاشتك وهم يجاوبوا 🦅</p>
+    <div class="rgmodes">${Object.entries(RMODES).map(([k,m])=>`<button class="rgm ${RSET.mode===k?"on":""}" data-rm="${k}" style="--c1:${m.c1};--c2:${m.c2}"><span class="gface">${emoL(m.live)}</span><b>${m.t}</b><small>${m.d}</small></button>`).join("")}</div>
+    <b>الأسئلة</b>${srcPicker(true)}
+    <div class="seg2"><span class="sl">عدد الأسئلة:</span>${[5,10,15].map(v=>`<button data-nq="${v}" class="${RSET.nq===v?"on":""}">${v}</button>`).join("")}
+      <span class="sl">الوقت:</span>${[10,20,30].map(v=>`<button data-dur="${v}" class="${RSET.dur===v?"on":""}">${v}ث</button>`).join("")}</div>
+    <div class="seg2"><span class="sl">النقاط للإجابة الصح:</span>${[1,2,3].map(v=>`<button data-pts="${v}" class="${GSET.pts===v?"on":""}">${v}</button>`).join("")}
+      ${RSET.mode==="race"?`<span class="sl">الأسراب:</span>${[2,3,4].map(v=>`<button data-nt="${v}" class="${RSET.nt===v?"on":""}">${v}</button>`).join("")}`:""}</div>
+    <div class="row" style="justify-content:center;margin-top:12px"><button class="btn pri big" id="rgGo">🚀 افتح اللعبة للطلاب</button></div>`, ()=>setTab("home"));
+  sheetStill(); gsap.from(".rgm",{y:24,opacity:0,stagger:.07,duration:.4,ease:"back.out(1.6)"});
+  bindSrc(()=>openRemoteGames());
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>openRemoteGames(b.dataset.rm));
+  document.querySelectorAll("[data-nq]").forEach(b=>b.onclick=()=>{ RSET.nq=+b.dataset.nq; openRemoteGames(); });
+  document.querySelectorAll("[data-dur]").forEach(b=>b.onclick=()=>{ RSET.dur=+b.dataset.dur; openRemoteGames(); });
+  document.querySelectorAll("[data-pts]").forEach(b=>b.onclick=()=>{ GSET.pts=+b.dataset.pts; openRemoteGames(); });
+  document.querySelectorAll("[data-nt]").forEach(b=>b.onclick=()=>{ RSET.nt=+b.dataset.nt; openRemoteGames(); });
+  $("#rgGo").onclick=()=>{ ac(); rlStart(); };
+}
+function rlStart(){ const c=cls(); ensureCodes(); save();
+  const nt=RSET.mode==="tug"?2:RSET.mode==="race"?RSET.nt:0;
+  RL={cid:c.id,g:uid(),mode:RSET.mode,nq:RSET.nq,dur:RSET.dur,pts:GSET.pts,n:0,ph:"lobby",q:null,corr:-1,joined:{},ans:{},score:{},tm:{},
+    teams:TEAMS.slice(0,nt).map(t=>({n:t.n,c:t.c,s:0})),pos:0,res:{},hist:[],redraw:false};
+  if(rlUnsub) rlUnsub(); rlUnsub=Cloud.listenLiveP(c.id,rlOnP);
+  rlPush(); rlView(); }
+function rlClass(){ return S.classes.find(x=>x.id===(RL&&RL.cid))||cls(); }
+function rlStu(sid){ return rlClass().students.find(s=>s.id===sid); }
+function rlPush(){ if(!RL) return; const L=RL;
+  const top=L.mode==="quiz"?Object.entries(L.score).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([sid,v])=>{ const s=rlStu(sid); return [firstName(s?s.name:"")||"طالب",v,sid]; }):[];
+  try{ Cloud.liveSet(L.cid,{on:L.ph!=="off",g:L.g,mode:L.mode,title:RMODES[L.mode].t,ph:L.ph,n:L.n,nq:L.nq,dur:L.dur,qAt:L.qAt||0,
+    q:L.q?{q:L.q.q,ch:L.q.ch,math:!!L.q.math}:null,a:L.ph==="rev"||L.ph==="end"?L.corr:-1,res:L.ph==="rev"||L.ph==="end"?L.res:{},top,
+    teams:L.teams,tm:L.tm,pos:L.pos,cls:rlClass().name,teacher:(USER&&USER.displayName)||""}); }catch(e){} }
+function rlAssign(sid){ if(!RL.teams.length||RL.tm[sid]!=null) return; const cnt=RL.teams.map((t,i)=>Object.values(RL.tm).filter(x=>x===i).length); let best=0; cnt.forEach((n,i)=>{ if(n<cnt[best]) best=i; }); RL.tm[sid]=best; }
+let rlPushT=null;
+function rlOnP(list){ if(!RL) return; let nj=false, na=false;
+  list.forEach(d=>{ if(d.g!==RL.g) return; if(!RL.joined[d.code]){ RL.joined[d.code]={sid:d.sid,name:d.name}; nj=true; if(RL.ph!=="lobby"){ rlAssign(d.sid); } }
+    if(RL.ph==="q"&&d.n===RL.n&&d.i>=0&&!RL.ans[d.code]){ RL.ans[d.code]={i:d.i,t:Date.now()-RL.qT,sid:d.sid}; na=true; } });
+  if(nj){ if(RL.ph==="lobby") rlLobbyJoined(); else { clearTimeout(rlPushT); rlPushT=setTimeout(rlPush,600); } SFX.pop(); }
+  if(na&&RL.ph==="q"){ rlAnsweredUI(); SFX.click(); const nJ=Object.keys(RL.joined).length, nA=Object.keys(RL.ans).length; if(nJ&&nA>=nJ){ clearInterval(rlTick); setTimeout(()=>{ if(RL&&RL.ph==="q") rlReveal(); },700); } } }
+function rlSheet(html){ RL.redraw=true; openSheet(html, ()=>{ if(RL&&!RL.redraw) rlStop(); setTab("home"); }); RL.redraw=false; sheetStill(); }
+function rlStop(){ clearInterval(rlTick); clearTimeout(rlNextT); if(rlUnsub){ rlUnsub(); rlUnsub=null; } if(RL){ try{ Cloud.liveOff(RL.cid); }catch(e){} } RL=null; }
+function rlJoinedHTML(){ const js=Object.values(RL.joined); return js.map(j=>{ const s=rlStu(j.sid); return `<span class="rlj" data-sid="${j.sid}">${s?avatar(s,"happy"):""}<b>${esc(firstName(j.name))}</b></span>`; }).join(""); }
+function rlView(){ const L=RL, m=RMODES[L.mode], nJ=Object.keys(L.joined).length;
+  rlSheet(`<h2>${emo(m.e)} ${m.t}</h2>
+    <div class="rlobby"><div class="rlhow"><div><b>1</b>${emo("📱")}<span>افتحوا صقر من أجهزتكم</span></div><div><b>2</b>${emo("🔑")}<span>ادخلوا بكود الطالب</span></div><div><b>3</b>${emo("🎮")}<span>اللعبة هتظهرلكم لوحدها</span></div></div>
+      <div class="rlurl" dir="ltr">${esc(location.origin+location.pathname)}</div></div>
+    <div class="rlcount"><b id="rlN">${nJ}</b> <span>طالب دخل اللعبة</span>${emoL("eagle")}</div>
+    <div class="rljoin" id="rlJ">${rlJoinedHTML()||`<p class="hint" id="rlWait">مستنيين الطلاب يدخلوا…</p>`}</div>
+    <div class="row" style="justify-content:center;gap:8px;margin-top:12px"><button class="btn pri big" id="rlGo" ${nJ?"":"disabled"}>▶️ ابدأ اللعبة</button><button class="btn" id="rlAtt">📋 سجّل الحضور من اللي دخلوا</button><button class="btn red" id="rlX">إلغاء</button></div>`);
+  gsap.from(".rlhow>div",{y:20,opacity:0,stagger:.08,duration:.4});
+  $("#rlGo").onclick=()=>{ Object.values(L.joined).forEach(j=>rlAssign(j.sid)); rlCountdown(); };
+  $("#rlAtt").onclick=rlTakeAtt; $("#rlX").onclick=()=>{ rlStop(); openRemoteGames(); };
+}
+function rlLobbyJoined(){ const n=Object.keys(RL.joined).length; if(!$("#rlJ")){ return; } $("#rlN").textContent=n; $("#rlJ").innerHTML=rlJoinedHTML(); $("#rlGo").disabled=!n;
+  const last=$("#rlJ .rlj:last-child"); if(last) gsap.from(last,{scale:0,duration:.5,ease:"back.out(2)"}); rlPush(); }
+function rlTakeAtt(){ const c=rlClass(), day=todayKey(); if(isWeekend(day)){ toast("النهارده إجازة"); return; } c.att=c.att||{};
+  const rec=c.att[day]||(c.att[day]={s:{},t:Date.now()}); if(S.remote) rec.r=true;
+  const inn=new Set(Object.values(RL.joined).map(j=>j.sid)); c.students.forEach(s=>{ if(inn.has(s.id)) delete rec.s[s.id]; else if(!rec.s[s.id]||rec.s[s.id]==="p") rec.s[s.id]="a"; });
+  save(); render(); SFX.pos(); toast(`📋 اتسجّل ${inn.size} ${S.remote?"حاضر عن بعد":"حاضر"} و${c.students.length-inn.size} غائب`); }
+function rlCountdown(){ rlSheet(`<h2>${emo(RMODES[RL.mode].e)} ${RMODES[RL.mode].t}</h2><div class="rlcd" id="rlCd"></div>`);
+  let k=3; const step=()=>{ if(!RL||!$("#rlCd")) return; if(k===0){ SFX.go(); rlNextQ(); return; } $("#rlCd").textContent=k; SFX.beep(); gsap.fromTo("#rlCd",{scale:1.8,opacity:0},{scale:1,opacity:1,duration:.5,ease:"back.out(2)"}); k--; setTimeout(step,850); }; step(); }
+function rlPick(){ for(let i=0;i<30;i++){ const x=withChoices(nextQ()); if(x.ch&&x.ch.length>1){ let ch=x.ch.slice(); if(ch.length>4) ch=[x.a,...ch.filter(o=>o!==x.a).slice(0,3)].sort(()=>Math.random()-.5); return {q:x.q,math:x.math,ch,a:x.a}; } } return null; }
+function rlNextQ(){ const L=RL; clearTimeout(rlNextT); L.q=rlPick(); if(!L.q){ toast("مفيش أسئلة كفاية في الاختيار ده"); rlEnd(); return; }
+  L.n++; L.ph="q"; L.ans={}; L.res={}; L.corr=L.q.ch.indexOf(L.q.a); L.qT=Date.now(); L.qAt=Date.now(); rlPush();
+  const C=2*Math.PI*30, js=Object.values(L.joined);
+  rlSheet(`<h2>${emo(RMODES[L.mode].e)} ${RMODES[L.mode].t} <small class="pkno">سؤال ${L.n} من ${L.nq}</small></h2>
+    <div class="rlq"><div class="qcard pkq" id="rlQ">${L.q.math?`<div class="qbig">${esc(L.q.q)}</div>`:`<div class="qtext">${esc(L.q.q)}</div>`}</div>
+      <div class="qring rlring"><svg viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" stroke="#e9edf5" stroke-width="7" fill="none"/><circle id="rlArc" cx="35" cy="35" r="30" stroke="#7b5cd6" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${C}"/></svg><b id="rlT">${L.dur}</b></div></div>
+    <div class="pkopts">${L.q.ch.map((o,i)=>`<div class="pko" style="--k:${KCOL[i].c}"><i>${KCOL[i].s}</i><span>${esc(o)}</span></div>`).join("")}</div>
+    <div class="pkbar"><div class="pkcount"><b id="pkGot">0</b> / ${js.length} <span>جاوبوا</span></div><div class="pkprog"><i id="pkProg" style="width:0%"></i></div></div>
+    <div class="pkgrid" id="rlG">${js.map(j=>`<div class="pkst" data-sid="${j.sid}"><b>${RL.teams.length?`<i style="background:${RL.teams[RL.tm[j.sid]||0].c}"></i>`:"✓"}</b><span>${esc(firstName(j.name))}</span></div>`).join("")}</div>
+    <div class="row pkctl"><button class="btn vio" id="rlRev">👀 اكشف الإجابة دلوقتي</button><button class="btn" id="rlSkip">⏭ سؤال تاني</button><button class="btn red" id="rlFin">🏁 إنهاء اللعبة</button></div>`);
+  gsap.from(".pko",{y:30,opacity:0,stagger:.07,duration:.4,ease:"back.out(1.7)",clearProps:"opacity,transform"}); gsap.from("#rlQ",{scale:.9,opacity:0,duration:.4});
+  $("#rlRev").onclick=()=>rlReveal(); $("#rlSkip").onclick=()=>{ L.nq++; rlNextQ(); }; $("#rlFin").onclick=()=>rlEnd();
+  clearInterval(rlTick); rlTick=setInterval(()=>{ if(!RL||RL.ph!=="q"){ clearInterval(rlTick); return; } const left=Math.max(0,Math.ceil(L.dur-(Date.now()-L.qT)/1000)); const t=$("#rlT"); if(!t) return;
+    t.textContent=left; $("#rlArc").style.strokeDashoffset=C*(1-left/L.dur); if(left<=5&&left>0) SFX.tick(); if(left<=0){ clearInterval(rlTick); SFX.alarm(); rlReveal(); } },250);
+}
+function rlAnsweredUI(){ const js=Object.keys(RL.joined).length, n=Object.keys(RL.ans).length; const a=$("#pkGot"), p=$("#pkProg"); if(a) a.textContent=n; if(p) p.style.width=(js?100*n/js:0)+"%";
+  Object.values(RL.ans).forEach(x=>{ const el=document.querySelector(`#rlG .pkst[data-sid="${x.sid}"]`); if(el&&!el.classList.contains("in")){ el.classList.add("in"); gsap.fromTo(el,{scale:1.25},{scale:1,duration:.45,ease:"back.out(2)",clearProps:"transform"}); } }); }
+function rlReveal(){ const L=RL; if(!L||L.ph!=="q") return; clearInterval(rlTick); L.ph="rev";
+  const corr=L.corr, cnt=L.q.ch.map(()=>0), right=[]; L.res={};
+  Object.values(L.joined).forEach(j=>{ const a=Object.values(L.ans).find(x=>x.sid===j.sid); if(!a){ L.res[j.sid]=[-1,0,L.score[j.sid]||0]; return; }
+    if(a.i<cnt.length) cnt[a.i]++; const ok=a.i===corr; let g=0;
+    if(ok){ right.push(j.sid); g=L.mode==="quiz"?Math.round(500+500*Math.max(0,1-a.t/(L.dur*1000))):100; }
+    L.score[j.sid]=(L.score[j.sid]||0)+g; L.res[j.sid]=[ok?1:0,g,L.score[j.sid]]; });
+  if(right.length) awardQuiet(right,{...GAME_OK,v:L.pts});
+  // team modes: share of each team that answered right
+  const frac=L.teams.map((t,i)=>{ const mem=Object.values(L.joined).filter(j=>L.tm[j.sid]===i); return mem.length?mem.filter(j=>right.includes(j.sid)).length/mem.length:0; });
+  let over=false;
+  if(L.mode==="tug"){ const d=Math.round((frac[0]-frac[1])*45); L.pos=Math.max(-100,Math.min(100,L.pos+(d||0))); L.teams[0].s+=Math.round(frac[0]*100); L.teams[1].s+=Math.round(frac[1]*100); if(Math.abs(L.pos)>=100) over=true; }
+  if(L.mode==="race"){ const step=100/Math.max(3,L.nq*.7); L.teams.forEach((t,i)=>{ t.s=Math.min(100,Math.round(t.s+frac[i]*step)); }); if(L.teams.some(t=>t.s>=100)) over=true; }
+  if(L.n>=L.nq) over=true;
+  L.hist.push({n:L.n,right:right.length,ans:Object.keys(L.ans).length});
+  rlPush();
+  const ans=Object.keys(L.ans).length, pct=ans?Math.round(100*right.length/ans):0, max=Math.max(1,...cnt);
+  let panel="";
+  if(L.mode==="quiz"){ const top=Object.entries(L.score).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,5), mx=Math.max(1,...top.map(x=>x[1]));
+    panel=`<div class="rltop"><h3>🏆 أعلى 5</h3>${top.map(([sid,v],i)=>{ const s=rlStu(sid); return `<div class="rlrow"><span class="rk">${["🥇","🥈","🥉","4","5"][i]}</span><span class="av">${s?avatar(s,"happy"):""}</span><b>${esc(firstName(s?s.name:""))}</b><div class="pkprog"><i style="width:${100*v/mx}%"></i></div><em>${v}</em></div>`; }).join("")||`<p class="hint">لسه محدش جاوب صح</p>`}</div>`; }
+  else if(L.mode==="tug"){ const A=L.teams[0], B=L.teams[1];
+    panel=`<div class="tugscene rltug">${sceneSVG()}<div class="tsc"><span style="background:${A.c}">${esc(A.n)} · ${Math.round(frac[0]*100)}%</span><span style="background:${B.c}">${esc(B.n)} · ${Math.round(frac[1]*100)}%</span></div>
+      <div class="tline"></div><div class="tzone za" style="background:${A.c}"></div><div class="tzone zb" style="background:${B.c}"></div>
+      <div class="tmove" id="rlTug"><div class="rope"><i class="rib"></i></div><div class="crew ca">${[0,1,2].map(i=>`<span class="tf tfa" style="--i:${i}">${falconSVG({level:1,body:A.c,mood:"happy"})}</span>`).join("")}</div><div class="crew cb">${[0,1,2].map(i=>`<span class="tf tfb" style="--i:${i}">${falconSVG({level:1,body:B.c,mood:"happy"})}</span>`).join("")}</div></div>
+      <div class="tmeter"><i style="--w:${50+L.pos/2}%;background:linear-gradient(90deg,${B.c},${A.c})"></i></div></div>`; }
+  else { panel=`<div class="rscene rlrace">${sceneSVG()}<div class="fin"><span>🏁</span></div>${L.teams.map((t,i)=>`<div class="rlane" style="top:${8+i*(84/L.teams.length)}%;height:${84/L.teams.length}%"><span class="rtag" style="background:${t.c}">${esc(t.n.replace("سرب ",""))} <b>${Math.round(frac[i]*100)}%</b></span>
+      <span class="rbird" id="rlb${i}" style="right:${4+t.s*.84}%">${falconSVG({level:t.s>=100?2:1,body:t.c,mood:"happy"})}</span></div>`).join("")}</div>`; }
+  rlSheet(`<h2>${emo(RMODES[L.mode].e)} ${RMODES[L.mode].t} <small class="pkno">سؤال ${L.n} من ${L.nq}</small></h2>
+    <div class="qcard pkq">${L.q.math?`<div class="qbig">${esc(L.q.q)}</div>`:`<div class="qtext">${esc(L.q.q)}</div>`}</div>
+    <div class="pkres"><div class="pkpct"><b>${pct}%</b><span>جاوبوا صح</span>${emoL(pct>=80?"party":pct>=50?"clap":"think")}</div>
+      <div class="pkbars">${L.q.ch.map((o,i)=>`<div class="pkb ${i===corr?"win":"dim"}" style="--k:${KCOL[i].c}"><em class="pkbn">${cnt[i]}</em><div class="pkbt"><i style="height:${100*cnt[i]/max}%"></i></div><b>${KCOL[i].s}</b><small>${esc(o)}</small></div>`).join("")}</div></div>
+    ${panel}
+    <div class="row pkctl"><button class="btn pri big" id="rlNx">${over?"🏆 النتيجة النهائية":"⬅ السؤال الجاي"} <span id="rlAuto"></span></button><button class="btn" id="rlPause">⏸ استنى</button><button class="btn red" id="rlFin">🏁 إنهاء</button></div>`);
+  gsap.from(".pkbt i",{height:0,duration:.9,stagger:.12,ease:"power3.out"}); gsap.from(".rlrow",{x:40,opacity:0,stagger:.08,duration:.4,delay:.3});
+  document.querySelectorAll(".rlrace .rbird .fal,.rltug .fal").forEach(f=>f.classList.add("flap"));
+  if(L.mode==="tug"){ const prev=L.pos-(Math.round((frac[0]-frac[1])*45)||0); gsap.fromTo("#rlTug",{xPercent:prev*.26},{xPercent:L.pos*.26,duration:1.2,delay:.4,ease:"elastic.out(1,.5)"}); if(frac[0]!==frac[1]) setTimeout(()=>SFX.pull(),400); }
+  if(L.mode==="race") L.teams.forEach((t,i)=>gsap.from("#rlb"+i,{right:(4+Math.max(0,t.s-frac[i]*100/Math.max(3,L.nq*.7))*.84)+"%",duration:1.2,delay:.4,ease:"power2.out"}));
+  setTimeout(()=>{ const w=$(".pkb.win"); if(!w) return; const r=w.getBoundingClientRect(); if(pct>=50){ SFX.ok(); confetti(r.left+r.width/2,r.top,100); } },900);
+  const go=()=>{ clearTimeout(rlNextT); over?rlEnd():rlNextQ(); };
+  $("#rlNx").onclick=go; $("#rlFin").onclick=()=>rlEnd();
+  let k=over?0:10; const auto=()=>{ if(!RL||RL.ph!=="rev"||!$("#rlAuto")) return; if(k<=0){ if(!over) go(); return; } $("#rlAuto").textContent=`(${k})`; k--; rlNextT=setTimeout(auto,1000); }; auto();
+  $("#rlPause").onclick=()=>{ clearTimeout(rlNextT); $("#rlAuto").textContent=""; $("#rlPause").remove(); };
+}
+function rlEnd(){ const L=RL; if(!L) return; clearInterval(rlTick); clearTimeout(rlNextT); if(L.ph==="q"){ L.res={}; } L.ph="end"; rlPush();
+  let body="";
+  if(L.mode==="quiz"){ const top=Object.entries(L.score).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([sid,v])=>({s:rlStu(sid),v})).filter(x=>x.s);
+    const order=[1,0,2].filter(i=>top[i]);
+    body=`<div class="podium">${sceneSVG()}<div class="lbg" id="rwL"></div>${order.map(i=>`<div class="pd p${i+1}"><span class="pdb">${avatar(top[i].s,"happy")}</span><div class="pdk"><b>${i+1}</b><small>${esc(firstName(top[i].s.name))}</small><small>${top[i].v}</small></div></div>`).join("")}</div>`; }
+  else { const win=L.mode==="tug"?(L.pos===0?null:L.teams[L.pos>0?0:1]):[...L.teams].sort((a,b)=>b.s-a.s)[0];
+    body=`<div class="podium solo">${sceneSVG()}<div class="lbg" id="rwL"></div><div class="pd p1"><span class="pdb">${falconSVG({level:2,body:win?win.c:"#7b5cd6",mood:"happy"})}</span><div class="pdk" style="background:${win?win.c:"#7b5cd6"}"><b>1</b><small>${win?esc(win.n):"تعادل!"}</small></div></div></div>
+      <div style="color:${win?win.c:"#7b5cd6"};text-align:center;font-size:1.8rem;font-weight:800;margin-top:8px">${win?`🎉 ${esc(win.n)} كسب!`:"🤝 تعادل!"}</div>`; }
+  const tot=L.hist.reduce((a,h)=>a+h.ans,0), ok=L.hist.reduce((a,h)=>a+h.right,0);
+  rlSheet(`<h2>🏆 خلصت اللعبة!</h2>${body}<div class="wemo wside">${emoL("yay")}${emoL("party")}</div>
+    <p class="hint" style="text-align:center;font-size:1.05rem">${L.hist.length} سؤال · ${Object.keys(L.joined).length} طالب · ${tot?Math.round(100*ok/tot):0}% إجابات صح — والنقاط اتسجّلت لكل اللي جاوبوا صح ⭐</p>
+    <div class="row" style="justify-content:center;gap:8px"><button class="btn pri" id="rlAgain">🔁 لعبة جديدة</button><button class="btn" id="rlDone">✔ إنهاء</button></div>`);
+  SFX.win(); confetti(innerWidth/2,innerHeight/3,200); document.querySelectorAll(".pd .fal").forEach(f=>f.classList.add("flap"));
+  gsap.from(".pdk",{scaleY:0,transformOrigin:"bottom",duration:.7,ease:"back.out(1.6)",stagger:.15}); gsap.from(".pdb",{y:-80,opacity:0,delay:.3,duration:.8,ease:"bounce.out",stagger:.15});
+  try{ playLottie($("#rwL"),"trophy",{loop:true}); }catch(e){}
+  $("#rlAgain").onclick=()=>{ rlStop(); openRemoteGames(); }; $("#rlDone").onclick=()=>{ rlStop(); closeSheet(); };
+}
+
+/* ---- student side: the live game pops up on the student's page ---- */
+let KL={unsub:null,cid:null,g:null,L:null,myN:-1,myI:-1,hidden:false,tick:null,lastPh:null};
+function kidLiveWatch(){ if(PVIEW||!KID||!KCODE||!window.Cloud) return; if(KL.cid===KID.cid) return; kidLiveStop(); KL.cid=KID.cid; KL.unsub=Cloud.watchLive(KID.cid,kidLiveOn); }
+function kidLiveStop(){ if(KL.unsub) KL.unsub(); clearInterval(KL.tick); KL={unsub:null,cid:null,g:null,L:null,myN:-1,myI:-1,hidden:false,tick:null,lastPh:null}; const o=$("#klive"); if(o) o.remove(); }
+function kidLiveOn(L){ const live=L&&L.on&&Date.now()-(L.at||0)<4*3600e3;
+  if(!live){ const endShown=KL.L&&KL.L.ph==="end"&&L&&L.g===KL.g; if(!endShown){ const o=$("#klive"); if(o) o.remove(); } const b=$("#kliveB"); if(b) b.remove(); return; }
+  if(KL.g!==L.g){ KL.g=L.g; KL.myN=-1; KL.myI=-1; KL.hidden=false; KL.lastPh=null; kidLiveJoin(L); }
+  const prev=KL.L; KL.L=L; if(KL.hidden) { kidLiveBadge(); return; }
+  if(prev&&prev.g===L.g&&prev.ph===L.ph&&prev.n===L.n&&L.ph!=="rev") return;   // nothing new for me
+  kidLiveDraw(); }
+function kidLiveJoin(L){ try{ Cloud.liveAnswer(L.cid||KID.cid,KCODE,{g:L.g,sid:KID.sid,name:KID.name,n:0,i:-1}); }catch(e){} }
+function kidLiveBadge(){ let b=$("#kliveB"); if(!b){ b=document.createElement("button"); b.id="kliveB"; b.className="kliveb"; b.onclick=()=>{ KL.hidden=false; b.remove(); kidLiveDraw(); }; document.body.appendChild(b); } b.innerHTML=`🔴 ${esc(KL.L.title||"لعبة مباشرة")} — ارجع للعبة`; }
+function kidLiveDraw(){ const L=KL.L; if(!L) return; let o=$("#klive"); const isNew=!o;
+  if(!o){ o=document.createElement("div"); o.id="klive"; document.body.appendChild(o); }
+  const me=KID, s={points:me.points,look:me.look||{body:BODY[0],acc:"none"}}, team=L.teams&&L.teams.length&&L.tm&&L.tm[me.sid]!=null?L.teams[L.tm[me.sid]]:null;
+  const head=`<div class="klh"><span>🔴 ${esc(L.title||"")}</span>${team?`<span class="kltm" style="background:${team.c}">${esc(team.n)}</span>`:""}<button class="klx" id="klX">✕</button></div>`;
+  clearInterval(KL.tick);
+  let body="";
+  if(L.ph==="lobby"){ body=`<div class="klc"><div class="klav">${avatar(s,"happy")}</div><h2>أنت في اللعبة! ✅</h2><p>${esc(firstName(me.name))}، استنى المعلم يبدأ<span class="kldots"><i>.</i><i>.</i><i>.</i></span></p>${team?`<div class="kltbig" style="background:${team.c}">فريقك: ${esc(team.n)}</div>`:""}</div>`; }
+  else if(L.ph==="q"&&L.q){ const done=KL.myN===L.n;
+    body=`<div class="klq"><div class="klnum">سؤال ${L.n} من ${L.nq}</div><div class="kltime"><i id="klBar"></i></div>
+      <div class="klqt ${L.q.math?"m":""}">${esc(L.q.q)}</div>
+      ${done?`<div class="kldone">${emoL("cool")}<b>إجابتك اتبعتت ✓</b><span class="pko" style="--k:${KCOL[KL.myI].c}"><i>${KCOL[KL.myI].s}</i><span>${esc(L.q.ch[KL.myI]||"")}</span></span><small>استنى النتيجة…</small></div>`
+        :`<div class="klopts">${L.q.ch.map((o,i)=>`<button class="pko" data-ki="${i}" style="--k:${KCOL[i].c}"><i>${KCOL[i].s}</i><span>${esc(o)}</span></button>`).join("")}</div>`}</div>`; }
+  else if(L.ph==="rev"&&L.q){ const r=(L.res||{})[me.sid]||[-1,0,0], ok=r[0]===1, none=r[0]===-1||KL.myN!==L.n&&r[0]!==1;
+    const rank=(L.top||[]).findIndex(x=>x[2]===me.sid);
+    body=`<div class="klc ${ok?"ok":none?"":"no"}"><div class="klbig">${emoL(ok?"party":none?"alarm":"oops")}</div>
+      <h2>${ok?"صح! 🎉":none?"ماجاوبتش المرة دي":"مش المرة دي 💪"}</h2>
+      ${ok&&L.mode==="quiz"?`<div class="klpts">+${r[1]}</div>`:""}
+      ${!ok?`<p>الإجابة الصح: <b class="pko sm" style="--k:${KCOL[L.a]?KCOL[L.a].c:"#22b573"}"><i>${KCOL[L.a]?KCOL[L.a].s:""}</i><span>${esc(L.q.ch[L.a]||"")}</span></b></p>`:""}
+      ${L.mode==="quiz"?`<p>مجموعك <b>${r[2]}</b>${rank>=0?` · ترتيبك <b>${rank+1}</b> ${["🥇","🥈","🥉","",""][rank]}`:""}</p>`:""}
+      ${team?kidLiveTeams(L):""}</div>`; }
+  else if(L.ph==="end"){ const r=(L.res||{})[me.sid]; let msg="";
+    if(L.mode==="quiz"){ const rank=(L.top||[]).findIndex(x=>x[2]===me.sid); msg=rank>=0&&rank<3?`🏆 خلصت في المركز ${rank+1}!`:"👏 برافو عليك، خلصت اللعبة!"; }
+    else { const win=L.mode==="tug"?(L.pos===0?-1:(L.pos>0?0:1)):L.teams.indexOf([...L.teams].sort((a,b)=>b.s-a.s)[0]); msg=win<0?"🤝 تعادل!":L.tm&&L.tm[me.sid]===win?"🎉 فريقك كسب!":`🏆 ${esc(L.teams[win].n)} كسب — المرة الجاية ليكم 💪`; }
+    body=`<div class="klc ok"><div class="klbig">${emoL("trophy")}</div><h2>${msg}</h2>${L.mode==="quiz"&&(L.top||[]).length?`<div class="kltop">${L.top.slice(0,3).map((x,i)=>`<span>${["🥇","🥈","🥉"][i]} ${esc(x[0])}</span>`).join("")}</div>`:""}
+      <button class="btn pri big" id="klBack">↩ رجوع لصفحتي</button></div>`; }
+  o.innerHTML=head+body; hydrateEmo(o);
+  if(isNew) gsap.fromTo(o,{opacity:0,y:30},{opacity:1,y:0,duration:.35});
+  $("#klX").onclick=()=>{ KL.hidden=true; o.remove(); if(L.ph!=="end") kidLiveBadge(); };
+  if($("#klBack")) $("#klBack").onclick=()=>{ KL.hidden=true; o.remove(); };
+  if(L.ph==="q"){ gsap.from("#klive .klopts .pko",{y:30,opacity:0,stagger:.06,duration:.35,ease:"back.out(1.7)",clearProps:"opacity,transform"});
+    const t0=Date.now(), dur=(L.dur||20)*1000, start=Math.min(t0,(L.qAt||t0)); KL.tick=setInterval(()=>{ const b=$("#klBar"); if(!b){ clearInterval(KL.tick); return; } const left=Math.max(0,1-(Date.now()-start)/dur); b.style.width=(left*100)+"%"; b.style.background=left<.25?"#e8384f":left<.5?"#f5b301":"#22b573"; if(left<=0){ clearInterval(KL.tick); document.querySelectorAll("#klive .klopts .pko").forEach(x=>x.disabled=true); } },200);
+    document.querySelectorAll("#klive [data-ki]").forEach(b=>b.onclick=async()=>{ ac(); const i=+b.dataset.ki; document.querySelectorAll("#klive [data-ki]").forEach(x=>x.disabled=true); b.classList.add("pick");
+      try{ await Cloud.liveAnswer(KID.cid,KCODE,{g:L.g,sid:KID.sid,name:KID.name,n:L.n,i}); KL.myN=L.n; KL.myI=i; SFX.click(); kidLiveDraw(); }
+      catch(e){ toast("الوقت خلص أو الاتصال ضعيف"); document.querySelectorAll("#klive [data-ki]").forEach(x=>x.disabled=false); } }); }
+  if(L.ph==="rev"&&KL.lastPh!=="rev"+L.n){ const r=(L.res||{})[me.sid]; if(r&&r[0]===1){ SFX.ok(); confetti(innerWidth/2,innerHeight/3,120); } else if(r&&r[0]===0) SFX.bad(); }
+  if(L.ph==="end"&&KL.lastPh!=="end"){ SFX.win(); confetti(innerWidth/2,innerHeight/3,160); }
+  KL.lastPh=L.ph+(L.ph==="rev"?L.n:"");
+}
+function kidLiveTeams(L){ if(L.mode==="tug"){ const A=L.teams[0],B=L.teams[1]; return `<div class="kltug"><span style="background:${A.c}">${esc(A.n.replace("سرب ",""))}</span><div class="pkprog"><i style="width:${50+L.pos/2}%;background:linear-gradient(90deg,${B.c},${A.c});float:right"></i></div><span style="background:${B.c}">${esc(B.n.replace("سرب ",""))}</span></div>`; }
+  return `<div class="klrace">${L.teams.map(t=>`<div><b style="color:${t.c}">${esc(t.n.replace("سرب ",""))}</b><div class="pkprog"><i style="width:${t.s}%;background:${t.c}"></i></div></div>`).join("")}</div>`; }
 
 // award without re-rendering the grid animations (used inside games)
 function awardQuiet(ids, skill){ const c=cls(), t=Date.now();
@@ -4300,7 +4564,7 @@ function drawKid(prev){
     else if(k.points<prev.points){ SFX.neg(); gsap.fromTo(".khero",{x:-8},{x:0,duration:.5,ease:"elastic.out(1,.3)"}); }
   } else gsap.from(".khero,.kcard",{y:30,opacity:0,stagger:.08,duration:.5,ease:"back.out(1.5)"});
   setTimeout(()=>{ if(f) f.classList.remove("flap"); },1500);
-  drawKidChat(); drawKidHw(); drawKidLb(); $("#kPdf").hidden=!PVIEW;
+  drawKidChat(); drawKidHw(); drawKidLb(); $("#kPdf").hidden=!PVIEW; kidLiveWatch();
 }
 function kidStyle(){
   let look={...(KID.look||{body:BODY[0],acc:"none"})}; const pts=KID.points;
@@ -4320,7 +4584,7 @@ $("#kidBtn").onclick=()=>{ ac(); lmsg(""); showPane("kidForm"); setTimeout(()=>$
 $("#kidForm").onsubmit=e=>{ e.preventDefault(); ac(); startKid($("#kCode").value); };
 $("#kStyle").onclick=kidStyle; $("#kPdf").onclick=openParentReport;
 let kidLeft=false;
-$("#kOut").onclick=()=>{ if(PVIEW){ PVIEW=null; KID=null; $("#kid").classList.remove("show"); drawParent(); return; } kidLeft=true; history.replaceState(null,"",location.pathname); if(window.Cloud) Cloud.stopKid(); KID=null; KCODE=null; lsSet("saqr.kid",null); $("#kid").classList.remove("show"); showLogin(); };
+$("#kOut").onclick=()=>{ if(PVIEW){ PVIEW=null; KID=null; $("#kid").classList.remove("show"); drawParent(); return; } kidLeft=true; history.replaceState(null,"",location.pathname); kidLiveStop(); if(window.Cloud) Cloud.stopKid(); KID=null; KCODE=null; lsSet("saqr.kid",null); $("#kid").classList.remove("show"); showLogin(); };
 
 paintIcons();
 (()=>{ const sp=$("#splash"); $("#spFal").innerHTML=falconSVG({level:1,body:"#9a6235",mood:"happy"}); const f=$("#spFal .fal"); if(f) f.classList.add("flap");

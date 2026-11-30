@@ -159,6 +159,12 @@ const Cloud = {
   removeTeacher: async (code, tid) => { await deleteDoc(doc(db, "schools", code, "stats", tid)).catch(() => {}); await updateDoc(doc(db, "schools", code), { ["teachers." + tid]: deleteField() }); },
   publishStats: (code, data) => setDoc(doc(db, "schools", code, "stats", uid), { ...data, at: Date.now() }),
   listenStats: (code, cb) => onSnapshot(collection(db, "schools", code, "stats"), snap => cb(snap.docs.map(d => ({ uid: d.id, ...d.data() }))), () => cb([])),
+  // ---- live remote games: live/{classId} (teacher) + live/{classId}/p/{code} (each student's join/answer) ----
+  liveSet: (cid, data) => setDoc(doc(db, "live", cid), { ...data, owner: uid, at: Date.now() }),
+  liveOff: cid => updateDoc(doc(db, "live", cid), { on: false, at: Date.now() }).catch(() => {}),
+  listenLiveP: (cid, cb) => onSnapshot(collection(db, "live", cid, "p"), snap => cb(snap.docs.map(d => ({ code: d.id, ...d.data() }))), () => cb([])),
+  watchLive: (cid, cb) => onSnapshot(doc(db, "live", cid), d => cb(d.exists() ? d.data() : null), () => cb(null)),
+  liveAnswer: (cid, code, data) => setDoc(doc(db, "live", cid, "p", code), { ...data, at: Date.now() }),
   // live list of this teacher's classes; cb(classes, hasLocalPendingWrites)
   listen(cb, onErr) {
     if (unsub) unsub();

@@ -86,6 +86,33 @@ service cloud.firestore {
       }
     }
 
+    // الألعاب عن بعد: المعلم بيفتح live/{classId}، وكل طالب بيدخل بكوده ويجاوب في live/{classId}/p/{code}
+    function liveOf(cid) { return get(/databases/$(database)/documents/live/$(cid)).data; }
+    match /live/{cid} {
+      allow get: if true;
+      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid
+        && exists(/databases/$(database)/documents/classes/$(cid))
+        && get(/databases/$(database)/documents/classes/$(cid)).data.owner == request.auth.uid;
+      allow update: if request.auth != null && resource.data.owner == request.auth.uid && request.resource.data.owner == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+      match /p/{code} {
+        allow get: if true;
+        allow list, delete: if request.auth != null && liveOf(cid).owner == request.auth.uid;
+        allow create, update: if request.resource.data.keys().hasOnly(['g', 'sid', 'name', 'n', 'i', 'at'])
+          && kidExists(code)
+          && kidDoc(code).data.cid == cid
+          && kidDoc(code).data.sid == request.resource.data.sid
+          && request.resource.data.name is string && request.resource.data.name.size() <= 40
+          && request.resource.data.n is int && request.resource.data.i is int && request.resource.data.at is int
+          && request.resource.data.i >= -1 && request.resource.data.i < 6
+          && liveOf(cid).on == true
+          && liveOf(cid).g == request.resource.data.g
+          && (request.resource.data.i == -1
+            || (request.resource.data.n == liveOf(cid).n && liveOf(cid).ph == 'q'
+              && (resource == null || resource.data.g != request.resource.data.g || resource.data.n != request.resource.data.n || resource.data.i == -1)));
+      }
+    }
+
     // فصول المعلم: يشوفها ويعدّلها صاحبها بس
     match /classes/{classId} {
       allow read, delete: if request.auth != null && resource.data.owner == request.auth.uid;
