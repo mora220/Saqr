@@ -4667,7 +4667,7 @@ function pwaSteps(){ const share='<svg viewBox="0 0 24 24" width="22" height="22
 async function pwaInstall(){ if(isStandalone()){ toast("✅ صقر متثبّت بالفعل وانت فاتحه كتطبيق"); return; }
   const e=PWA.ev; if(!e){ pwaSteps(); return; } const p=$("#pwaPill"); if(p) p.remove(); e.prompt(); try{ await e.userChoice; }catch(x){} PWA.ev=null; }
 function pwaPill(){ if((!PWA.ev&&!(isIOS&&!isStandalone()))||$("#pwaPill")||isStandalone()) return;
-  let snooze=0; try{ snooze=+localStorage.getItem("saqr.pwaNo")||0; }catch(e){} if(Date.now()-snooze<7*864e5) return;
+  let snooze=0; try{ snooze=+localStorage.getItem("saqr.pwaNo")||0; }catch(e){} if(Date.now()-snooze<3*864e5) return;
   if($("#ov").classList.contains("show")||$("#klive")) return setTimeout(pwaPill,5000);
   const d=document.createElement("div"); d.id="pwaPill"; d.className="pwa"+($("#tabbar")&&$("#tabbar").offsetParent?" up":"");
   d.innerHTML=`<img src="icons/icon-192.png" alt=""><span>ثبّت صقر على جهازك</span><button type="button" class="pwgo">تثبيت</button><button type="button" class="pwx" aria-label="مش دلوقتي">×</button>`;
