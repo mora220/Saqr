@@ -1120,6 +1120,17 @@ body.board .klqt,body.board .rlq .qtext{font-size:2.6rem}
 .kpbar span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:.88rem;color:#4a2a00}
 .klopts.two{grid-template-columns:1fr 1fr}
 .klopts .pko.right{outline:5px solid #fff;box-shadow:0 0 0 9px #22b573}.klopts .pko.wrong{opacity:.45}
+
+/* ===== خزانة الصقر ===== */
+.wrdhero{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#eef1ff,#fff6e6);border-radius:22px;padding:12px;margin:6px 0 10px}
+.wrdhero .av{width:130px;height:130px;flex:none}.wrdhero .av .fal{width:100%;height:100%}
+.wrdprog{flex:1;display:flex;flex-direction:column;gap:6px}.wrdprog b{font-size:1.1rem}.wrdprog small{font-weight:700;color:var(--muted)}.wrdprog .pkprog i{background:linear-gradient(90deg,#ff8a3d,#ffc93c)}
+.wrdtabs{margin-bottom:8px}.wrdtabs .tab{font-size:.9rem}
+.waccs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.waccs .acc{display:flex;flex-direction:column;align-items:center;height:auto!important;width:auto!important;padding:6px 4px 4px}.waccs .acc .fal{width:62px;height:62px}.waccs .acc small{font-weight:700;font-size:.74rem;white-space:nowrap}
+.wsw .sw{width:46px;height:46px}.sw.skin{box-shadow:0 0 0 3px #fff,0 0 0 5px #ffc93c}
+.sw.lock{position:relative;opacity:.5}.acc.lock{position:relative;filter:grayscale(.9);opacity:.55}
+.sw.lock::after,.acc.lock::after{content:attr(data-need);position:absolute;inset:auto 0 -4px 0;margin:auto;width:max-content;background:#1f2a44;color:#fff;font-size:.68rem;font-weight:800;border-radius:999px;padding:1px 6px}
 </style>
 </head>
 <body>
@@ -1242,8 +1253,19 @@ const uid = () => Math.random().toString(36).slice(2,9) + Date.now().toString(36
 
 /* ---------- falcon art ---------- */
 const BODY = ["#9a6235","#5b6b8c","#2e9c9a","#7b5cd6","#e8833a","#e0609a","#3fa864","#3d8be0","#d9534f","#46505f"];
-const ACCS = ["none","cap","glasses","bow","grad","headband","shemagh","star","headphones"];
-const ACC_NAMES = {none:"بدون",cap:"كاب",glasses:"نظارة",bow:"فيونكة",grad:"قبعة تخرج",headband:"عصابة",shemagh:"شماغ",star:"نجمة",headphones:"سماعة"};
+const ACCS = ["none","cap","glasses","bow","grad","headband","shemagh","star","headphones","sun","flower","bowtie","scarf","party","chef","hero","antenna","pilot","medal","wizard","astro"];
+const ACC_NAMES = {none:"بدون",cap:"كاب",glasses:"نظارة",bow:"فيونكة",grad:"قبعة تخرج",headband:"عصابة",shemagh:"شماغ",star:"نجمة",headphones:"سماعة",
+  sun:"نظارة شمس",flower:"وردة",bowtie:"بابيون",scarf:"وشاح",party:"قبعة حفلة",chef:"قبعة شيف",hero:"قناع البطل",antenna:"قرون استشعار",pilot:"طيّار",medal:"ميدالية",wizard:"قبعة الساحر",astro:"رائد فضاء"};
+const ACC_CAT = {head:["cap","grad","headband","shemagh","party","chef","pilot","wizard","astro","antenna","flower","headphones"],face:["glasses","sun","hero"],more:["bow","bowtie","scarf","medal","star"]};
+// ألوان ومظاهر بتتفتح بالنقاط (المجموع اللي الطالب كسبه — من غير ما يتخصم من رصيد المتجر)
+const BODY_PLUS = [["#00b8a9",20,"فيروزي"],["#1f3a93",35,"كحلي"],["#ff6fb5",45,"وردي"],["*ice",60,"ثلجي"],["*galaxy",90,"مجرّة"],["*rainbow",120,"قوس قزح"]];
+const SKINS = {
+  ice:{base:"#7cc8f2",css:"linear-gradient(135deg,#e8f7ff,#7cc8f2 60%,#4aa3d8)",def:id=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2fbff"/><stop offset=".55" stop-color="#9fdcff"/><stop offset="1" stop-color="#4aa3d8"/></linearGradient>`,
+    over:`<g fill="#fff" opacity=".85"><path d="M40 40 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5z"/><path d="M80 36 l1.2 3 l3 1.2 l-3 1.2 l-1.2 3 l-1.2 -3 l-3 -1.2 l3 -1.2z"/><circle cx="32" cy="70" r="1.6"/><circle cx="88" cy="74" r="1.6"/></g>`},
+  galaxy:{base:"#3b2a7a",css:"radial-gradient(circle at 35% 30%,#8a6cff,#3b2a7a 55%,#120c35)",def:id=>`<radialGradient id="${id}" cx="35%" cy="30%" r="85%"><stop offset="0" stop-color="#8a6cff"/><stop offset=".55" stop-color="#3b2a7a"/><stop offset="1" stop-color="#120c35"/></radialGradient>`,
+    over:`<g fill="#fff"><circle cx="38" cy="40" r="1.4"/><circle cx="82" cy="44" r="1.8"/><circle cx="30" cy="66" r="1.2"/><circle cx="90" cy="70" r="1.3"/><circle cx="70" cy="32" r="1.1"/><path d="M84 30 l1.3 3.4 l3.4 1.3 l-3.4 1.3 l-1.3 3.4 l-1.3 -3.4 l-3.4 -1.3 l3.4 -1.3z" fill="#ffe680"/></g>`},
+  rainbow:{base:"#e8833a",css:"linear-gradient(180deg,#ff5d5d,#ffb02e,#ffe14d,#4cd07d,#3d8be0,#8a5cf6)",def:id=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5d5d"/><stop offset=".2" stop-color="#ffb02e"/><stop offset=".4" stop-color="#ffe14d"/><stop offset=".6" stop-color="#4cd07d"/><stop offset=".8" stop-color="#3d8be0"/><stop offset="1" stop-color="#8a5cf6"/></linearGradient>`,over:""}};
+const bodyBg = b => b && b[0]==="*" ? (SKINS[b.slice(1)]||{}).css||"#999" : b;
 
 function shade(hex, amt){
   let c = hex.replace("#",""); if(c.length===3) c=c.split("").map(x=>x+x).join("");
@@ -1258,7 +1280,8 @@ function falconSVG(opt = {}){
   let body = opt.body || BODY[0];
   const acc = opt.acc || "none";
   const id = "g" + (++gradN);
-  if(level===2) body = "#f2b01e";
+  let skin = null; if(body[0]==="*"){ skin = SKINS[body.slice(1)]||null; body = skin ? skin.base : BODY[0]; }
+  if(level===2 && !skin && !BODY_PLUS.some(p=>p[0]===body)) body = "#f2b01e";   // الألوان اللي اتفتحت بالنقاط بتفضل ظاهرة على الصقر الذهبي
   const dark = shade(body,-.35), light = shade(body,.35), belly = level===2 ? "#fff3c4" : "#fff5e6";
   const wing = shade(body,-.15);
   const s = level===0 ? .86 : 1;             // chick a bit smaller & rounder
@@ -1294,7 +1317,7 @@ function falconSVG(opt = {}){
       <circle cx="0" cy="-2" r="3" fill="#ff5d5d"/><circle cx="-10" cy="0" r="2" fill="#3d8be0"/><circle cx="10" cy="0" r="2" fill="#3fa864"/></g>` : "";
   const sparkle = level===2 ? `<g fill="#fff6b0"><path d="M14 30 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z"/><path d="M104 44 l1.6 4.4 l4.4 1.6 l-4.4 1.6 l-1.6 4.4 l-1.6 -4.4 l-4.4 -1.6 l4.4 -1.6z"/></g>` : "";
   return `<svg class="fal" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صقر">
-  <defs><radialGradient id="${id}" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${body}"/></radialGradient>
+  <defs>${skin?skin.def(id):`<radialGradient id="${id}" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="${light}"/><stop offset="1" stop-color="${body}"/></radialGradient>`}
     <radialGradient id="${id}b" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="${belly}"/></radialGradient></defs>
   <ellipse cx="60" cy="112" rx="28" ry="5" fill="#000" opacity=".08"/>
   ${sparkle}
@@ -1307,6 +1330,7 @@ function falconSVG(opt = {}){
     <g fill="#ffb400"><path d="M48 104 l-6 6 h8 l2-4 l2 4 h6z"/><path d="M66 104 l-2 6 h6 l2-4 l2 4 h8 l-6-6z"/></g>
     <path d="M60 22 C86 22 96 44 96 66 C96 92 80 106 60 106 C40 106 24 92 24 66 C24 44 34 22 60 22Z" fill="url(#${id})" stroke="${dark}" stroke-opacity=".22" stroke-width="1.4"/>
     <path d="M38 34 Q46 26 56 25" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>
+    ${skin&&skin.over?skin.over:""}
     ${tuft}
     <ellipse cx="60" cy="86" rx="22" ry="19" fill="url(#${id}b)"/>
     ${chevrons}${marks}${fluff}
@@ -1330,6 +1354,18 @@ function accSVG(a, body){
       <g fill="#e04848" opacity=".85"><circle cx="44" cy="26" r="1.6"/><circle cx="52" cy="23" r="1.6"/><circle cx="60" cy="22" r="1.6"/><circle cx="68" cy="23" r="1.6"/><circle cx="76" cy="26" r="1.6"/><circle cx="30" cy="60" r="1.6"/><circle cx="90" cy="60" r="1.6"/><circle cx="28" cy="72" r="1.6"/><circle cx="92" cy="72" r="1.6"/></g>
       <path d="M36 28 Q60 16 84 28" stroke="#1f2a44" stroke-width="5" fill="none" stroke-linecap="round"/>`;
     case "star": return `<path d="M84 22 l4 9 l10 1 l-7.5 6.5 l2.3 9.7 l-8.8 -5.2 l-8.8 5.2 l2.3 -9.7 l-7.5 -6.5 l10 -1z" fill="#ffc93c" stroke="#e0a400" stroke-width="1.5"/>`;
+    case "sun": return `<rect x="31" y="47" width="27" height="18" rx="7" fill="#1f2a44"/><rect x="62" y="47" width="27" height="18" rx="7" fill="#1f2a44"/><path d="M57 52h6" stroke="#1f2a44" stroke-width="3.5"/><path d="M36 52h7M67 52h7" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>`;
+    case "flower": return `<g transform="translate(40 30)"><g fill="#ff7bb0">${[0,72,144,216,288].map(r=>`<ellipse rx="4.5" ry="7" transform="rotate(${r}) translate(0 -6)"/>`).join("")}</g><circle r="4" fill="#ffd84d"/></g>`;
+    case "bowtie": return `<path d="M60 87 L47 80 L47 94Z M60 87 L73 80 L73 94Z" fill="#e8384f"/><circle cx="60" cy="87" r="3.6" fill="#b8243a"/>`;
+    case "scarf": return `<path d="M33 77 Q60 90 87 77 L87 85 Q60 98 33 85Z" fill="#e8384f"/><path d="M33 80 Q60 92 87 80" stroke="#fff" stroke-opacity=".5" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/><path d="M74 88 l7 17 l-9 -3z" fill="#c4314a"/>`;
+    case "party": return `<path d="M47 27 L61 1 L75 27Z" fill="#ff8a3d"/><path d="M52 18 L70 18 M56 10 L66 10" stroke="#fff" stroke-width="3"/><circle cx="61" cy="3" r="4" fill="#3d8be0"/>`;
+    case "chef": return `<g fill="#fff" stroke="#d8dde8" stroke-width="1.5"><circle cx="45" cy="20" r="9"/><circle cx="57" cy="13" r="11"/><circle cx="69" cy="13" r="11"/><circle cx="78" cy="21" r="9"/><rect x="40" y="20" width="42" height="12" rx="3"/></g>`;
+    case "hero": return `<g fill="none" stroke="#e8384f" stroke-width="6"><circle cx="46" cy="57" r="14.5"/><circle cx="74" cy="57" r="14.5"/></g><path d="M58 55h4" stroke="#e8384f" stroke-width="6"/><path d="M32 54 L18 48 L22 60Z M88 54 L102 48 L98 60Z" fill="#e8384f"/>`;
+    case "antenna": return `<path d="M52 25 Q46 10 38 6 M68 25 Q74 10 82 6" stroke="#1f2a44" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="38" cy="6" r="4.5" fill="#ff5d5d"/><circle cx="82" cy="6" r="4.5" fill="#ff5d5d"/>`;
+    case "pilot": return `<path d="M29 48 Q29 19 60 18 Q91 19 91 48 Q76 36 60 36 Q44 36 29 48Z" fill="#8a5a2b"/><path d="M30 34 Q60 26 90 34" stroke="#5e3b18" stroke-width="3" fill="none"/><g stroke="#3a3a3a" stroke-width="3"><circle cx="48" cy="32" r="8" fill="#9fd8ff"/><circle cx="72" cy="32" r="8" fill="#9fd8ff"/></g><path d="M45 29 l4 -2 M69 29 l4 -2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`;
+    case "medal": return `<path d="M51 73 L60 90 L69 73" stroke="#3d8be0" stroke-width="5" fill="none" stroke-linejoin="round"/><circle cx="60" cy="96" r="8" fill="#ffc93c" stroke="#d99a00" stroke-width="2"/><path d="M60 91.5 l1.4 3 l3.2 .4 l-2.4 2.2 l.7 3.2 l-2.9 -1.6 l-2.9 1.6 l.7 -3.2 l-2.4 -2.2 l3.2 -.4z" fill="#fff6c9"/>`;
+    case "wizard": return `<path d="M36 31 L66 0 L84 31Z" fill="#5b3fb8"/><ellipse cx="60" cy="31" rx="31" ry="6" fill="#4a2fa0"/><g fill="#ffd84d"><path d="M62 14 l1.5 3.5 l3.5 1.5 l-3.5 1.5 l-1.5 3.5 l-1.5 -3.5 l-3.5 -1.5 l3.5 -1.5z"/><circle cx="72" cy="24" r="1.8"/><circle cx="52" cy="25" r="1.4"/></g>`;
+    case "astro": return `<circle cx="60" cy="62" r="50" fill="#bfe6ff" fill-opacity=".16" stroke="#9fd8ff" stroke-width="4"/><path d="M27 42 Q33 26 48 19" stroke="#fff" stroke-width="4.5" stroke-opacity=".85" fill="none" stroke-linecap="round"/><rect x="40" y="106" width="40" height="8" rx="4" fill="#c9d3e0"/>`;
     case "headphones": return `<path d="M28 58 Q28 20 60 20 Q92 20 92 58" stroke="#1f2a44" stroke-width="6" fill="none"/><rect x="20" y="52" width="14" height="22" rx="6" fill="#7b5cd6"/><rect x="86" y="52" width="14" height="22" rx="6" fill="#7b5cd6"/>`;
     default: return "";
   }
@@ -1477,7 +1513,7 @@ function fxEmo(k,x,y,size=170){ burstAt(x,y,"emo/"+(AEMO[k]||k),size); }
 const OKR=["party","wow","clap","muscle","cool","hundred","yay","star"], BADR=["oops","sad","think"];
 function react(ok,el,streak){ const r=(el&&el.getBoundingClientRect)?el.getBoundingClientRect():{left:innerWidth/2-40,top:innerHeight/2-40,width:80,height:80};
   const k=ok?(streak>=3?"fire":OKR[rnd(0,OKR.length-1)]):BADR[rnd(0,BADR.length-1)]; fxEmo(k,r.left+r.width/2,r.top+r.height/2-10,ok?190:150); }
-function feathers(x,y,color){ confetti(x,y,18,[color,shade(color,.3),"#fff5e6"]) }
+function feathers(x,y,color){ if(color&&color[0]==="*") color=(SKINS[color.slice(1)]||{}).base||"#9a6235"; confetti(x,y,18,[color,shade(color,.3),"#fff5e6"]) }
 function floatText(x,y,txt,color){ const el=document.createElement("div"); el.className="float"; el.textContent=txt; el.style.color=color; el.style.left=(x-30)+"px"; el.style.top=(y-30)+"px"; document.body.appendChild(el);
   gsap.fromTo(el,{y:0,scale:.4,opacity:0},{y:-90,scale:1.3,opacity:1,duration:.5,ease:"back.out(2)"}); gsap.to(el,{opacity:0,y:-140,delay:.75,duration:.5,onComplete:()=>el.remove()}); }
 
@@ -1619,12 +1655,13 @@ function openStudent(id){
 
 /* ---------- edit falcon ---------- */
 function openEdit(id){
-  const s=stu(id); let look={...s.look}, name=s.name;
+  const s=stu(id); let look={...s.look}, name=s.name, ecat="head";
   const draw=()=>{ openSheet(`<h2>🎨 صقر ${esc(name)}</h2>
     <div class="who"><div class="av" style="width:120px;height:120px">${falconSVG({level:levelOf(s.points).lv,body:look.body,acc:look.acc,mood:"happy"})}</div>
     <div style="flex:1"><input class="field" id="eName" value="${esc(name)}" maxlength="30"></div></div>
-    <b>اللون</b><div class="swatches">${BODY.map(c=>`<button class="sw ${c===look.body?"on":""}" style="background:${c}" data-c="${c}"></button>`).join("")}</div>
-    <b>الإكسسوار</b><div class="accs">${ACCS.map(a=>`<button class="acc ${a===look.acc?"on":""}" data-a="${a}" title="${ACC_NAMES[a]}">${falconSVG({level:1,body:look.body,acc:a})}</button>`).join("")}</div>
+    <div class="tabs wrdtabs">${[["color","🎨 الألوان"],["head","🎩 على الراس"],["face","😎 على الوش"],["more","🎀 إضافات"]].map(([k,t])=>`<button class="tab ${ecat===k?"p on":""}" data-wc="${k}">${t}</button>`).join("")}</div>
+    ${ecat==="color"?`<div class="swatches wsw">${ALL_BODIES().map(c=>`<button class="sw ${c===look.body?"on":""} ${c[0]==="*"?"skin":""}" style="background:${bodyBg(c)}" data-c="${c}"></button>`).join("")}</div>`
+      :`<div class="accs waccs">${["none",...ACC_CAT[ecat]].map(a=>`<button class="acc ${a===look.acc?"on":""}" data-a="${a}" title="${ACC_NAMES[a]}">${falconSVG({level:1,body:look.body,acc:a})}<small>${ACC_NAMES[a]}</small></button>`).join("")}</div>`}
     ${MODE==="cloud"?`<b style="display:block;margin-top:12px">📝 رسالة لولي الأمر</b><textarea class="field" id="eNote" style="min-height:70px" placeholder="مثلاً: عبدالله شارك بتميّز النهارده 👏" maxlength="500">${esc(s.note||"")}</textarea>`:""}
     ${MODE==="cloud"&&s.code?`<div class="li" style="margin-top:10px"><div class="grow"><b>🎒 كود دخول الطالب</b><small>يدخل بيه من «أنا طالب»</small></div><b dir="ltr" style="font-size:1.3rem;letter-spacing:2px">${s.code}</b><button class="btn" id="eCopy">نسخ الرابط</button></div>`:""}
     <div class="row" style="margin-top:12px"><button class="btn pri" id="eSave">حفظ</button><button class="btn" id="eReset">تصفير النقاط</button><span class="spacer"></span><button class="btn red" id="eDel">حذف الطالب</button></div>`);
@@ -1633,6 +1670,7 @@ function openEdit(id){
     if($("#eCopy")) $("#eCopy").onclick=()=>copyText(kidMsg(s),"📋 اتنسخ — ابعته لولي الأمر");
     document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{look.body=b.dataset.c; draw()});
     document.querySelectorAll(".acc").forEach(b=>b.onclick=()=>{look.acc=b.dataset.a; draw()});
+    document.querySelectorAll("[data-wc]").forEach(b=>b.onclick=()=>{ ecat=b.dataset.wc; draw(); });
     $("#eSave").onclick=()=>{ const nt=$("#eNote")?$("#eNote").value.trim():null; if(nt!==null && nt!==(s.note||"")){ s.note=nt; s.noteAt=Date.now(); } if(look.body!==s.look.body||look.acc!==s.look.acc) s.lookAt=Date.now(); s.look=look; s.name=(name.trim()||s.name); save(); closeSheet(); render(); };
     $("#eReset").onclick=()=>ask("تصفير نقاط "+s.name+"؟",()=>{ s.points=0; s.pos=0; s.neg=0; save(); closeSheet(); render(); });
     $("#eDel").onclick=()=>ask("حذف "+s.name+" من الفصل؟",()=>{ const c=cls(); c.students=c.students.filter(x=>x.id!==id); save(); closeSheet(); render(); });
@@ -4854,7 +4892,23 @@ $("#acctBtn").onclick=openAcct;
 const _close=closeSheet; closeSheet=function(){ _close(); if(S._pending){ S.classes=S._pending; delete S._pending; fixCur(); render(); } };
 
 // ---- student side ----
-const UNLOCK={none:0,cap:0,glasses:0,bow:5,headband:5,star:10,headphones:15,grad:25,shemagh:40};
+const UNLOCK={none:0,cap:0,glasses:0,bow:5,headband:5,flower:5,bowtie:8,star:10,sun:12,scarf:15,headphones:15,party:20,chef:25,grad:25,hero:30,antenna:35,shemagh:40,pilot:45,medal:50,wizard:60,astro:80};
+const BODY_NEED=b=>{ const x=BODY_PLUS.find(p=>p[0]===b); return x?x[1]:0; };
+const ALL_BODIES=()=>BODY.concat(BODY_PLUS.map(p=>p[0]));
+// everything that opens with points, in order — for "next unlock" and progress
+const UNLOCKS=()=>[...ACCS.filter(a=>UNLOCK[a]>0).map(a=>({k:"acc",id:a,n:ACC_NAMES[a],c:UNLOCK[a]})),...BODY_PLUS.map(([b,c,n])=>({k:"body",id:b,n:"لون "+n,c}))].sort((x,y)=>x.c-y.c);
+// wardrobe: colors + accessories by category; lock=false for the teacher
+function wardrobeHTML(look,pts,lock,cat,lv){ const L=x=>lock&&pts<x;
+  const tabs=[["color","🎨 الألوان"],["head","🎩 على الراس"],["face","😎 على الوش"],["more","🎀 إضافات"]];
+  const items=cat==="color"?ALL_BODIES().map(b=>{ const need=BODY_NEED(b), lk=L(need), nm=(BODY_PLUS.find(p=>p[0]===b)||[])[2]||"";
+      return `<button class="sw ${b===look.body?"on":""} ${lk?"lock":""} ${b[0]==="*"?"skin":""}" style="background:${bodyBg(b)}" data-c="${b}" ${lk?`data-need="🔒 ${need}"`:""} title="${nm}"></button>`; }).join("")
+    :["none",...ACC_CAT[cat]].map(a=>{ const lk=L(UNLOCK[a]);
+      return `<button class="acc ${a===look.acc?"on":""} ${lk?"lock":""}" data-a="${a}" ${lk?`data-need="🔒 ${UNLOCK[a]}"`:""}>${falconSVG({level:1,body:look.body,acc:a})}<small>${ACC_NAMES[a]}</small></button>`; }).join("");
+  const U=UNLOCKS(), got=U.filter(u=>pts>=u.c).length, nx=U.find(u=>pts<u.c);
+  return `<div class="wrdhero"><div class="av">${falconSVG({level:lv,body:look.body,acc:look.acc,mood:"happy"})}</div>
+      ${lock?`<div class="wrdprog"><b>فتحت ${got} من ${U.length}</b><div class="pkprog"><i style="width:${100*got/U.length}%"></i></div>${nx?`<small>🎁 الجاي: «${nx.n}» — باقي ${nx.c-pts} نقطة</small>`:`<small>🏆 فتحت كل حاجة!</small>`}</div>`:""}</div>
+    <div class="tabs wrdtabs">${tabs.map(([k,t])=>`<button class="tab ${cat===k?"p on":""}" data-wc="${k}">${t}</button>`).join("")}</div>
+    <div class="${cat==="color"?"swatches wsw":"accs waccs"}">${items}</div>`; }
 
 let KID=null, KCODE=null;
 function startKid(code){
@@ -4901,6 +4955,7 @@ function drawKid(prev){
   if(prev){
     if(k.points>prev.points){ SFX.pos(); const r=$("#kFal").getBoundingClientRect(); burstAt(r.left+r.width/2,r.top+r.height/2,"stars",240); confetti(r.left+r.width/2,r.top+r.height/2,90); floatText(r.left+r.width/2,r.top+40,sgn(k.points-prev.points),"#22b573");
       gsap.fromTo("#kFal",{y:0},{y:-30,duration:.3,yoyo:true,repeat:3,ease:"power2.out"});
+      const nu=UNLOCKS().filter(u=>prev.points<u.c&&k.points>=u.c); if(nu.length) setTimeout(()=>{ toast(`🔓 فتحت «${nu.map(u=>u.n).join("» و«")}» — غيّر شكل صقرك!`); SFX.level(); },2200);
       if(levelOf(k.points).idx>levelOf(prev.points).idx) setTimeout(()=>{ SFX.level(); confetti(innerWidth/2,innerHeight/3,160); toast("🎉 مبروك! بقيت «"+L.name+"»"); burstAt(innerWidth/2,innerHeight/3,"fireworks",320); },900); }
     else if(k.points<prev.points){ SFX.neg(); gsap.fromTo(".khero",{x:-8},{x:0,duration:.5,ease:"elastic.out(1,.3)"}); }
   } else gsap.from(".khero,.kcard",{y:30,opacity:0,stagger:.08,duration:.5,ease:"back.out(1.5)"});
@@ -4908,15 +4963,13 @@ function drawKid(prev){
   drawKidChat(); drawKidHw(); drawKidLb(); $("#kPdf").hidden=!PVIEW; kidLiveWatch(); kidPracCheck();
 }
 function kidStyle(){
-  let look={...(KID.look||{body:BODY[0],acc:"none"})}; const pts=KID.points;
-  const draw=()=>{ openSheet(`<h2>🎨 صقرك</h2><div class="av" style="width:150px;height:150px;margin:0 auto">${falconSVG({level:levelOf(pts).lv,body:look.body,acc:look.acc,mood:"happy"})}</div>
-    <b>اللون</b><div class="swatches">${BODY.map(c=>`<button class="sw ${c===look.body?"on":""}" style="background:${c}" data-c="${c}"></button>`).join("")}</div>
-    <b>الإكسسوار</b> <small class="hint">— اجمع نقاط عشان تفتح الباقي 🔒</small><div class="accs">${ACCS.map(a=>{ const lock=pts<UNLOCK[a];
-      return `<button class="acc ${a===look.acc?"on":""} ${lock?"lock":""}" data-a="${a}" ${lock?`data-need="🔒 ${UNLOCK[a]} نقطة"`:""}>${falconSVG({level:1,body:look.body,acc:a})}</button>`; }).join("")}</div>
-    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri" id="ksSave">حفظ ✔</button></div>`);
-    sheetStill();
-    document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{ look.body=b.dataset.c; draw(); });
-    document.querySelectorAll(".acc").forEach(b=>b.onclick=()=>{ if(b.classList.contains("lock")){ SFX.neg(); toast(`محتاج ${UNLOCK[b.dataset.a]} نقطة عشان تفتحه 💪`); return; } look.acc=b.dataset.a; draw(); });
+  let look={...(KID.look||{body:BODY[0],acc:"none"})}, cat="head"; const pts=KID.points;
+  const draw=()=>{ openSheet(`<h2>🎨 خزانة صقرك</h2><p class="hint">كل ما تجمع نقاط بتفتح ألوان وإكسسوارات جديدة — ومن غير ما تقلّ نقاطك 🦅</p>${wardrobeHTML(look,pts,true,cat,levelOf(pts).lv)}
+    <div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri big" id="ksSave">حفظ ✔</button></div>`);
+    sheetStill(); const f=$(".wrdhero .fal"); if(f) f.classList.add("flap");
+    document.querySelectorAll("[data-wc]").forEach(b=>b.onclick=()=>{ cat=b.dataset.wc; SFX.tick(); draw(); });
+    document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{ if(b.classList.contains("lock")){ SFX.neg(); toast(`محتاج ${BODY_NEED(b.dataset.c)} نقطة عشان تفتح اللون ده 💪`); return; } look.body=b.dataset.c; SFX.pick(); draw(); });
+    document.querySelectorAll(".acc").forEach(b=>b.onclick=()=>{ if(b.classList.contains("lock")){ SFX.neg(); toast(`محتاج ${UNLOCK[b.dataset.a]} نقطة عشان تفتح «${ACC_NAMES[b.dataset.a]}» 💪`); return; } look.acc=b.dataset.a; SFX.pick(); draw(); });
     $("#ksSave").onclick=async()=>{ try{ await Cloud.setKidLook(KCODE,look); SFX.pos(); closeSheet(); toast("✨ صقرك اتغيّر!"); }catch(e){ toast("تعذّر الحفظ — جرّب تاني"); } };
   };
   draw();

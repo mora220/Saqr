@@ -1,0 +1,21 @@
+from helpers import *
+r=Run()
+t=teacher(r); add_students(t,["عبدالله","محمد"]); t.wait_for_timeout(1200)
+cs=codes(t)
+t.evaluate("cls().students[0].points=47; save(); render()"); t.wait_for_timeout(1500)
+# teacher full wardrobe
+t.set_viewport_size({"width":1280,"height":860})
+t.evaluate("openEdit(cls().students[1].id)"); t.wait_for_timeout(600); r.shot(t,"wr_t_head")
+t.click('[data-wc="color"]'); t.wait_for_timeout(300); t.click('.sw[data-c="*galaxy"]'); t.wait_for_timeout(300); t.click('[data-wc="head"]'); t.wait_for_timeout(300); t.click('.acc[data-a="wizard"]'); t.wait_for_timeout(300); r.shot(t,"wr_t_galaxy")
+t.click("#eSave"); t.wait_for_timeout(800); r.shot(t,"wr_t_grid")
+k=r.page("kid"); k.set_viewport_size({"width":400,"height":860}); k.click('#kidBtn'); k.fill('#kCode', cs[0][1]); k.click('#kGo'); k.wait_for_selector('#kid.show',timeout=8000); k.wait_for_timeout(1500)
+k.click("#kStyle"); k.wait_for_timeout(700); r.shot(k,"wr_k_head")
+k.click('.acc[data-a="wizard"]'); k.wait_for_timeout(400); print("locked toast:", k.inner_text("#toast") if k.locator("#toast").count() else "")
+k.click('.acc[data-a="pilot"]'); k.wait_for_timeout(300)
+k.click('[data-wc="color"]'); k.wait_for_timeout(300); r.shot(k,"wr_k_color"); k.click('.sw[data-c="#ff6fb5"]'); k.wait_for_timeout(300)
+k.click('[data-wc="face"]'); k.wait_for_timeout(300); r.shot(k,"wr_k_face")
+k.click("#ksSave"); k.wait_for_timeout(1500)
+print("saved look:", k.evaluate("JSON.stringify(KID.look)"))
+# points go up past 60 → unlock toast
+t.evaluate("cls().students[0].points=61; save(); render()"); k.wait_for_timeout(4500); r.shot(k,"wr_k_unlock")
+r.close()
