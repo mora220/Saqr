@@ -1102,6 +1102,24 @@ body.board .klqt,body.board .rlq .qtext{font-size:2.6rem}
 .ttx{background:none;color:#c4314a;font-size:1.2rem;padding:0 4px}
 .tts{width:100%;min-width:96px;padding:9px 6px;border-radius:12px;border:2px dashed #dfe5f3;background:#fafbff;font-family:inherit;font-weight:800;color:var(--muted);text-align:center;cursor:pointer}
 .tts.on{border:2px solid var(--c);background:var(--c);color:#fff}
+
+/* ===== التدريب الذاتي ===== */
+.prhero{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#ff8a3d,#c2452d);color:#fff;border-radius:22px;padding:12px 14px;margin:6px 0 12px}
+.prhero b{display:block;font-size:1.15rem}.prhero small{opacity:.92;font-weight:600}.prhf .fal{width:78px;height:78px}
+.prlist{display:flex;flex-direction:column;gap:6px}
+.prr{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:6px 10px;box-shadow:0 3px 10px rgba(27,42,74,.06);font-weight:700}
+.prr.off{opacity:.6}.prr .av .fal{width:34px;height:34px}.prr b{flex:1}.prr small{color:var(--muted)}
+.prlv{font-size:.85rem;color:#b07d00}.prr em{font-style:normal;color:#14935b}.prpts{background:#ffc93c;color:#1f2a44;border-radius:999px;padding:2px 10px;font-weight:800}
+.kpr{display:flex;align-items:center;gap:10px;margin-bottom:10px}.kprf .fal{width:70px;height:70px}.kpr b{display:block;font-size:1.05rem}.kpr small{color:var(--muted);font-weight:700}
+#kPracCard .btn{width:100%}
+#kprac{position:fixed;inset:0;z-index:60;background:linear-gradient(170deg,#c2452d,#ff8a3d 50%,#ffb347);color:#fff;overflow:auto;padding:12px 14px 30px;display:flex;flex-direction:column;gap:10px}
+.kplv{background:rgba(255,255,255,.2);padding:4px 12px;border-radius:999px}.kplv b{margin-inline-start:6px}
+.kpstat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpstat>div{background:rgba(255,255,255,.18);border-radius:16px;padding:8px;text-align:center}
+.kpstat b{display:block;font-size:1.5rem}.kpstat small{font-weight:700;opacity:.9}
+.kpbar{position:relative;height:28px;background:rgba(0,0,0,.18);border-radius:999px;overflow:hidden}.kpbar i{display:block;height:100%;background:linear-gradient(90deg,#ffe066,#ffc93c);border-radius:999px;transition:width .5s}
+.kpbar span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:.88rem;color:#4a2a00}
+.klopts.two{grid-template-columns:1fr 1fr}
+.klopts .pko.right{outline:5px solid #fff;box-shadow:0 0 0 9px #22b573}.klopts .pko.wrong{opacity:.45}
 </style>
 </head>
 <body>
@@ -1181,6 +1199,7 @@ body.board .klqt,body.board .rlq .qtext{font-size:2.6rem}
       <div class="kpts"><b id="kPts">0</b><span>نقطة</span></div>
       <div class="klv" id="kLv"></div><div class="bar kbar"><i id="kBar"></i></div><div class="knext" id="kNext"></div>
       <button class="btn pri" id="kStyle" style="margin-top:12px">🎨 غيّر شكل صقرك</button></div>
+    <div class="kcard" id="kPracCard" hidden></div>
     <div class="kcard" id="kHwCard" hidden></div>
     <div class="kcard" id="kLbCard" hidden></div>
     <div class="kcard kchat" id="kChatCard" hidden></div>
@@ -1813,13 +1832,13 @@ document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElemen
 function setTab(t){ document.querySelectorAll(".tb").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); }
 function openKit(){
   const T=[["bplus","wboard","BoardPlus السبورة","#0f8fd6"],["tt","calendar","جدول الحصص","#3d5bd9"],["random","dice","اختيار عشوائي","#ff8a3d"],["timer","timer","المؤقت","#3d8be0"],["groups","flock","الأسراب","#22b573"],["noise","noise","مقياس الهدوء","#2e9c9a"],
-    ["hw","book","الواجبات","#3d8be0"],["gb","book","كشف الدرجات","#14a38b"],["lb","trophy","لوحة الصدارة","#f5a300"],["all","star","نقطة للفصل كله","#f5b301"],["select","check","تحديد عدة طلاب","#7b5cd6"],["skills","sliders","المهارات والنقاط","#e0609a"],["shop","gift","متجر المكافآت","#ff5d9a"],["seat","seat","ترتيب الجلوس","#8a5a2b"],["ann","megaphone","إعلان لأولياء الأمور","#7b5cd6"],["board","tv","وضع السبورة","#1b2a4a"]];
+    ["hw","book","الواجبات","#3d8be0"],["prac","target","التدريب الذاتي","#ff8a3d"],["gb","book","كشف الدرجات","#14a38b"],["lb","trophy","لوحة الصدارة","#f5a300"],["all","star","نقطة للفصل كله","#f5b301"],["select","check","تحديد عدة طلاب","#7b5cd6"],["skills","sliders","المهارات والنقاط","#e0609a"],["shop","gift","متجر المكافآت","#ff5d9a"],["seat","seat","ترتيب الجلوس","#8a5a2b"],["ann","megaphone","إعلان لأولياء الأمور","#7b5cd6"],["board","tv","وضع السبورة","#1b2a4a"]];
   openSheet(`<h2>🪄 أدوات الحصة</h2><div class="kit">${T.map(([k,ic,t,c])=>`<button class="kt" data-k="${k}"><span class="bx" style="background:${c}">${icon(ic)}</span>${t}</button>`).join("")}</div>`, ()=>setTab("home"));
   gsap.from(".kt",{y:20,opacity:0,scale:.9,stagger:.04,duration:.35,ease:"back.out(1.7)"});
   document.querySelectorAll(".kt").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; ac();
     if(k==="bplus") openBoardPlus(); else if(k==="tt") openTimetable(); else if(k==="random") randomPick(); else if(k==="timer") openTimer(); else if(k==="groups") openGroups(); else if(k==="noise") openNoise();
     else if(k==="all") openStudent("__all"); else if(k==="select"){ closeSheet(); toggleSel(true); toast("دوس على الطلاب اللي عايز تحددهم"); }
-    else if(k==="skills") openSkills(); else if(k==="add") openAdd(); else if(k==="board"){ closeSheet(); setBoard(!BOARD); } else if(k==="shop") openShop(); else if(k==="seat") openSeating(); else if(k==="ann") openAnn(); else if(k==="hw") openHomework(); else if(k==="gb") openGradebook(); else if(k==="lb") openLeaderboard(); });
+    else if(k==="skills") openSkills(); else if(k==="add") openAdd(); else if(k==="board"){ closeSheet(); setBoard(!BOARD); } else if(k==="shop") openShop(); else if(k==="seat") openSeating(); else if(k==="ann") openAnn(); else if(k==="hw") openHomework(); else if(k==="gb") openGradebook(); else if(k==="prac") openPractice(); else if(k==="lb") openLeaderboard(); });
 }
 const TABS=["home","att","kit","games","report","settings"];
 document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{ ac(); const t=b.dataset.tab;
@@ -3823,6 +3842,99 @@ function openTimetable(){ const T=ttOf();
     $("#ttOk").onclick=()=>{ closeSheet(); setTimeout(ttTick,600); }; };
   draw(); }
 
+/* ===== التدريب الذاتي: الطالب يتدرّب من البيت على أسئلة البنك، والصعوبة بتتغير حسب مستواه ===== */
+const PRAC_K={k:"prac",e:"🏋️",t:"تدريب ذاتي"};
+const PRAC_LV=[null,{t:"مبتدئ",ch:2,sec:0},{t:"متدرّب",ch:3,sec:0},{t:"شاطر",ch:4,sec:0},{t:"بطل",ch:4,sec:25},{t:"أسطورة",ch:4,sec:15}];
+function pracPool(){ const out=[], seen=new Set();
+  bankPool().forEach(it=>{ const q=withChoices({q:it.q,a:it.a,ch:it.ch?[...it.ch]:null}); if(!q.ch||q.ch.length<2) return;
+    let ch=q.ch.slice(); if(ch.length>4) ch=[q.a,...ch.filter(o=>o!==q.a).slice(0,3)];
+    const key=q.q+"|"+q.a; if(seen.has(key)) return; seen.add(key); out.push({q:String(q.q).slice(0,300),a:String(q.a).slice(0,120),ch:ch.map(x=>String(x).slice(0,120))}); });
+  return out.slice(0,300); }
+function openPractice(){ if(!rlCloudOk()) return; const c=cls(); c.prac=c.prac||{on:false,max:5,per:5};
+  if(!hasBankQs()){ openSheet(`<h2>🏋️ التدريب الذاتي</h2><div class="empty"><b>التدريب بيشتغل بأسئلة بنك الأسئلة</b><br>ضيف أسئلة الأول، والطلاب يتدرّبوا عليها من بيوتهم</div>
+      <div class="row" style="justify-content:center;gap:8px"><button class="btn pri big" id="prBank">📚 بنك الأسئلة</button><button class="btn vio big" id="prAI">✨ صقر بيجهزلك الأسئلة</button></div>`, ()=>setTab("home"));
+    sheetStill(); $("#prBank").onclick=()=>openBanks(); $("#prAI").onclick=()=>openAIGen(); return; }
+  GSET.src="bank"; const P=c.prac, today=todayKey();
+  const rows=c.students.map(s=>({s,r:(PRAC_LIVE[c.id]||{})[s.id]})).sort((a,b)=>((b.r&&b.r.day===today?b.r.ok:-1)-(a.r&&a.r.day===today?a.r.ok:-1)));
+  openSheet(`<h2>🏋️ التدريب الذاتي <small class="pkno">${esc(c.name)}</small></h2>
+    <div class="prhero"><div class="prhf">${falconSVG({level:2,mood:"happy"})}</div><div><b>${P.on?`🟢 التدريب مفتوح للطلاب — ${P.n||0} سؤال`:"التدريب مقفول"}</b><small>${P.on&&P.title?esc(P.title)+" · ":""}الطالب يدخل بكوده ويتدرّب، والأسئلة بتصعب كل ما يجاوب صح وبترجع الأسئلة اللي غلط فيها</small></div></div>
+    <b>الأسئلة اللي هيتدرّبوا عليها</b>${srcPicker(true)}
+    <div class="seg2"><span class="sl">نقطة لكل:</span>${[3,5,10].map(v=>`<button data-per="${v}" class="${P.per===v?"on":""}">${v} صح</button>`).join("")}
+      <span class="sl">أقصى نقاط في اليوم:</span>${[3,5,10].map(v=>`<button data-max="${v}" class="${P.max===v?"on":""}">${v}</button>`).join("")}</div>
+    <div class="row" style="justify-content:center;gap:8px;margin:10px 0"><button class="btn pri big" id="prOn">${P.on?"🔄 حدّث أسئلة التدريب":"🚀 افتح التدريب للطلاب"}</button>${P.on?`<button class="btn red" id="prOff">⏸ اقفل التدريب</button>`:""}</div>
+    <div class="sgh">النهارده</div>
+    <div class="prlist">${rows.map(({s,r})=>{ const t=r&&r.day===today; return `<div class="prr ${t?"":"off"}"><span class="av">${avatar(s)}</span><b>${esc(s.name)}</b>${t?`<span class="prlv">${"⭐".repeat(r.lvl||1)} ${PRAC_LV[r.lvl||1].t}</span><em>${r.ok} صح من ${r.n}</em><span class="prpts">+${Math.min(P.max,Math.floor(r.ok/P.per))}</span>`:`<small>ما اتدرّبش النهارده</small>`}</div>`; }).join("")}</div>
+    <p class="hint">💡 النقاط بتتسجّل للطالب أول ما يفتح صقر على جهازك.</p>`, ()=>setTab("home"));
+  sheetStill(); bindSrc(openPractice);
+  const upd=()=>{ save(); if(P.on) Cloud.pracSet(c.id,{max:P.max,per:P.per}).catch(()=>{}); openPractice(); };
+  document.querySelectorAll("[data-per]").forEach(b=>b.onclick=()=>{ P.per=+b.dataset.per; upd(); });
+  document.querySelectorAll("[data-max]").forEach(b=>b.onclick=()=>{ P.max=+b.dataset.max; upd(); });
+  $("#prOn").onclick=()=>{ ac(); ensureCodes(); pracPublish(c).then(ok=>{ if(ok){ SFX.level(); confetti(innerWidth/2,innerHeight/3,90); toast("🏋️ التدريب اتفتح — الطلاب هيلاقوه في صفحتهم"); openPractice(); } }); };
+  if($("#prOff")) $("#prOff").onclick=()=>{ P.on=false; save(); Cloud.pracSet(c.id,{on:false,qs:[],title:"",max:P.max,per:P.per}).catch(()=>{}); toast("⏸ التدريب اتقفل"); openPractice(); };
+}
+async function pracPublish(c){ const P=c.prac; const qs=pracPool(); if(qs.length<3){ toast("محتاج 3 أسئلة على الأقل في الاختيار ده"); return false; }
+  const b=(S.banks||[]).find(x=>x.id===GSET.bank), u=b&&b.units.find(x=>x.id===GSET.unit), l=u&&u.lessons.find(x=>x.id===GSET.lesson);
+  const title=[b&&b.title,u&&u.name,l&&l.name].filter(Boolean).join(" — ");
+  try{ await Cloud.pracSet(c.id,{on:true,title,qs,max:P.max,per:P.per,cls:c.name}); }catch(e){ toast("تعذّر الحفظ — اتأكد من النت"); return false; }
+  P.on=true; P.n=qs.length; P.title=title; save(); pracSync(); return true; }
+// teacher device: listen to each class's practice and add the points students earned today
+const PRAC_LIVE={}, PRAC_UNSUB={};
+function pracSync(){ if(MODE!=="cloud"||!window.Cloud) return;
+  S.classes.forEach(c=>{ if(!c.prac||!c.prac.on||PRAC_UNSUB[c.id]) return;
+    PRAC_UNSUB[c.id]=Cloud.listenPracP(c.id,list=>{ const cc=S.classes.find(x=>x.id===c.id); if(!cc||!cc.prac) return; const P=cc.prac, L=PRAC_LIVE[c.id]=PRAC_LIVE[c.id]||{}; let ch=false;
+      list.forEach(d=>{ const s=cc.students.find(x=>x.id===d.sid); if(!s) return; L[s.id]=d; if(d.day!==todayKey()) return;
+        const earned=Math.min(P.max||5,Math.floor((d.ok||0)/(P.per||5))); if(!s.prac||s.prac.day!==d.day) s.prac={day:d.day,aw:0};
+        const diff=earned-s.prac.aw; if(diff>0){ s.prac.aw=earned; s.points+=diff; s.pos=(s.pos||0)+1; cc.log.push({sid:s.id,k:PRAC_K.k,v:diff,t:Date.now(),e:PRAC_K.e,nm:PRAC_K.t}); checkBadges(s,cc); ch=true; } });
+      if(ch){ if(cc.log.length>5000) cc.log=cc.log.slice(-5000); save(); render(); }
+      if($(".prlist")&&cls().id===c.id&&!$("#prBusy")) openPractice(); }); }); }
+
+/* ---- student side ---- */
+let PR=null, KPR_DONE=null;
+function kidPracCheck(force){ if(!force&&KPR_DONE===KCODE) return; KPR_DONE=KCODE; const card=$("#kPracCard"); if(!card||PVIEW||!KID||!window.Cloud) { if(card) card.hidden=true; return; }
+  Cloud.pracGet(KID.cid).then(P=>{ if(!P||!P.on||!P.qs||!P.qs.length){ card.hidden=true; return; } const st=pracState(P);
+    card.hidden=false; card.innerHTML=`<h3>🏋️ تدرّب واكسب نقاط</h3><div class="kpr"><div class="kprf">${falconSVG({level:st.lvl>=4?2:1,body:(KID.look&&KID.look.body)||BODY[0],acc:(KID.look&&KID.look.acc)||"none",mood:"happy"})}</div>
+      <div><b>${esc(P.title||"أسئلة من المعلم")}</b><small>مستواك: ${"⭐".repeat(st.lvl)} ${PRAC_LV[st.lvl].t} · النهارده ${st.ok} صح · نقاطك من التدريب ${Math.min(P.max,Math.floor(st.ok/P.per))}/${P.max}</small></div></div>
+      <button class="btn pri big" id="kPrGo">🚀 ابدأ التدريب</button>`;
+    $("#kPrGo").onclick=()=>{ ac(); pracStart(P); }; }); }
+function pracKey(){ return "saqr.prac."+KCODE; }
+function pracState(P){ let st=null; try{ st=JSON.parse(localStorage.getItem(pracKey())||"null"); }catch(e){}
+  if(!st) st={lvl:1,w:{},day:"",ok:0,n:0,run:0,miss:0}; if(st.day!==todayKey()){ st.day=todayKey(); st.ok=0; st.n=0; } return st; }
+function pracSave(st){ try{ localStorage.setItem(pracKey(),JSON.stringify(st)); }catch(e){} }
+let pracRepT=null;
+function pracReport(st){ clearTimeout(pracRepT); pracRepT=setTimeout(()=>{ try{ Cloud.pracReport(KID.cid,KCODE,{sid:KID.sid,name:KID.name,day:st.day,ok:st.ok,n:st.n,lvl:st.lvl}); }catch(e){} },800); }
+// adaptive pick: questions you missed come back more, ones you know well come less
+function pracPick(P,st,last){ const qs=P.qs; let tot=0; const w=qs.map((q,i)=>{ if(i===last&&qs.length>1) return 0; const k=q.q+"|"+q.a, v=st.w[k]??3; const x=Math.max(.3,v); tot+=x; return x; });
+  let r=Math.random()*tot; for(let i=0;i<qs.length;i++){ r-=w[i]; if(r<=0) return i; } return 0; }
+function pracStart(P){ const st=pracState(P); PR={P,st,i:-1,last:-1,t0:0,tick:null,sess:{ok:0,n:0}}; pracNext(); }
+function pracNext(){ const {P,st}=PR; clearInterval(PR.tick); PR.last=PR.i; PR.i=pracPick(P,st,PR.last); const q=P.qs[PR.i], L=PRAC_LV[st.lvl];
+  let ch=[q.a,...q.ch.filter(o=>o!==q.a).sort(()=>Math.random()-.5).slice(0,L.ch-1)].sort(()=>Math.random()-.5); PR.ch=ch; PR.t0=Date.now();
+  let o=$("#kprac"); const isNew=!o; if(!o){ o=document.createElement("div"); o.id="kprac"; document.body.appendChild(o); }
+  const pts=Math.min(P.max,Math.floor(st.ok/P.per)), toNext=P.per-(st.ok%P.per);
+  o.innerHTML=`<div class="klh"><span>🏋️ التدريب</span><span class="kplv">${"⭐".repeat(st.lvl)}<b>${L.t}</b></span><button class="klx" id="kpX">✕</button></div>
+    <div class="kpstat"><div><b>${st.ok}</b><small>صح النهارده</small></div><div><b>${pts}/${P.max}</b><small>نقاط اليوم</small></div><div><b>🔥 ${st.run}</b><small>ورا بعض</small></div></div>
+    <div class="kpbar"><i style="width:${pts>=P.max?100:100*(P.per-toNext)/P.per}%"></i><span>${pts>=P.max?"خدت كل نقاط النهارده 🎉 كمّل تدريب عشان مستواك":`فاضل ${toNext} صح على النقطة الجاية`}</span></div>
+    ${L.sec?`<div class="kltime"><i id="kpT"></i></div>`:""}
+    <div class="klqt ${String(q.q).length<=16?"m":""}">${esc(q.q)}</div>
+    <div class="klopts ${ch.length<=2?"two":""}">${ch.map((x,i)=>`<button class="pko" data-pi="${i}" style="--k:${KCOL[i].c}"><i>${KCOL[i].s}</i><span>${esc(x)}</span></button>`).join("")}</div>`;
+  hydrateEmo(o); if(isNew) gsap.fromTo(o,{opacity:0,y:30},{opacity:1,y:0,duration:.3});
+  gsap.from("#kprac .pko",{y:24,opacity:0,stagger:.05,duration:.3,ease:"back.out(1.7)",clearProps:"opacity,transform"});
+  $("#kpX").onclick=pracEnd;
+  document.querySelectorAll("#kprac [data-pi]").forEach(b=>b.onclick=()=>pracAnswer(+b.dataset.pi,b));
+  if(L.sec){ PR.tick=setInterval(()=>{ const t=$("#kpT"); if(!t){ clearInterval(PR.tick); return; } const left=Math.max(0,1-(Date.now()-PR.t0)/(L.sec*1000)); t.style.width=left*100+"%"; t.style.background=left<.3?"#e8384f":"#22b573"; if(left<=0){ clearInterval(PR.tick); pracAnswer(-1,null); } },150); }
+}
+function pracAnswer(i,btn){ const {P,st}=PR; clearInterval(PR.tick); const q=P.qs[PR.i], ok=i>=0&&PR.ch[i]===q.a, k=q.q+"|"+q.a;
+  document.querySelectorAll("#kprac [data-pi]").forEach(b=>{ b.disabled=true; if(PR.ch[+b.dataset.pi]===q.a) b.classList.add("right"); });
+  st.n++; PR.sess.n++;
+  const before=Math.min(P.max,Math.floor(st.ok/P.per));
+  if(ok){ st.ok++; PR.sess.ok++; st.run++; st.miss=0; st.w[k]=Math.max(.3,(st.w[k]??3)*.5); SFX.ok(); if(btn) react(true,btn,st.run);
+    if(st.run>=4&&st.lvl<5){ st.lvl++; st.run=0; setTimeout(()=>{ toast(`⬆️ مستوى جديد: ${PRAC_LV[st.lvl].t}! الأسئلة هتصعب شوية 💪`); SFX.level(); confetti(innerWidth/2,innerHeight/3,90); },500); } }
+  else { st.run=0; st.miss++; st.w[k]=Math.min(12,(st.w[k]??3)*2+2); SFX.bad(); if(btn){ btn.classList.add("wrong"); react(false,btn); }
+    if(st.miss>=2&&st.lvl>1){ st.lvl--; st.miss=0; setTimeout(()=>toast(`نرجع خطوة لـ «${PRAC_LV[st.lvl].t}» عشان نثبّت 👌`),500); } }
+  const after=Math.min(P.max,Math.floor(st.ok/P.per)); if(after>before) setTimeout(()=>{ toast("⭐ كسبت نقطة! هتتسجل لك عند المعلم"); fxEmo("star",innerWidth/2,innerHeight/3,120); },300);
+  pracSave(st); pracReport(st);
+  setTimeout(()=>{ if(PR&&$("#kprac")) pracNext(); },ok?900:1700); }
+function pracEnd(){ clearInterval(PR&&PR.tick); const o=$("#kprac"); const s=PR&&PR.sess; PR=null; if(o) o.remove(); if(s&&s.n) toast(`👏 جاوبت ${s.ok} صح من ${s.n} — برافو!`); kidPracCheck(true); }
+
 function repTabs(on){ return `<div class="tabs"><button class="tab ${on==="period"?"p on":""}" data-rt="period">📅 تقرير الفترة</button><button class="tab ${on==="stu"?"p on":""}" data-rt="stu">👤 تقرير طالب</button><button class="tab ${on==="rank"?"p on":""}" data-rt="rank">🏆 الترتيب</button><button class="tab ${on==="gb"?"p on":""}" data-rt="gb">📒 الدرجات</button></div>`; }
 function bindRepTabs(){ document.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{ const t=b.dataset.rt; t==="period"?openPeriod():t==="stu"?openStuRep():t==="gb"?openGradebook():openReport(); }); }
 const hbars=(items,color)=>{ /* color may be per-item */ const mx=Math.max(1,...items.map(i=>i.n)); return items.map(i=>`<div class="hb"><span class="l">${i.label}</span><span class="t"><i style="width:${100*i.n/mx}%;background:${i.c||color}"></i></span><span class="n">${i.n}</span></div>`).join(""); };
@@ -4671,7 +4783,7 @@ function startCloud(user){
         L.classes.forEach(c=>{ if(carry.includes(c)) c.migrated=true }); store.save(L); }
       if(!list.length) list=[{id:uid(),name:"فصلي الأول",created:Date.now(),students:[],log:[]}];
       S.classes=list; fixCur(); save(); firstRender();
-      Cloud.listenNewSubs(processSubs);
+      Cloud.listenNewSubs(processSubs); pracSync();
       Cloud.listenThreads(l=>{ const before=liveThreads().filter(tUnread).length; THREADS=l; drawMsgBadge();
         if(liveThreads().filter(tUnread).length>before && !CHAT) SFX.msg(); });
       Cloud.listenMe((d,local)=>{ if(local) return; if(d.live) plkOnLive(d.live); if(d.tt&&JSON.stringify(d.tt)!==JSON.stringify(S.tt)){ S.tt=d.tt; try{ localStorage.setItem("saqr.tt",JSON.stringify(d.tt)); }catch(e){} ttTick(); } if(d.remote!==undefined&&!!d.remote!==!!S.remote){ S.remote=!!d.remote; lsSet(PREF_KEY, JSON.stringify({cur:S.cur, sound:S.sound, remote:S.remote})); document.body.classList.toggle("remote",S.remote); } setSchoolCode(d.school||null); S.banks=d.banks||[]; if(d.geminiKey!==undefined){ S.geminiKey=d.geminiKey; if(d.geminiKey) lsSet(AI_KEY,d.geminiKey); } migrateQs(); });
@@ -4793,7 +4905,7 @@ function drawKid(prev){
     else if(k.points<prev.points){ SFX.neg(); gsap.fromTo(".khero",{x:-8},{x:0,duration:.5,ease:"elastic.out(1,.3)"}); }
   } else gsap.from(".khero,.kcard",{y:30,opacity:0,stagger:.08,duration:.5,ease:"back.out(1.5)"});
   setTimeout(()=>{ if(f) f.classList.remove("flap"); },1500);
-  drawKidChat(); drawKidHw(); drawKidLb(); $("#kPdf").hidden=!PVIEW; kidLiveWatch();
+  drawKidChat(); drawKidHw(); drawKidLb(); $("#kPdf").hidden=!PVIEW; kidLiveWatch(); kidPracCheck();
 }
 function kidStyle(){
   let look={...(KID.look||{body:BODY[0],acc:"none"})}; const pts=KID.points;
@@ -4813,7 +4925,7 @@ $("#kidBtn").onclick=()=>{ ac(); lmsg(""); showPane("kidForm"); setTimeout(()=>$
 $("#kidForm").onsubmit=e=>{ e.preventDefault(); ac(); startKid($("#kCode").value); };
 $("#kStyle").onclick=kidStyle; $("#kPdf").onclick=openParentReport;
 let kidLeft=false;
-$("#kOut").onclick=()=>{ if(PVIEW){ PVIEW=null; KID=null; $("#kid").classList.remove("show"); drawParent(); return; } kidLeft=true; history.replaceState(null,"",location.pathname); kidLiveStop(); if(window.Cloud) Cloud.stopKid(); KID=null; KCODE=null; lsSet("saqr.kid",null); $("#kid").classList.remove("show"); showLogin(); };
+$("#kOut").onclick=()=>{ if(PVIEW){ PVIEW=null; KID=null; $("#kid").classList.remove("show"); drawParent(); return; } kidLeft=true; history.replaceState(null,"",location.pathname); kidLiveStop(); KPR_DONE=null; if($("#kprac")) $("#kprac").remove(); if(window.Cloud) Cloud.stopKid(); KID=null; KCODE=null; lsSet("saqr.kid",null); $("#kid").classList.remove("show"); showLogin(); };
 
 paintIcons();
 (()=>{ const sp=$("#splash"); $("#spFal").innerHTML=falconSVG({level:1,body:"#9a6235",mood:"happy"}); const f=$("#spFal .fal"); if(f) f.classList.add("flap");

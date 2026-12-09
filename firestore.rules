@@ -113,6 +113,31 @@ service cloud.firestore {
       }
     }
 
+    // التدريب الذاتي: المعلم بينشر أسئلة التدريب في prac/{classId}، وكل طالب بيبعت تقدّمه النهارده في prac/{classId}/p/{code}
+    function pracOf(cid) { return get(/databases/$(database)/documents/prac/$(cid)).data; }
+    match /prac/{cid} {
+      allow get: if true;
+      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid
+        && exists(/databases/$(database)/documents/classes/$(cid))
+        && get(/databases/$(database)/documents/classes/$(cid)).data.owner == request.auth.uid;
+      allow update: if request.auth != null && resource.data.owner == request.auth.uid && request.resource.data.owner == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+      match /p/{code} {
+        allow get: if true;
+        allow list, delete: if request.auth != null && pracOf(cid).owner == request.auth.uid;
+        allow create, update: if request.resource.data.keys().hasOnly(['sid', 'name', 'day', 'ok', 'n', 'lvl', 'at'])
+          && kidExists(code)
+          && kidDoc(code).data.cid == cid
+          && kidDoc(code).data.sid == request.resource.data.sid
+          && request.resource.data.name is string && request.resource.data.name.size() <= 40
+          && request.resource.data.day is string && request.resource.data.day.size() == 10
+          && request.resource.data.ok is int && request.resource.data.n is int && request.resource.data.lvl is int && request.resource.data.at is int
+          && request.resource.data.ok >= 0 && request.resource.data.ok <= request.resource.data.n && request.resource.data.n <= 1000
+          && request.resource.data.lvl >= 1 && request.resource.data.lvl <= 5
+          && pracOf(cid).on == true;
+      }
+    }
+
     // فصول المعلم: يشوفها ويعدّلها صاحبها بس
     match /classes/{classId} {
       allow read, delete: if request.auth != null && resource.data.owner == request.auth.uid;

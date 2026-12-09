@@ -15,6 +15,25 @@ export function check(op, path, before, after, auth, get) {
     if (op === "create") return after.owner === uid ? "" : deny("owner mismatch");
     if (op === "update") return before.owner === uid && after.owner === uid ? "" : deny("not owner");
   }
+  if (p[0] === "prac" && p.length === 2) {
+    if (op === "get") return "";
+    if (!uid) return "no auth";
+    if (op === "create") { const c = get("classes/" + p[1]); return after.owner === uid && c && c.owner === uid ? "" : deny("prac create"); }
+    if (op === "update") return before.owner === uid && after.owner === uid ? "" : deny("prac update");
+    if (op === "delete") return before.owner === uid ? "" : deny();
+    return deny("prac list");
+  }
+  if (p[0] === "prac" && p[2] === "p" && p.length === 4) {
+    const cid = p[1], code = p[3], P = get("prac/" + cid) || {};
+    if (op === "get") return "";
+    if (op === "list" || op === "delete") return uid && P.owner === uid ? "" : deny("prac p list");
+    const d = after, k = kid(code);
+    if (!Object.keys(d).every(x => ["sid", "name", "day", "ok", "n", "lvl", "at"].includes(x))) return "prac p keys";
+    if (!k || k.cid !== cid || k.sid !== d.sid) return "prac p kid";
+    if (typeof d.name !== "string" || d.name.length > 40 || typeof d.day !== "string" || d.day.length !== 10) return "prac p shape";
+    if (![d.ok, d.n, d.lvl, d.at].every(Number.isInteger) || d.ok < 0 || d.ok > d.n || d.n > 1000 || d.lvl < 1 || d.lvl > 5) return "prac p nums";
+    return P.on === true ? "" : "prac off";
+  }
   if (p[0] === "live" && p.length === 2) {
     if (op === "get") return "";
     if (!uid) return "no auth";

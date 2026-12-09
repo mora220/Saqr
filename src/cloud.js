@@ -159,6 +159,11 @@ const Cloud = {
   removeTeacher: async (code, tid) => { await deleteDoc(doc(db, "schools", code, "stats", tid)).catch(() => {}); await updateDoc(doc(db, "schools", code), { ["teachers." + tid]: deleteField() }); },
   publishStats: (code, data) => setDoc(doc(db, "schools", code, "stats", uid), { ...data, at: Date.now() }),
   listenStats: (code, cb) => onSnapshot(collection(db, "schools", code, "stats"), snap => cb(snap.docs.map(d => ({ uid: d.id, ...d.data() }))), () => cb([])),
+  // ---- التدريب الذاتي: prac/{classId} (أسئلة التدريب) + prac/{classId}/p/{code} (تقدّم كل طالب النهارده) ----
+  pracSet: (cid, data) => setDoc(doc(db, "prac", cid), { ...data, owner: uid, at: Date.now() }, { merge: true }),
+  pracGet: cid => getDoc(doc(db, "prac", cid)).then(d => (d.exists() ? d.data() : null)).catch(() => null),
+  pracReport: (cid, code, data) => setDoc(doc(db, "prac", cid, "p", code), { ...data, at: Date.now() }),
+  listenPracP: (cid, cb) => onSnapshot(collection(db, "prac", cid, "p"), snap => cb(snap.docs.map(d => ({ code: d.id, ...d.data() }))), () => cb([])),
   // ---- live remote games: live/{classId} (teacher) + live/{classId}/p/{code} (each student's join/answer) ----
   liveSet: (cid, data) => setDoc(doc(db, "live", cid), { ...data, owner: uid, at: Date.now() }),
   liveOff: cid => updateDoc(doc(db, "live", cid), { on: false, at: Date.now() }).catch(() => {}),
