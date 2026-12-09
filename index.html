@@ -1092,6 +1092,22 @@ body.board .klqt,body.board .rlq .qtext{font-size:2.6rem}
 .gbprint{font-family:'Baloo Bhaijaan 2',sans-serif;color:#000;padding:8mm}.gbprint h1{font-size:18pt;margin:0 0 4px;text-align:center}.gbprint p{text-align:center;margin:0 0 8px}
 .gbprint table{width:100%;border-collapse:collapse;font-size:10pt}.gbprint th,.gbprint td{border:1px solid #444;padding:4px;text-align:center}.gbprint th{background:#eee}.gbprint td.nm{text-align:right;white-space:nowrap}
 .gbprint .sig{display:flex;justify-content:space-between;margin-top:14mm;font-weight:700}
+
+/* ===== جدول الحصص ===== */
+.ttbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px auto 0;max-width:1100px;background:rgba(255,255,255,.14);color:#fff;border-radius:16px;padding:7px 12px;font-weight:700}
+.ttbar[hidden]{display:none}.ttbar small{opacity:.8}.ttdot{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.ttb{background:#fff;color:var(--sky1);border-radius:10px;padding:5px 12px;font-weight:800;margin-inline-start:auto}.ttb.y{background:#ffc93c;margin-inline-start:0}
+.ttauto{display:flex;align-items:center;gap:10px;font-weight:800;margin:4px 0 10px;cursor:pointer}
+.ttwrap{overflow:auto;background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(27,42,74,.08)}
+.ttt{border-collapse:separate;border-spacing:0;width:100%;min-width:680px}
+.ttt th{background:#eef1fb;padding:8px 6px;font-weight:800;position:sticky;top:0}
+.ttt td{padding:5px;border-bottom:1px solid #f0f2f8;text-align:center}
+.ttp{position:sticky;right:0;z-index:1;display:flex;align-items:center;gap:6px;background:#f7f8fd!important;border-bottom:1px solid #eef1f8}
+.ttp b{width:28px;height:28px;border-radius:9px;background:var(--sky1);color:#fff;display:grid;place-items:center;flex:none}
+.ttp span{display:flex;flex-direction:column;gap:2px}.ttp input{font-family:inherit;font-weight:700;border:1px solid #e3e8f3;border-radius:8px;padding:2px 4px;font-size:.82rem;background:#fff}
+.ttx{background:none;color:#c4314a;font-size:1.2rem;padding:0 4px}
+.tts{width:100%;min-width:96px;padding:9px 6px;border-radius:12px;border:2px dashed #dfe5f3;background:#fafbff;font-family:inherit;font-weight:800;color:var(--muted);text-align:center;cursor:pointer}
+.tts.on{border:2px solid var(--c);background:var(--c);color:#fff}
 </style>
 </head>
 <body>
@@ -1107,6 +1123,7 @@ body.board .klqt,body.board .rlq .qtext{font-size:2.6rem}
     <button class="icon-btn hdr-x" id="acctBtn" title="حساب" data-ic="user"></button>
   </div>
   <div class="stats" id="stats"></div>
+  <div class="ttbar" id="ttBar" hidden></div>
 </header>
 
 
@@ -1493,7 +1510,7 @@ function cardHTML(s){
     <div class="lv">${L.name}${L.next?` · باقي ${L.next.min-p}`:" 👑"}</div></div>`;
 }
 function render(){
-  renderClasses(); renderStats();
+  renderClasses(); renderStats(); setTimeout(ttTick,0);
   const c=cls();
   $("#logo").innerHTML = falconSVG({level:1, body:"#9a6235", acc:"none"});
   if(!c.students.length){
@@ -1761,6 +1778,7 @@ function stopMic(){ if(mic){ cancelAnimationFrame(mic.raf); mic.stream.getTracks
 /* ---------- icon set (hand-drawn SVG, stroke style) ---------- */
 const ICONS={
   wboard:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 9.5c1.5-1.5 3 1.5 4.5 0s3 1.5 4.5 0"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',
   download:'<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/>',
   globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
   search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8M10.5 7.5v6M7.5 10.5h6"/>',
@@ -1811,12 +1829,12 @@ $("#boardExit").onclick=()=>setBoard(false);
 document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement && BOARD) setBoard(false); });
 function setTab(t){ document.querySelectorAll(".tb").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); }
 function openKit(){
-  const T=[["bplus","wboard","BoardPlus السبورة","#0f8fd6"],["random","dice","اختيار عشوائي","#ff8a3d"],["timer","timer","المؤقت","#3d8be0"],["groups","flock","الأسراب","#22b573"],["noise","noise","مقياس الهدوء","#2e9c9a"],
+  const T=[["bplus","wboard","BoardPlus السبورة","#0f8fd6"],["tt","calendar","جدول الحصص","#3d5bd9"],["random","dice","اختيار عشوائي","#ff8a3d"],["timer","timer","المؤقت","#3d8be0"],["groups","flock","الأسراب","#22b573"],["noise","noise","مقياس الهدوء","#2e9c9a"],
     ["hw","book","الواجبات","#3d8be0"],["gb","book","كشف الدرجات","#14a38b"],["lb","trophy","لوحة الصدارة","#f5a300"],["all","star","نقطة للفصل كله","#f5b301"],["select","check","تحديد عدة طلاب","#7b5cd6"],["skills","sliders","المهارات والنقاط","#e0609a"],["shop","gift","متجر المكافآت","#ff5d9a"],["seat","seat","ترتيب الجلوس","#8a5a2b"],["ann","megaphone","إعلان لأولياء الأمور","#7b5cd6"],["board","tv","وضع السبورة","#1b2a4a"]];
   openSheet(`<h2>🪄 أدوات الحصة</h2><div class="kit">${T.map(([k,ic,t,c])=>`<button class="kt" data-k="${k}"><span class="bx" style="background:${c}">${icon(ic)}</span>${t}</button>`).join("")}</div>`, ()=>setTab("home"));
   gsap.from(".kt",{y:20,opacity:0,scale:.9,stagger:.04,duration:.35,ease:"back.out(1.7)"});
   document.querySelectorAll(".kt").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; ac();
-    if(k==="bplus") openBoardPlus(); else if(k==="random") randomPick(); else if(k==="timer") openTimer(); else if(k==="groups") openGroups(); else if(k==="noise") openNoise();
+    if(k==="bplus") openBoardPlus(); else if(k==="tt") openTimetable(); else if(k==="random") randomPick(); else if(k==="timer") openTimer(); else if(k==="groups") openGroups(); else if(k==="noise") openNoise();
     else if(k==="all") openStudent("__all"); else if(k==="select"){ closeSheet(); toggleSel(true); toast("دوس على الطلاب اللي عايز تحددهم"); }
     else if(k==="skills") openSkills(); else if(k==="add") openAdd(); else if(k==="board"){ closeSheet(); setBoard(!BOARD); } else if(k==="shop") openShop(); else if(k==="seat") openSeating(); else if(k==="ann") openAnn(); else if(k==="hw") openHomework(); else if(k==="gb") openGradebook(); else if(k==="lb") openLeaderboard(); });
 }
@@ -2267,6 +2285,7 @@ function openSettings(){
     <div class="sgh">الحصة</div><div class="sgrp">
       ${row("install","download","#1b2a4a","ثبّت صقر كتطبيق",isStandalone()?"✅ متثبّت — انت فاتحه كتطبيق":"على الكمبيوتر (ويندوز وماك) والموبايل — يفتح بضغطة من سطح المكتب")}
       ${row("bplus","wboard","#0f8fd6","BoardPlus — السبورة التفاعلية","افتحها جوه صقر بنفس حسابك، بكل مميزاتها")}
+      ${row("tt","calendar","#3d5bd9","جدول الحصص",Object.keys(ttOf().slots).length?"صقر بيفتحلك فصل الحصة لوحده":"حط فصولك في الجدول وصقر يفتح فصل الحصة لوحده")}
       ${row("remote","globe","#14a38b","وضع الحصة عن بعد",S.remote?"مفعّل — الحضور «عن بعد» والألعاب يدخلها الطلاب من أجهزتهم":"الحصص حضوري في الفصل",`<span class="sw2 ${S.remote?"on":""}"></span>`)}
     </div>
     <div class="sgh">المحتوى</div><div class="sgrp">
@@ -2289,6 +2308,7 @@ function openSettings(){
     else if(k==="print") cloudOnly(openPrintCards); else if(k==="ann") openAnn(); else if(k==="banks") openBanks();
     else if(k==="sound"){ S.sound=!S.sound; save(); if(S.sound) SFX.pos(); openSettings(); }
     else if(k==="bplus") openBoardPlus();
+    else if(k==="tt") openTimetable();
     else if(k==="install") pwaInstall();
     else if(k==="remote"){ setRemote(!S.remote); openSettings(); toast(S.remote?"💻 وضع الحصة عن بعد اتفعّل":"🏫 رجعنا للحصص الحضوري"); }
     else if(k==="zoom"){ setZoom(!zoomOn()); openSettings(); toast(zoomOn()?"🔍 التكبير اتفتح":"🔒 التكبير اتقفل"); }
@@ -3770,6 +3790,56 @@ function gbEditCols(t){ const c=cls(), g=gbOf(c), cols=gbCols(g,t).map(x=>({...x
     $("#gbOk").onclick=()=>{ g.cols[t]=cols; g.pt=Math.max(1,+$("#gbPt").value||20); if($("#gbT2").value) g.t2s=$("#gbT2").value; save(); SFX.pos(); toast("✓ اتحفظ"); openGradebook(t); }; };
   draw(); }
 
+/* ===== جدول الحصص: صقر يعرف انت عندك أنهي فصل دلوقتي ويفتحه لوحده ===== */
+const TT_DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"];
+const TT_BELLS=[["07:00","07:45"],["07:45","08:30"],["08:30","09:15"],["09:45","10:30"],["10:30","11:15"],["11:15","12:00"],["12:00","12:45"]];
+const TT_COL=["#3d5bd9","#22b573","#ff8a3d","#e0609a","#7b5cd6","#14a38b","#d9534f","#f5a300","#3d8be0","#46505f"];
+function ttOf(){ if(!S.tt){ try{ S.tt=JSON.parse(localStorage.getItem("saqr.tt")||"null"); }catch(e){} }
+  if(!S.tt) S.tt={bells:TT_BELLS.map(x=>x.slice()),slots:{},auto:true}; return S.tt; }
+function ttSave(){ try{ localStorage.setItem("saqr.tt",JSON.stringify(S.tt)); }catch(e){} if(MODE==="cloud"&&window.Cloud) try{ Cloud.saveMe({tt:S.tt}); }catch(e){} }
+const ttMin=s=>{ const [h,m]=String(s||"0:0").split(":").map(Number); return h*60+(m||0); };
+const ttColor=cid=>{ const i=S.classes.findIndex(c=>c.id===cid); return TT_COL[(i<0?0:i)%TT_COL.length]; };
+// what's on now / next today
+function ttNow(){ const T=ttOf(), d=new Date(), wd=d.getDay(); if(wd>4) return {}; const now=d.getHours()*60+d.getMinutes(); let cur=null, next=null;
+  T.bells.forEach((b,p)=>{ const cid=T.slots[wd+"-"+p]; if(!cid||!S.classes.find(c=>c.id===cid)) return; const s=ttMin(b[0]), e=ttMin(b[1]);
+    if(now>=s-5&&now<e&&!cur) cur={p,cid,s,e,b}; else if(s>now&&!next) next={p,cid,s,e,b}; });
+  return {cur,next,wd,now}; }
+let ttAutoKey=null;
+function ttTick(){ if(MODE!=="cloud"&&MODE!=="guest") return; const bar=$("#ttBar"); if(!bar) return; const T=ttOf(); const {cur,next,now}=ttNow();
+  if(!Object.keys(T.slots).length||(!cur&&!next)||(!cur&&next&&next.s-now>40)){ bar.hidden=true; return; }
+  const cn=cid=>{ const c=S.classes.find(x=>x.id===cid); return c?esc(c.name):""; };
+  let h="";
+  if(cur){ const c=S.classes.find(x=>x.id===cur.cid), attOk=c&&c.att&&c.att[todayKey()];
+    h=`<span class="ttdot" style="background:${ttColor(cur.cid)}"></span><b>الحصة ${cur.p+1} دلوقتي: ${cn(cur.cid)}</b><small>لحد ${cur.b[1]}</small>
+      ${S.cur!==cur.cid?`<button class="ttb" id="ttGo">افتح الفصل</button>`:""}${!attOk&&!isWeekend(todayKey())?`<button class="ttb y" id="ttAtt">📋 حضّر</button>`:""}`;
+    // open this period's class by itself (once per period, never while the teacher is busy in a screen)
+    const key=todayKey()+"-"+cur.p;
+    if(T.auto&&ttAutoKey!==key&&S.cur!==cur.cid&&!$("#ov").classList.contains("show")&&!ARR&&!(typeof RL!=="undefined"&&RL)){ ttAutoKey=key; S.cur=cur.cid; save(); selected.clear(); render(); toast(`📅 حصة ${c.name} دلوقتي — فتحتلك الفصل`); return ttTick(); }
+    if(S.cur===cur.cid) ttAutoKey=key;
+  } else h=`<span class="ttdot" style="background:${ttColor(next.cid)}"></span><b>الحصة الجاية (${next.p+1}): ${cn(next.cid)}</b><small>الساعة ${next.b[0]} · بعد ${next.s-now} دقيقة</small>`;
+  bar.innerHTML=h; bar.hidden=false;
+  const go=$("#ttGo"); if(go) go.onclick=()=>{ S.cur=cur.cid; save(); selected.clear(); render(); };
+  const at=$("#ttAtt"); if(at) at.onclick=()=>{ if(S.cur!==cur.cid){ S.cur=cur.cid; save(); render(); } setTab("att"); openAttendance(); }; }
+setInterval(ttTick,30000);
+function openTimetable(){ const T=ttOf();
+  const draw=()=>{ openSheet(`<h2>📅 جدول الحصص</h2><p class="hint">اختار الفصل في كل حصة — وصقر هيفتحلك فصل الحصة لوحده ويفكّرك بالتحضير.</p>
+    <label class="ttauto"><span class="sw2 ${T.auto?"on":""}" id="ttAuto"></span>افتح فصل الحصة لوحده أول ما تبدأ</label>
+    <div class="ttwrap"><table class="ttt"><thead><tr><th>الحصة</th>${TT_DAYS.map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>
+      ${T.bells.map((b,p)=>`<tr><th class="ttp"><b>${p+1}</b><span><input type="time" data-bs="${p}" value="${b[0]}"><input type="time" data-be="${p}" value="${b[1]}"></span><button class="ttx" data-bx="${p}" title="حذف الحصة">×</button></th>
+        ${TT_DAYS.map((_,d)=>{ const cid=T.slots[d+"-"+p]||""; return `<td><select class="tts ${cid?"on":""}" data-slot="${d}-${p}" style="${cid?`--c:${ttColor(cid)}`:""}"><option value="">—</option>${S.classes.map(c=>`<option value="${c.id}" ${c.id===cid?"selected":""}>${esc(c.name)}</option>`).join("")}</select></td>`; }).join("")}</tr>`).join("")}
+    </tbody></table></div>
+    <div class="row" style="justify-content:center;gap:8px;margin-top:10px"><button class="btn" id="ttAdd">➕ حصة</button><button class="btn" id="ttClr">🗑 مسح الجدول</button><button class="btn pri" id="ttOk">✔ تمام</button></div>`, ()=>setTab("home"));
+    sheetStill();
+    $("#ttAuto").onclick=()=>{ T.auto=!T.auto; ttSave(); $("#ttAuto").classList.toggle("on",T.auto); SFX.tick(); };
+    document.querySelectorAll("[data-slot]").forEach(s=>s.onchange=()=>{ if(s.value) T.slots[s.dataset.slot]=s.value; else delete T.slots[s.dataset.slot]; ttSave(); s.classList.toggle("on",!!s.value); s.style.cssText=s.value?`--c:${ttColor(s.value)}`:""; SFX.tick(); ttTick(); });
+    document.querySelectorAll("[data-bs]").forEach(i=>i.onchange=()=>{ T.bells[+i.dataset.bs][0]=i.value; ttSave(); ttTick(); });
+    document.querySelectorAll("[data-be]").forEach(i=>i.onchange=()=>{ T.bells[+i.dataset.be][1]=i.value; ttSave(); ttTick(); });
+    document.querySelectorAll("[data-bx]").forEach(b=>b.onclick=()=>{ const p=+b.dataset.bx; ask(`حذف الحصة ${p+1}؟`,()=>{ T.bells.splice(p,1); const ns={}; Object.entries(T.slots).forEach(([k,v])=>{ const [d,q]=k.split("-").map(Number); if(q<p) ns[d+"-"+q]=v; else if(q>p) ns[d+"-"+(q-1)]=v; }); T.slots=ns; ttSave(); draw(); }); });
+    $("#ttAdd").onclick=()=>{ const l=T.bells[T.bells.length-1]||["07:00","07:00"], s=ttMin(l[1]), f=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0"); T.bells.push([f(s),f(s+45)]); ttSave(); draw(); };
+    $("#ttClr").onclick=()=>ask("مسح كل الفصول من الجدول؟",()=>{ T.slots={}; ttSave(); draw(); ttTick(); });
+    $("#ttOk").onclick=()=>{ closeSheet(); setTimeout(ttTick,600); }; };
+  draw(); }
+
 function repTabs(on){ return `<div class="tabs"><button class="tab ${on==="period"?"p on":""}" data-rt="period">📅 تقرير الفترة</button><button class="tab ${on==="stu"?"p on":""}" data-rt="stu">👤 تقرير طالب</button><button class="tab ${on==="rank"?"p on":""}" data-rt="rank">🏆 الترتيب</button><button class="tab ${on==="gb"?"p on":""}" data-rt="gb">📒 الدرجات</button></div>`; }
 function bindRepTabs(){ document.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{ const t=b.dataset.rt; t==="period"?openPeriod():t==="stu"?openStuRep():t==="gb"?openGradebook():openReport(); }); }
 const hbars=(items,color)=>{ /* color may be per-item */ const mx=Math.max(1,...items.map(i=>i.n)); return items.map(i=>`<div class="hb"><span class="l">${i.label}</span><span class="t"><i style="width:${100*i.n/mx}%;background:${i.c||color}"></i></span><span class="n">${i.n}</span></div>`).join(""); };
@@ -4621,7 +4691,7 @@ function startCloud(user){
       Cloud.listenNewSubs(processSubs);
       Cloud.listenThreads(l=>{ const before=liveThreads().filter(tUnread).length; THREADS=l; drawMsgBadge();
         if(liveThreads().filter(tUnread).length>before && !CHAT) SFX.msg(); });
-      Cloud.listenMe((d,local)=>{ if(local) return; if(d.live) plkOnLive(d.live); if(d.remote!==undefined&&!!d.remote!==!!S.remote){ S.remote=!!d.remote; lsSet(PREF_KEY, JSON.stringify({cur:S.cur, sound:S.sound, remote:S.remote})); document.body.classList.toggle("remote",S.remote); } setSchoolCode(d.school||null); S.banks=d.banks||[]; if(d.geminiKey!==undefined){ S.geminiKey=d.geminiKey; if(d.geminiKey) lsSet(AI_KEY,d.geminiKey); } migrateQs(); });
+      Cloud.listenMe((d,local)=>{ if(local) return; if(d.live) plkOnLive(d.live); if(d.tt&&JSON.stringify(d.tt)!==JSON.stringify(S.tt)){ S.tt=d.tt; try{ localStorage.setItem("saqr.tt",JSON.stringify(d.tt)); }catch(e){} ttTick(); } if(d.remote!==undefined&&!!d.remote!==!!S.remote){ S.remote=!!d.remote; lsSet(PREF_KEY, JSON.stringify({cur:S.cur, sound:S.sound, remote:S.remote})); document.body.classList.toggle("remote",S.remote); } setSchoolCode(d.school||null); S.banks=d.banks||[]; if(d.geminiKey!==undefined){ S.geminiKey=d.geminiKey; if(d.geminiKey) lsSet(AI_KEY,d.geminiKey); } migrateQs(); });
       Cloud.listenKids(kl=>{ kidsReady=true; let changed=false; const oldMeta=KIDMETA; KIDMETA={}; kl.forEach(k=>KIDMETA[k.code]=k);
         kl.forEach(k=>{ const o=oldMeta[k.code]; if(k.req && (!o || !o.req || o.req.at!==k.req.at) && Object.keys(oldMeta).length){ SFX.msg(); toast(`🙋 ${k.name} طالب «${k.req.t}» من المتجر`); changed=true; }
           if(!k.req && o && o.req) changed=true; });
