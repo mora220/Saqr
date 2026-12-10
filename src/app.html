@@ -1131,6 +1131,15 @@ body.board .klqt,body.board .rlq .qtext{font-size:2.6rem}
 .wsw .sw{width:46px;height:46px}.sw.skin{box-shadow:0 0 0 3px #fff,0 0 0 5px #ffc93c}
 .sw.lock{position:relative;opacity:.5}.acc.lock{position:relative;filter:grayscale(.9);opacity:.55}
 .sw.lock::after,.acc.lock::after{content:attr(data-need);position:absolute;inset:auto 0 -4px 0;margin:auto;width:max-content;background:#1f2a44;color:#fff;font-size:.68rem;font-weight:800;border-radius:999px;padding:1px 6px}
+
+/* ===== استيراد نور ===== */
+.noorbox{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:3px dashed #c9d3ea;border-radius:22px;padding:18px;margin:8px 0;background:#f8faff;transition:.2s}
+.noorbox.over{border-color:var(--violet);background:#f1edff}.noorbox small{color:var(--muted);font-weight:600}.noori .fe{width:60px;height:60px}.noorbox label.btn{cursor:pointer}
+.noorpaste{margin:8px 0}.noorpaste summary{cursor:pointer;font-weight:700;color:var(--muted)}.noorpaste textarea{min-height:90px;margin:6px 0}
+.noorres{background:#fff;border-radius:20px;padding:12px;box-shadow:0 6px 18px rgba(27,42,74,.08);display:flex;flex-direction:column;gap:6px}
+.noorok{background:#dff7ea;color:#14935b;border-radius:14px;padding:8px 12px;font-weight:700}
+.noorgs{display:flex;flex-wrap:wrap;gap:6px}.noorgs label{background:#f3f5fb;border-radius:12px;padding:6px 10px;font-weight:700;display:flex;gap:6px;align-items:center}
+.noorlist{display:flex;flex-wrap:wrap;gap:6px}.noorlist span{background:#eef1ff;border-radius:999px;padding:5px 12px;font-weight:700;font-size:.9rem}.noorlist span.dup{text-decoration:line-through;opacity:.5}.noorlist .more{background:#1f2a44;color:#fff}
 </style>
 </head>
 <body>
@@ -1679,17 +1688,83 @@ function openEdit(id){
 }
 
 /* ---------- add students ---------- */
-function openAdd(){
+function openAdd(tab){ tab=tab||"type";
   openSheet(`<h2>➕ إضافة طلاب إلى «${esc(cls().name)}»</h2>
-    <p class="hint">اكتب كل اسم في سطر، أو انسخ عمود الأسماء من Excel أو نور والصقه هنا.</p>
+    <div class="tabs"><button class="tab ${tab==="type"?"p on":""}" data-at="type">✍️ أكتب الأسماء</button><button class="tab ${tab==="noor"?"p on":""}" data-at="noor">📥 من نظام نور</button></div>
+    ${tab==="type"?`<p class="hint">اكتب كل اسم في سطر، أو انسخ عمود الأسماء من إكسل والصقه هنا.</p>
     <textarea class="field" id="names" placeholder="أحمد&#10;سارة&#10;عبدالرحمن"></textarea>
-    <div class="row" style="margin-top:12px"><button class="btn pri" id="doAdd">إضافة</button></div>`);
-  setTimeout(()=>$("#names").focus(),300);
-  $("#doAdd").onclick=()=>{ const c=cls(); c.demo=false; const names=$("#names").value.split(/\r?\n|\t|,|،/).map(x=>x.trim()).filter(Boolean);
-    const start=c.students.length;
-    names.forEach((n,i)=>c.students.push({id:uid(),name:n.slice(0,30),points:0,pos:0,neg:0,look:{body:BODY[(start+i)%BODY.length],acc:"none"}}));
-    save(); closeSheet(); render(); if(names.length){ SFX.pos(); toast(`🐣 انضم ${names.length} فرخ جديد للعش`); } };
+    <div class="row" style="margin-top:12px"><button class="btn pri" id="doAdd">إضافة</button></div>`
+    :`<div class="noorbox" id="noorDrop"><div class="noori">${emo("📥")}</div><b>ارفع ملف الطلاب اللي صدّرته من نور</b>
+      <small>ملف إكسل (‎.xls أو ‎.xlsx) أو ‎.csv — صقر بيلاقي عمود الأسماء والفصل وجوال ولي الأمر لوحده</small>
+      <label class="btn pri big">📂 اختار الملف<input type="file" id="noorF" accept=".xls,.xlsx,.csv,.htm,.html,.txt" hidden></label></div>
+      <details class="noorpaste"><summary>أو انسخ الجدول من صفحة نور والصقه هنا</summary><textarea class="field" id="noorT" placeholder="حدّد جدول الطلاب في نور ← نسخ ← الصق هنا"></textarea><button class="btn" id="noorTGo">قراءة الجدول</button></details>
+      <div id="noorOut"></div>`}`);
+  sheetStill();
+  document.querySelectorAll("[data-at]").forEach(b=>b.onclick=()=>openAdd(b.dataset.at));
+  if(tab==="type"){ setTimeout(()=>$("#names").focus(),300);
+    $("#doAdd").onclick=()=>{ const names=$("#names").value.split(/\r?\n|\t|,|،/).map(x=>x.trim()).filter(Boolean); addStudents(cls(),names.map(n=>({name:n}))); closeSheet(); render(); if(names.length){ SFX.pos(); toast(`🐣 انضم ${names.length} فرخ جديد للعش`); } };
+    return; }
+  const go=async rowsP=>{ $("#noorOut").innerHTML=`<p class="hint" style="text-align:center">⏳ بنقرا الملف…</p>`;
+    try{ const rows=await rowsP; const P=noorParse(rows); if(!P.list.length){ $("#noorOut").innerHTML=`<div class="empty">ملقيتش أسماء طلاب في الملف 🤔<br>اتأكد إنه ملف قائمة الطلاب من نور</div>`; return; } noorPreview(P); }
+    catch(e){ $("#noorOut").innerHTML=`<div class="empty">تعذّر قراءة الملف 😕<br><small>${esc(e&&e.message||"")}</small></div>`; } };
+  $("#noorF").onchange=e=>{ const f=e.target.files[0]; if(f) go(noorReadFile(f)); };
+  const dz=$("#noorDrop"); dz.ondragover=e=>{ e.preventDefault(); dz.classList.add("over"); }; dz.ondragleave=()=>dz.classList.remove("over");
+  dz.ondrop=e=>{ e.preventDefault(); dz.classList.remove("over"); const f=e.dataTransfer.files[0]; if(f) go(noorReadFile(f)); };
+  $("#noorTGo").onclick=()=>{ const t=$("#noorT").value; if(t.trim()) go(Promise.resolve(t.split(/\r?\n/).map(l=>l.split("\t")))); };
 }
+function addStudents(c,list){ c.demo=false; const start=c.students.length;
+  list.forEach((x,i)=>{ const s={id:uid(),name:String(x.name).slice(0,40),points:0,pos:0,neg:0,look:{body:BODY[(start+i)%BODY.length],acc:"none"}}; if(x.phone) s.phone=x.phone; c.students.push(s); });
+  save(); }
+/* ---- قراءة ملف نور ---- */
+let XLSX_LIB=null;
+function loadXlsx(){ if(window.XLSX) return Promise.resolve(); if(XLSX_LIB) return XLSX_LIB;
+  XLSX_LIB=new Promise((ok,no)=>{ const s=document.createElement("script"); s.src="xlsx.js"; s.onload=()=>ok(); s.onerror=()=>{ XLSX_LIB=null; no(new Error("تعذّر تحميل قارئ الملفات — اتأكد من النت")); }; document.head.appendChild(s); }); return XLSX_LIB; }
+async function noorReadFile(f){ await loadXlsx(); const buf=await f.arrayBuffer(); const wb=XLSX.read(buf,{type:"array",cellDates:false});
+  let rows=[]; wb.SheetNames.forEach(n=>{ rows=rows.concat(XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:""})); }); return rows; }
+const AR_DIG=s=>String(s).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+// رقم جوال سعودي بالصيغة الدولية (9665XXXXXXXX) أو فاضي
+function normPhone(v){ let d=AR_DIG(v||"").replace(/\D/g,""); if(!d) return ""; if(d.startsWith("00")) d=d.slice(2);
+  if(/^9665\d{8}$/.test(d)) return d; if(/^05\d{8}$/.test(d)) return "966"+d.slice(1); if(/^5\d{8}$/.test(d)) return "966"+d;
+  if(/^\d{10,15}$/.test(d)&&!d.startsWith("0")) return d; return ""; }
+const isArName=v=>/^[؀-ۿ\s\.]{5,}$/.test(v)&&v.trim().split(/\s+/).length>=2;
+function noorParse(rows){ rows=(rows||[]).map(r=>(r||[]).map(x=>AR_DIG(String(x??"")).replace(/\s+/g," ").trim())).filter(r=>r.some(Boolean));
+  const W=Math.max(0,...rows.map(r=>r.length)); let hi=-1, nameC=-1, clsC=-1, grdC=-1, phC=-1;
+  for(let i=0;i<Math.min(rows.length,30);i++){ const H=rows[i]; const n=H.findIndex(c=>/اسم\s*(الطالب|الطالبة)|^الاسم( الكامل| رباعي)?$|^اسم$/.test(c)); if(n>=0){ hi=i; nameC=n;
+    clsC=H.findIndex(c=>/^(الفصل|الشعبة|رقم الفصل|الفصل الدراسي)$/.test(c)); grdC=H.findIndex(c=>/^(الصف|الصف الدراسي|الصف\/الفصل)$/.test(c)||/^الصف/.test(c));
+    phC=H.findIndex(c=>/جوال|هاتف|موبايل|رقم التواصل|رقم الاتصال/.test(c)); break; } }
+  const body=rows.slice(hi+1);
+  if(nameC<0){ let best=-1, bs=0; for(let c=0;c<W;c++){ const sc=body.filter(r=>isArName(r[c]||"")).length; if(sc>bs){ bs=sc; best=c; } } nameC=best; }
+  if(phC<0){ for(let c=0;c<W;c++){ if(c===nameC) continue; const sc=body.filter(r=>normPhone(r[c])&&/^0?5/.test((r[c]||"").replace(/\D/g,"").replace(/^966/,"0"))).length; if(sc>=Math.max(2,body.length*.5)){ phC=c; break; } } }
+  const list=[]; if(nameC<0) return {list,groups:[]};
+  body.forEach(r=>{ const nm=(r[nameC]||"").replace(/[0-9]/g,"").trim(); if(!/[؀-ۿ]{2,}/.test(nm)||/^(اسم|الاسم|المجموع|الإجمالي|عدد)/.test(nm)) return;
+    const g=[grdC>=0?r[grdC]:"",clsC>=0&&clsC!==grdC?r[clsC]:""].filter(Boolean).join(" — ");
+    list.push({name:nm,phone:phC>=0?normPhone(r[phC]):"",g}); });
+  const gm={}; list.forEach(x=>gm[x.g]=(gm[x.g]||0)+1);
+  return {list,groups:Object.entries(gm).map(([g,n])=>({g,n})),hasPhone:list.some(x=>x.phone)}; }
+// اسم الطالب: كامل / أول اسمين / الأول والعائلة (عبد + الاسم بيتحسبوا كلمة واحدة)
+function nameFmt(n,f){ const t=n.split(/\s+/), p=[]; for(let i=0;i<t.length;i++){ if(/^(عبد|ابو|أبو)$/.test(t[i])&&t[i+1]){ p.push(t[i]+" "+t[i+1]); i++; } else p.push(t[i]); }
+  if(f==="two") return p.slice(0,2).join(" "); if(f==="fl") return p.length>1?p[0]+" "+p[p.length-1]:p[0]; return p.join(" "); }
+function noorPreview(P){ let fmt="fl"; const sel=new Set(P.groups.map(g=>g.g)); let mode=P.groups.length>1?"split":"cur";
+  const draw=()=>{ const c=cls(), have=new Set(c.students.map(s=>s.name)), pick=P.list.filter(x=>sel.has(x.g));
+    $("#noorOut").innerHTML=`<div class="noorres"><div class="noorok">✅ لقيت <b>${P.list.length}</b> طالب${P.groups.length>1?` في <b>${P.groups.length}</b> فصول`:""}${P.hasPhone?` · ومعاهم أرقام جوال أولياء الأمور 📱`:""}</div>
+      <b>شكل الاسم</b><div class="seg2">${[["fl","الأول والعائلة"],["two","أول اسمين"],["full","الاسم كامل"]].map(([k,t])=>`<button data-nf="${k}" class="${fmt===k?"on":""}">${t}</button>`).join("")}</div>
+      ${P.groups.length>1?`<b>الفصول اللي في الملف</b><div class="noorgs">${P.groups.map(g=>`<label><input type="checkbox" data-ng="${esc(g.g)}" ${sel.has(g.g)?"checked":""}> ${esc(g.g||"بدون فصل")} <small>(${g.n})</small></label>`).join("")}</div>
+        <div class="seg2"><button data-nm="split" class="${mode==="split"?"on":""}">📚 فصل جديد لكل مجموعة</button><button data-nm="cur" class="${mode==="cur"?"on":""}">➕ كلهم في «${esc(c.name)}»</button></div>`:""}
+      <div class="noorlist">${pick.slice(0,12).map(x=>{ const n=nameFmt(x.name,fmt); return `<span class="${have.has(n)?"dup":""}">${esc(n)}${x.phone?" 📱":""}</span>`; }).join("")}${pick.length>12?`<span class="more">+${pick.length-12}</span>`:""}</div>
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri big" id="noorGo" ${pick.length?"":"disabled"}>📥 ضيف ${pick.length} طالب</button></div>
+      <p class="hint" style="text-align:center">🔒 صقر بياخد الاسم وجوال ولي الأمر بس — رقم الهوية وأي بيانات تانية مش بتتحفظ.</p></div>`;
+    document.querySelectorAll("[data-nf]").forEach(b=>b.onclick=()=>{ fmt=b.dataset.nf; draw(); });
+    document.querySelectorAll("[data-ng]").forEach(b=>b.onchange=()=>{ b.checked?sel.add(b.dataset.ng):sel.delete(b.dataset.ng); draw(); });
+    document.querySelectorAll("[data-nm]").forEach(b=>b.onclick=()=>{ mode=b.dataset.nm; draw(); });
+    $("#noorGo").onclick=()=>{ let n=0, nc=0;
+      const put=(cc,arr)=>{ const have=new Set(cc.students.map(s=>s.name)); const add=arr.map(x=>({name:nameFmt(x.name,fmt),phone:x.phone})).filter(x=>!have.has(x.name)&&(have.add(x.name),true)); addStudents(cc,add); n+=add.length; };
+      if(mode==="split"&&P.groups.length>1){ P.groups.filter(g=>sel.has(g.g)).forEach((g,i)=>{ let cc=(i===0&&!c.students.length)?c:S.classes.find(x=>x.name===(g.g||"فصل جديد"));
+          if(!cc){ cc={id:uid(),name:(g.g||"فصل جديد").slice(0,30),created:Date.now(),students:[],log:[]}; S.classes.push(cc); nc++; } else if(cc===c&&!c.students.length) c.name=(g.g||c.name).slice(0,30);
+          put(cc,P.list.filter(x=>x.g===g.g)); }); }
+      else put(c,pick);
+      save(); closeSheet(); render(); SFX.level(); confetti(innerWidth/2,innerHeight/3,120); toast(`📥 اتضاف ${n} طالب${nc?` في ${nc} فصل جديد`:""} 🐣`); };
+    gsap.from(".noorlist span",{scale:.6,opacity:0,stagger:.02,duration:.3}); };
+  draw(); }
 
 /* ---------- class menu ---------- */
 function openClassMenu(){

@@ -38,3 +38,6 @@ pathlib.Path("dist/plk.src.js").unlink()
 import re as _re
 _dic = pathlib.Path("src/vendor/aruco/aruco_mip_25h7.js").read_text(encoding="utf-8")
 pathlib.Path("dist/plk-LICENSE.txt").write_text("js-aruco2\n"+pathlib.Path("src/vendor/aruco/LICENSE.txt").read_text(encoding="utf-8")+"\n\nARUCO_MIP_25h7 dictionary\n"+_re.search(r"/\*\*?(.*?)\*/",_dic,_re.S).group(1), encoding="utf-8")
+# استيراد نور: SheetJS (Apache-2.0) — بيتحمّل وقت الحاجة بس
+shutil.copy("src/vendor/xlsx/xlsx.full.min.js", "dist/xlsx.js")
+shutil.copy("src/vendor/xlsx/LICENSE", "dist/xlsx-LICENSE.txt")
