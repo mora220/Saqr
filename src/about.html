@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صقر — إدارة الفصل بطريقة يحبها الطلاب</title>
+<meta name="description" content="صقر منصة مجانية لإدارة الفصل لكل المواد: نقاط وصقور للطلاب، تحضير، ألعاب جماعية، واجبات، كشف درجات، وتواصل مع أولياء الأمور.">
+<link rel="canonical" href="https://saqr.mawhibax.com/about.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="صقر">
+<meta property="og:title" content="صقر — إدارة الفصل بطريقة يحبها الطلاب">
+<meta property="og:description" content="نقاط وصقور، تحضير، ألعاب جماعية، واجبات وكشف درجات — مجاناً لكل المعلمين ولكل المواد.">
+<meta property="og:url" content="https://saqr.mawhibax.com/about.html">
+<meta property="og:image" content="https://saqr.mawhibax.com/landing/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b2a4a">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+/*FONTS*/
+:root{--n1:#1b2a4a;--n2:#27407a;--sun:#ffc93c;--gold:#f5b301;--or:#ff8a3d;--ink:#1f2a44;--mu:#6b7590;--bg:#eef3fb;--g:#22a35a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%;height:auto}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;border-radius:16px;padding:13px 24px;font-size:1.05rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.b1{background:linear-gradient(180deg,#ffd45c,var(--gold));color:#3a2a00;box-shadow:0 6px 0 #c98f00,0 12px 24px rgba(245,179,1,.35)}
+.b2{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.25)}
+/* top */
+.nav{position:sticky;top:0;z-index:20;background:rgba(27,42,74,.92);backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:1.4rem}
+.logo img{width:40px;height:40px;border-radius:12px}
+.nav nav{display:flex;gap:22px;margin-inline-start:auto;color:#c9d4ee;font-weight:700}
+.nav nav a:hover{color:#fff}
+.nav .btn{padding:8px 18px;font-size:.95rem;box-shadow:0 4px 0 #c98f00}
+@media(max-width:760px){.nav nav{display:none}.nav .btn{margin-inline-start:auto}}
+/* hero */
+.hero{background:radial-gradient(1000px 500px at 80% -10%,#3a5aa8 0,transparent 60%),linear-gradient(180deg,var(--n1),var(--n2));color:#fff;padding:56px 0 0;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.25;font-weight:800}
+.hero h1 b{color:var(--sun)}
+.hero p{color:#c9d4ee;font-size:1.15rem;margin:16px 0 26px;max-width:520px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero small{display:block;color:#9fb0d6;margin-top:14px;font-size:.92rem}
+.shots{position:relative;padding-bottom:30px}
+.shots .lap{border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.4);border:6px solid #0f1a31}
+.shots .ph{position:absolute;width:21%;left:-3%;bottom:0;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:26px;border:6px solid #0f1a31;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.hero .wave{display:block;width:100%;height:70px;margin-top:-20px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{text-align:center}.hero p{margin-inline:auto}.hero .cta{justify-content:center}.shots{margin:0 4%}}
+/* strip */
+.subj{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px auto 0;max-width:820px}
+.subj span{background:#fff;border-radius:999px;padding:6px 16px;font-weight:700;box-shadow:0 3px 10px rgba(31,42,68,.07)}
+section{padding:70px 0}
+.h2{text-align:center;margin-bottom:38px}
+.h2 h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.3}
+.h2 p{color:var(--mu);font-size:1.08rem;margin-top:6px}
+/* video */
+.vid{max-width:900px;margin:auto;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(31,42,68,.22);border:6px solid #fff;background:#000}
+.vid video{width:100%;aspect-ratio:16/9}
+/* features */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;margin-bottom:70px}
+.feat:nth-child(even) .ft{order:2}
+.feat img{border-radius:18px;box-shadow:0 18px 40px rgba(31,42,68,.18);border:5px solid #fff}
+.ft .tag{display:inline-block;font-weight:800;font-size:.9rem;border-radius:10px;padding:2px 12px;margin-bottom:8px}
+.ft h3{font-size:1.65rem;line-height:1.35;margin-bottom:8px}
+.ft p{color:var(--mu);font-size:1.06rem}
+.ft ul{list-style:none;margin-top:12px}
+.ft li{padding:4px 0;font-weight:600}
+.ft li::before{content:"✓";color:var(--g);font-weight:800;margin-inline-end:8px}
+@media(max-width:860px){.feat{grid-template-columns:1fr;gap:20px}.feat:nth-child(even) .ft{order:0}}
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,42%),1fr));gap:14px}
+.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 6px 18px rgba(31,42,68,.07);transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card i{font-style:normal;font-size:1.9rem;display:block}
+.card h4{font-size:1.12rem;margin:4px 0 2px}
+.card p{color:var(--mu);font-size:.96rem}
+/* phones */
+.kids{background:linear-gradient(180deg,#fff7e3,#ffefc7)}
+.phones{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.phones figure{width:min(200px,44%);text-align:center;font-weight:700}
+.phones img{aspect-ratio:9/16;object-fit:cover;object-position:top;width:100%;border-radius:26px;border:6px solid #1b2a4a;box-shadow:0 16px 34px rgba(31,42,68,.25);margin-bottom:10px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{background:#fff;border-radius:22px;padding:26px 22px;position:relative;box-shadow:0 6px 18px rgba(31,42,68,.07)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;right:22px;width:38px;height:38px;border-radius:12px;background:var(--gold);color:#3a2a00;font-weight:800;display:grid;place-items:center;font-size:1.2rem}
+.step h4{font-size:1.18rem;margin:6px 0 4px}
+.step p{color:var(--mu)}
+@media(max-width:760px){.steps{grid-template-columns:1fr;gap:28px}}
+/* faq */
+.faq{max-width:800px;margin:auto}
+.faq details{background:#fff;border-radius:16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(31,42,68,.06)}
+.faq summary{cursor:pointer;font-weight:800;padding:16px 20px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 20px 16px;color:var(--mu)}
+/* end */
+.end{background:linear-gradient(180deg,var(--n2),var(--n1));color:#fff;text-align:center;border-radius:28px;padding:50px 24px;margin:0 20px}
+.end h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
+.end p{color:#c9d4ee;margin:8px 0 24px}
+footer{text-align:center;color:var(--mu);padding:34px 20px 40px;font-size:.95rem}
+footer a{color:var(--ink);font-weight:700}
+.wa{display:inline-flex;align-items:center;gap:6px;background:#25d366;color:#fff!important;border-radius:12px;padding:6px 14px;margin:8px 0}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="./about.html"><img src="icons/icon-192.png" alt="">صقر</a>
+  <nav><a href="#feat">المميزات</a><a href="#kids">للطالب وولي الأمر</a><a href="#how">ابدأ</a><a href="#faq">أسئلة</a></nav>
+  <a class="btn b1" href="./">ادخل صقر</a>
+</div></header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>فصلك كله في مكان واحد،<br>و<b>طلابك يحبونه</b></h1>
+      <p>كل طالب عنده صقر يكبر بنقاطه. حضّر، كافئ، العب مع الفصل، تابع الواجبات والدرجات، وابعت لأولياء الأمور — من جوالك أو من شاشة الفصل.</p>
+      <div class="cta"><a class="btn b1" href="./">ابدأ مجاناً</a><a class="btn b2" href="#demo">▶ شوف صقر في دقيقة</a></div>
+      <small>مجاني للمعلمين · لكل المواد والمراحل · بدون تثبيت</small>
+    </div>
+    <div class="shots">
+      <img class="lap" src="landing/home.webp" alt="شاشة الفصل في صقر" width="1400" height="875">
+      <img class="ph" src="landing/m_kid.webp" alt="صفحة الطالب" width="600" height="1298">
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40C240 80 480 0 720 20s480 50 720 10V70H0z" fill="#eef3fb"/></svg>
+</div>
+
+<div class="wrap subj rv">
+  <span>📐 رياضيات</span><span>📖 لغتي</span><span>🔬 علوم</span><span>🇬🇧 إنجليزي</span><span>🕌 دراسات إسلامية</span><span>🌍 اجتماعيات</span><span>💻 حاسب</span><span>🎨 وكل المواد</span>
+</div>
+
+<section id="demo"><div class="wrap">
+  <div class="h2 rv"><h2>صقر في دقيقة</h2><p>جولة سريعة على يوم دراسي مع صقر</p></div>
+  <div class="vid rv"><video src="landing/demo.mp4" poster="landing/poster.jpg" controls muted playsinline preload="none"></video></div>
+</div></section>
+
+<section id="feat" style="padding-top:20px"><div class="wrap">
+  <div class="feat rv">
+    <div class="ft"><span class="tag" style="background:#fff2c9;color:#8a6000">🦅 النقاط والتحفيز</span>
+      <h3>صقر لكل طالب، يكبر مع كل إنجاز</h3>
+      <p>اضغط على الطالب وأعطه نقطة على المشاركة أو التعاون أو الإبداع. الصقر يترقى من فرخ صغير لصقر ذهبي، والطالب يزيّنه بإكسسوارات يفتحها بمجهوده.</p>
+      <ul><li>مهارات إيجابية وملاحظات تعدّلها بنفسك</li><li>نقاط للفصل كله أو لمجموعة بضغطة</li><li>أوسمة وإنجازات تُفتح تلقائياً</li></ul></div>
+    <img src="landing/home.webp" alt="" loading="lazy" width="1400" height="875">
+  </div>
+  <div class="feat rv">
+    <div class="ft"><span class="tag" style="background:#e3f6ea;color:#1b7a43">✅ الحضور</span>
+      <h3>التحضير في ثواني — أو الطلاب يحضّرون أنفسهم</h3>
+      <p>حاضر، متأخر، غائب، بعذر. وفي الحصص عن بُعد: الطالب يضغط «أنا حاضر» من جواله ويتسجل لحاله، والمتأخر يتعرف تلقائياً.</p>
+      <ul><li>يتجاهل الإجازة الأسبوعية</li><li>تقرير حضور لكل طالب</li><li>تبليغ ولي أمر الغائب بالواتساب بضغطة</li></ul></div>
+    <img src="landing/att.webp" alt="" loading="lazy" width="1400" height="875">
+  </div>
+  <div class="feat rv">
+    <div class="ft"><span class="tag" style="background:#ffe6d6;color:#b04a00">🎮 الألعاب</span>
+      <h3>ألعاب جماعية على شاشة الفصل</h3>
+      <p>شد الحبل بين فريقين، سباق، صيد الغيوم، عجلة الأسماء، وأكثر. الأسئلة من بنكك، أو صقر بيجهزلك الأسئلة من أي درس في أي مادة.</p>
+      <ul><li>الطلاب يشاركون من أجهزتهم في الحصص عن بُعد</li><li>الدرجات تتحسب وتتحول نقاط لوحدها</li><li>أصوات وحركات تشد الانتباه</li></ul></div>
+    <img src="landing/tug.webp" alt="" loading="lazy" width="1400" height="875">
+  </div>
+  <div class="feat rv">
+    <div class="ft"><span class="tag" style="background:#e5ecff;color:#2b4cb0">🃏 صقرقر</span>
+      <h3>اختبار سريع بكروت ورقية بدون أجهزة للطلاب</h3>
+      <p>اطبع كرت لكل طالب، اسأل، والطلاب يرفعون الكروت. صوّرهم بجوالك وصقر يقرأ الإجابات كلها في لحظة.</p>
+      <ul><li>كرت في كل صفحة A4</li><li>نتيجة كل طالب في كل سؤال</li></ul></div>
+    <img src="landing/plk.webp" alt="" loading="lazy" width="1400" height="875">
+  </div>
+  <div class="feat rv">
+    <div class="ft"><span class="tag" style="background:#f0e6ff;color:#6a32b8">📒 الدرجات</span>
+      <h3>كشف الدرجات على توزيع الوزارة</h3>
+      <p>أعمال السنة والاختبارات على التوزيع المعتمد، مع حساب المجموع والتقدير تلقائياً وتصدير التقارير PDF.</p>
+      <ul><li>جدول حصص يفتح الحصة الحالية لوحده</li><li>شهادات تقدير وتقارير للطالب</li></ul></div>
+    <img src="landing/gb.webp" alt="" loading="lazy" width="1400" height="875">
+  </div>
+  <div class="feat rv">
+    <div class="ft"><span class="tag" style="background:#ddf7e6;color:#1b7a43">📲 أولياء الأمور</span>
+      <h3>ولي الأمر على اطلاع دائم</h3>
+      <p>رسائل غياب وتأخر وتقرير أسبوعي وشكر — جاهزة بالواتساب. وولي الأمر يدخل بكود ابنه ويتابع النقاط والواجبات ويراسل المعلم.</p>
+      <ul><li>استيراد الطلاب وأرقام أولياء الأمور من ملف نور</li><li>بدون أي بيانات حساسة</li></ul></div>
+    <img src="landing/wa.webp" alt="" loading="lazy" width="1400" height="875">
+  </div>
+
+  <div class="h2 rv" style="margin-top:20px"><h2>وغيرها كثير</h2></div>
+  <div class="grid rv">
+    <div class="card"><i>📝</i><h4>واجبات من البيت</h4><p>من بنك أسئلتك، تتصحح لوحدها.</p></div>
+    <div class="card"><i>🏋️</i><h4>تدريب ذاتي</h4><p>أسئلة تتكيف مع مستوى كل طالب.</p></div>
+    <div class="card"><i>🏆</i><h4>لوحة الصدارة</h4><p>أسبوعية تشعل الحماس في الفصل.</p></div>
+    <div class="card"><i>🧰</i><h4>أدوات الفصل</h4><p>مؤقت، اختيار عشوائي، أسراب، مقياس الهدوء، ترتيب الجلوس.</p></div>
+    <div class="card"><i>🖊️</i><h4>سبورة تفاعلية</h4><p>BoardPlus داخل صقر بنفس الحساب.</p></div>
+    <div class="card"><i>🏫</i><h4>لوحة المدرسة</h4><p>المدير يتابع الفصول والمعلمين.</p></div>
+    <div class="card"><i>💬</i><h4>رسائل</h4><p>بين المعلم وولي الأمر داخل صقر.</p></div>
+    <div class="card"><i>📱</i><h4>يشتغل كتطبيق</h4><p>ثبّته على الجوال أو الكمبيوتر.</p></div>
+  </div>
+</div></section>
+
+<section id="kids" class="kids"><div class="wrap">
+  <div class="h2 rv"><h2>الطالب وولي الأمر يدخلون بكود بسيط</h2><p>بدون إيميل ولا كلمة مرور</p></div>
+  <div class="phones rv">
+    <figure><img src="landing/m_kid.webp" alt="" loading="lazy" width="600" height="1298">صفحة الطالب</figure>
+    <figure><img src="landing/m_wardrobe.webp" alt="" loading="lazy" width="600" height="1298">خزانة الصقر</figure>
+    <figure><img src="landing/m_prac.webp" alt="" loading="lazy" width="600" height="1298">التدريب الذاتي</figure>
+    <figure><img src="landing/m_live.webp" alt="" loading="lazy" width="600" height="1298">اللعب المباشر</figure>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="h2 rv"><h2>ابدأ في ٣ خطوات</h2></div>
+  <div class="steps rv">
+    <div class="step"><h4>ادخل بحساب Google</h4><p>أو جرّب على جهازك بدون حساب.</p></div>
+    <div class="step"><h4>أضف فصلك</h4><p>اكتب الأسماء أو ارفع ملف نور.</p></div>
+    <div class="step"><h4>شارك الأكواد</h4><p>كل طالب وولي أمر له كود دخول خاص.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:10px"><div class="wrap">
+  <div class="h2 rv"><h2>أسئلة شائعة</h2></div>
+  <div class="faq rv">
+    <details><summary>هل صقر مجاني؟</summary><p>نعم، صقر مجاني للمعلمين.</p></details>
+    <details><summary>هل يناسب مادتي؟</summary><p>صقر لكل المواد والمراحل. المهارات وبنوك الأسئلة والألعاب كلها تجهزها على مادتك.</p></details>
+    <details><summary>هل أحتاج أثبّت برنامج؟</summary><p>لا، يعمل من المتصفح على الجوال والكمبيوتر والشاشة التفاعلية، وتقدر تثبّته كتطبيق لو حبيت.</p></details>
+    <details><summary>كيف يدخل الطالب وولي الأمر؟</summary><p>بكود خاص لكل طالب تطبعه أو ترسله من صقر، بدون إيميل.</p></details>
+    <details><summary>وش البيانات اللي يحفظها صقر؟</summary><p>اسم الطالب ونقاطه وحضوره ودرجاته، ورقم ولي الأمر لو أضفته. رقم الهوية وأي بيانات ثانية من ملف نور ما تنحفظ.</p></details>
+    <details><summary>ينفع للحصص عن بُعد؟</summary><p>نعم، فيه وضع للتعليم عن بُعد بحالات حضور خاصة، والطلاب يحضّرون ويلعبون من أجهزتهم.</p></details>
+  </div>
+</div></section>
+
+<div class="end rv">
+  <h2>جاهز تجرب صقر في فصلك؟</h2>
+  <p>دقيقتين وتكون أول نقطة عند طلابك</p>
+  <a class="btn b1" href="./">ابدأ مجاناً</a>
+</div>
+
+<footer>
+  عندك سؤال أو اقتراح؟<br>
+  <a class="wa" href="https://wa.me/966564826388" target="_blank" rel="noopener">💬 تواصل مع المطور</a><br>
+  صقر · إعداد المعلم محمد رجب
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

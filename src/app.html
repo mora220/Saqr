@@ -1204,7 +1204,8 @@ body.board .klqt,body.board .rlq .qtext{font-size:2.6rem}
     <div id="loginBtns"><p class="tlabel">👨‍🏫 دخول المعلم</p><button class="gbtn" id="gBtn"><svg viewBox="0 0 48 48" width="24" height="24"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>الدخول بحساب جوجل</button>
       <div class="lalt"><button class="obtn" id="emailBtn">✉️ الدخول بالإيميل</button></div>
       <p class="tlabel" style="margin-top:16px">أو</p><div class="lalt"><button class="kbtn" id="kidBtn" style="margin-top:0">🎒 أنا طالب</button><button class="kbtn" id="parBtn" style="margin-top:0;background:linear-gradient(135deg,#7ee0b0,#22b573)">👨‍👩‍👦 أنا ولي أمر</button></div>
-      <button class="lguest" id="guestBtn">جرّب بدون حساب (على هذا الجهاز فقط)</button></div>
+      <button class="lguest" id="guestBtn">جرّب بدون حساب (على هذا الجهاز فقط)</button>
+      <a class="lguest" href="about.html" style="display:block;opacity:.65;font-size:.92rem;margin-top:0">تعرّف على صقر ←</a></div>
     <form id="emailForm" class="lform" hidden>
       <div class="seg"><button type="button" class="on" data-m="in">دخول</button><button type="button" data-m="up">حساب جديد</button></div>
       <input class="lin" id="eNm" placeholder="اسمك (يظهر للطلاب)" autocomplete="name" hidden>
@@ -2385,6 +2386,19 @@ function aiPreview(res,fname,bid){
     const n=mergeInto(b,res.units); saveBanks(); toast(`✅ اتحفظ ${n} سؤال`); openBankEd(b.id); };
 }
 
+/* ---------- share Saqr with a colleague ---------- */
+const ABOUT_URL="https://saqr.mawhibax.com/about.html";
+async function shareSaqr(){
+  const text="صقر — منصة مجانية لإدارة الفصل لكل المواد: نقاط وصقور للطلاب، تحضير، ألعاب، واجبات ودرجات 🦅";
+  if(navigator.share){ try{ await navigator.share({title:"صقر",text,url:ABOUT_URL}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
+  openSheet(`<h2>📣 شارك صقر مع زميل</h2>
+    <p class="hint">ابعت الرابط ده لأي معلم — هيلاقي فيه تعريف بصقر وإزاي يبدأ.</p>
+    <input class="field" id="shU" value="${ABOUT_URL}" readonly dir="ltr">
+    <div class="row" style="margin-top:10px"><button class="btn" id="shWa" style="background:#25d366;color:#fff">💬 واتساب</button><button class="btn" id="shCp">📋 نسخ الرابط</button></div>`);
+  $("#shWa").onclick=()=>waOpen("",text+"\n"+ABOUT_URL);
+  $("#shCp").onclick=async()=>{ try{ await navigator.clipboard.writeText(ABOUT_URL); toast("✅ اتنسخ الرابط"); }catch(e){ $("#shU").select(); document.execCommand("copy"); toast("✅ اتنسخ الرابط"); } };
+}
+
 /* ---------- contact developer ---------- */
 const DEV_WA="966564826388";   // رقم واتساب المطور بالصيغة الدولية بدون + (مثال: 9665XXXXXXXX)
 function contactDev(){
@@ -2451,6 +2465,7 @@ function openSettings(){
       ${row("about","info","#97a0b8","عن صقر","الإصدار 2.0 · صُمّم للمعلم السعودي 🦅")}
     </div>
     <div class="sgrp">
+      ${row("share","megaphone","#3d8be0","شارك صقر مع زميل","ابعت رابط التعريف بصقر لمعلم تاني")}
       ${row("dev","chat","#25d366","تواصل مع المطور","اقتراح، مشكلة، أو طلب ميزة جديدة")}
     </div>`, ()=>setTab("home"));
   setTab("settings");
@@ -2465,7 +2480,7 @@ function openSettings(){
     else if(k==="install") pwaInstall();
     else if(k==="remote"){ setRemote(!S.remote); openSettings(); toast(S.remote?"💻 وضع الحصة عن بعد اتفعّل":"🏫 رجعنا للحصص الحضوري"); }
     else if(k==="zoom"){ setZoom(!zoomOn()); openSettings(); toast(zoomOn()?"🔍 التكبير اتفتح":"🔒 التكبير اتقفل"); }
-    else if(k==="ai") openAIKey(); else if(k==="dev") contactDev(); else if(k==="school") openSchool();
+    else if(k==="ai") openAIKey(); else if(k==="dev") contactDev(); else if(k==="share") shareSaqr(); else if(k==="school") openSchool();
     else if(k==="about") openAbout(); });
 }
 function setRemote(on){ S.remote=!!on; save(); if(MODE==="cloud"&&window.Cloud) try{ Cloud.saveMe({remote:S.remote}); }catch(e){} document.body.classList.toggle("remote",S.remote); render(); }

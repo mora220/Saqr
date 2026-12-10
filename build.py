@@ -41,3 +41,10 @@ pathlib.Path("dist/plk-LICENSE.txt").write_text("js-aruco2\n"+pathlib.Path("src/
 # استيراد نور: SheetJS (Apache-2.0) — بيتحمّل وقت الحاجة بس
 shutil.copy("src/vendor/xlsx/xlsx.full.min.js", "dist/xlsx.js")
 shutil.copy("src/vendor/xlsx/LICENSE", "dist/xlsx-LICENSE.txt")
+
+# صفحة التعريف + الدومين
+ab = pathlib.Path("src/about.html").read_text(encoding="utf-8").replace("/*FONTS*/", css)
+pathlib.Path("dist/about.html").write_text(ab, encoding="utf-8")
+pathlib.Path("dist/landing").mkdir(exist_ok=True)
+for f in pathlib.Path("src/landing").glob("*"): shutil.copy(f, "dist/landing/"+f.name)
+shutil.copy("src/CNAME", "dist/CNAME")
