@@ -7,7 +7,7 @@
 //   DAILY_LIMIT  (Text)    عدد الطلبات لكل معلم في اليوم — مثلاً 40
 //   SAQR_AI_KV   (KV binding) لعدّاد الطلبات اليومي
 const PROJECT = "saqr-daf86";
-const ORIGINS = ["https://mora220.github.io", "http://localhost:8765"];
+const ORIGINS = ["https://saqr.mawhibax.com", "https://mora220.github.io", "http://localhost:8765"];
 // النماذج بتتختار لوحدها من المتاح للمفتاح (جوجل بتوقف القديم): أحدث flash ثابت، بعده flash-lite، والتجريبي وPro في الآخر
 // تقدر تثبّت نموذج بمتغير MODEL في الإعدادات لو حبيت
 const FALLBACK = ["gemini-flash-latest", "gemini-flash-lite-latest"];
