@@ -1153,6 +1153,11 @@ body.board .klqt,body.board .rlq .qtext{font-size:2.6rem}
 .waprev{margin-top:10px;background:#efe7dd;border-radius:18px;padding:12px}.wabub{background:#dcf8c6;border-radius:12px 0 12px 12px;padding:10px 12px;margin-top:6px;line-height:1.7;font-size:.95rem;max-width:520px}
 .btn.wabtn{background:#25a35a;color:#fff}
 @media (max-width:560px){ .wakinds{grid-template-columns:repeat(3,1fr)}.war{flex-wrap:wrap}.war .waph{width:100%;order:5} }
+
+.cigrid .pkst .av .fal{width:28px;height:28px}.cigrid .pkst{gap:6px}.pkst.late{background:#f0a020}
+.cibtn{margin-top:14px;background:#ffc93c;color:#1f2a44;font-size:clamp(1.6rem,7vw,2.4rem);font-weight:800;padding:22px 44px;border-radius:28px;box-shadow:0 10px 0 #d99a00,0 20px 30px rgba(0,0,0,.25);animation:cibob 1.6s ease-in-out infinite}
+@keyframes cibob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.04)}}
+.cibtn:disabled{opacity:.6}
 </style>
 </head>
 <body>
@@ -3121,7 +3126,7 @@ function kidLiveWatch(){ if(PVIEW||!KID||!KCODE||!window.Cloud) return; if(KL.ci
 function kidLiveStop(){ if(KL.unsub) KL.unsub(); clearInterval(KL.tick); KL={unsub:null,cid:null,g:null,L:null,myN:-1,myI:-1,hidden:false,tick:null,lastPh:null}; const o=$("#klive"); if(o) o.remove(); }
 function kidLiveOn(L){ const live=L&&L.on&&Date.now()-(L.at||0)<4*3600e3;
   if(!live){ const endShown=KL.L&&KL.L.ph==="end"&&L&&L.g===KL.g; if(!endShown){ const o=$("#klive"); if(o) o.remove(); } const b=$("#kliveB"); if(b) b.remove(); return; }
-  if(KL.g!==L.g){ KL.g=L.g; KL.myN=-1; KL.myI=-1; KL.hidden=false; KL.lastPh=null; kidLiveJoin(L); }
+  if(KL.g!==L.g){ KL.g=L.g; KL.myN=-1; KL.myI=-1; KL.hidden=false; KL.lastPh=null; if(L.mode!=="checkin") kidLiveJoin(L); }
   const prev=KL.L; KL.L=L; if(KL.hidden) { kidLiveBadge(); return; }
   if(prev&&prev.g===L.g&&prev.ph===L.ph&&prev.n===L.n&&L.ph!=="rev") return;   // nothing new for me
   kidLiveDraw(); }
@@ -3133,7 +3138,10 @@ function kidLiveDraw(){ const L=KL.L; if(!L) return; let o=$("#klive"); const is
   const head=`<div class="klh"><span>🔴 ${esc(L.title||"")}</span>${team?`<span class="kltm" style="background:${team.c}">${esc(team.n)}</span>`:""}<button class="klx" id="klX">✕</button></div>`;
   clearInterval(KL.tick);
   let body="";
-  if(L.ph==="lobby"){ body=`<div class="klc"><div class="klav">${avatar(s,"happy")}</div><h2>أنت في اللعبة! ✅</h2><p>${esc(firstName(me.name))}، استنى المعلم يبدأ<span class="kldots"><i>.</i><i>.</i><i>.</i></span></p>${team?`<div class="kltbig" style="background:${team.c}">فريقك: ${esc(team.n)}</div>`:""}</div>`; }
+  if(L.mode==="checkin"){ const done=lsGet("saqr.ci."+L.g)==="1";
+    body=`<div class="klc"><div class="klav">${avatar(s,done?"happy":"idle")}</div>${done?`<h2>اتسجّلت حاضر ✅</h2><p>أهلاً ${esc(firstName(me.name))}، الحصة هتبدأ دلوقتي 🦅</p>`
+      :`<h2>المعلم بيحضّر الحصة</h2><p>${esc(firstName(me.name))}، دوس الزرار عشان تتسجّل حاضر</p><button class="cibtn" id="ciMe">✋ أنا حاضر</button>`}</div>`; }
+  else if(L.ph==="lobby"){ body=`<div class="klc"><div class="klav">${avatar(s,"happy")}</div><h2>أنت في اللعبة! ✅</h2><p>${esc(firstName(me.name))}، استنى المعلم يبدأ<span class="kldots"><i>.</i><i>.</i><i>.</i></span></p>${team?`<div class="kltbig" style="background:${team.c}">فريقك: ${esc(team.n)}</div>`:""}</div>`; }
   else if(L.ph==="q"&&L.q){ const done=KL.myN===L.n;
     body=`<div class="klq"><div class="klnum">سؤال ${L.n} من ${L.nq}</div><div class="kltime"><i id="klBar"></i></div>
       <div class="klqt ${L.q.math?"m":""}">${esc(L.q.q)}</div>
@@ -3156,6 +3164,7 @@ function kidLiveDraw(){ const L=KL.L; if(!L) return; let o=$("#klive"); const is
   if(isNew) gsap.fromTo(o,{opacity:0,y:30},{opacity:1,y:0,duration:.35});
   $("#klX").onclick=()=>{ KL.hidden=true; o.remove(); if(L.ph!=="end") kidLiveBadge(); };
   if($("#klBack")) $("#klBack").onclick=()=>{ KL.hidden=true; o.remove(); };
+  if($("#ciMe")) $("#ciMe").onclick=async()=>{ ac(); $("#ciMe").disabled=true; try{ await Cloud.liveAnswer(KID.cid,KCODE,{g:L.g,sid:KID.sid,name:KID.name,n:0,i:-1}); lsSet("saqr.ci."+L.g,"1"); SFX.ok(); confetti(innerWidth/2,innerHeight/2,100); kidLiveDraw(); setTimeout(()=>{ const x=$("#klive"); if(x&&KL.L&&KL.L.mode==="checkin"){ KL.hidden=true; x.remove(); } },2500); }catch(e){ $("#ciMe").disabled=false; toast("التحضير اتقفل أو الاتصال ضعيف"); } };
   if(L.ph==="q"){ gsap.from("#klive .klopts .pko",{y:30,opacity:0,stagger:.06,duration:.35,ease:"back.out(1.7)",clearProps:"opacity,transform"});
     const t0=Date.now(), dur=(L.dur||20)*1000, start=Math.min(t0,(L.qAt||t0)); KL.tick=setInterval(()=>{ const b=$("#klBar"); if(!b){ clearInterval(KL.tick); return; } const left=Math.max(0,1-(Date.now()-start)/dur); b.style.width=(left*100)+"%"; b.style.background=left<.25?"#e8384f":left<.5?"#f5b301":"#22b573"; if(left<=0){ clearInterval(KL.tick); document.querySelectorAll("#klive .klopts .pko").forEach(x=>x.disabled=true); } },200);
     document.querySelectorAll("#klive [data-ki]").forEach(b=>b.onclick=async()=>{ ac(); const i=+b.dataset.ki; document.querySelectorAll("#klive [data-ki]").forEach(x=>x.disabled=true); b.classList.add("pick");
@@ -3761,7 +3770,7 @@ function openAttendance(day){
       ${isWeekend(todayKey())&&day===lastDay?`<p class="hint" style="text-align:center">📅 النهارده إجازة نهاية الأسبوع — ده تحضير آخر يوم دراسي</p>`:""}
       <div class="seg2 amode"><button data-am="0" class="${rem?"":"on"}">🏫 حضوري</button><button data-am="1" class="${rem?"on":""}">💻 حصة عن بعد</button></div>
       <div class="asum">${ORD.map(k=>{ const d=ATT[attShowK(k,rem)]; return `<span style="background:${d.c}">${emo(d.e)} ${d.t} ${cnt[k]}</span>`; }).join("")}</div>
-      <div class="row" style="margin-bottom:8px">${rec&&(cnt.a+cnt.e+cnt.q)?`<button class="btn wabtn" id="attWa">📲 بلّغ أولياء أمور الغايبين (${cnt.a+cnt.e+cnt.q})</button>`:""}<button class="btn pri" id="allP">${rem?"💻 الكل حاضر عن بعد":"✅ الكل حاضر"}</button>${rec?`<button class="btn red" id="clrDay">مسح تحضير اليوم ده</button>`:""}</div>
+      <div class="row" style="margin-bottom:8px">${MODE==="cloud"&&day===todayKey()?`<button class="btn vio" id="attCi">✋ تحضير ذاتي من أجهزة الطلاب</button>`:""}${rec&&(cnt.a+cnt.e+cnt.q)?`<button class="btn wabtn" id="attWa">📲 بلّغ أولياء أمور الغايبين (${cnt.a+cnt.e+cnt.q})</button>`:""}<button class="btn pri" id="allP">${rem?"💻 الكل حاضر عن بعد":"✅ الكل حاضر"}</button>${rec?`<button class="btn red" id="clrDay">مسح تحضير اليوم ده</button>`:""}</div>
       <p class="legend">اضغط على الطالب لتغيير حالته: ${ORD.map(k=>ATT[attShowK(k,rem)].t).join(" ← ")}${rec?"":" — التحضير بيتسجّل مع أول ضغطة"}</p>
       <div class="agrid" id="agrid">${c.students.map(s=>{ const st=attOf(c,day,s.id)||"p", d=ATT[attShowK(st,rem)];
         return `<button class="at" data-id="${s.id}" style="border-color:${rec&&st!=="p"?d.c:"transparent"}"><span class="av">${avatar(s, st==="a"||st==="e"?"sad":"idle")}</span><b>${esc(s.name)}</b><span class="s" style="background:${rec?d.c:"#c3c9d8"}">${rec?d.t:"لم يُحضَّر"}</span></button>`; }).join("")}</div>
@@ -3772,6 +3781,7 @@ function openAttendance(day){
     $("#agrid").onclick=e=>{ const b=e.target.closest(".at"); if(!b) return; const r=ensure(), cur=r.s[b.dataset.id]||"p";
       const i=ORD.indexOf(cur), nx=ORD[(i<0?0:i+1)%ORD.length]; if(nx==="p") delete r.s[b.dataset.id]; else r.s[b.dataset.id]=nx; SFX.tick(); commit(); };
     if($("#attWa")) $("#attWa").onclick=()=>openWa("absent",day);
+    if($("#attCi")) $("#attCi").onclick=openCheckin;
     $("#allP").onclick=()=>{ const r=ensure(); r.s={}; SFX.pos(); commit(); toast("✅ تم تحضير الفصل"); };
     document.querySelectorAll("[data-am]").forEach(b=>b.onclick=()=>{ const on=b.dataset.am==="1"; if(on===rem) return;
       if(rec){ if(on) rec.r=true; else { delete rec.r; Object.keys(rec.s).forEach(k=>{ if(rec.s[k]==="q") delete rec.s[k]; }); } save(); render(); }
@@ -4119,6 +4129,40 @@ function openWa(kind,day,only){ const c=cls(); if(!c.students.length){ toast("ض
     waOpen(s.phone,waText(kind,c,s,day,custom)); sent.add(s.id); c.waSent[sk]=[...sent]; save();
     const row=b.closest(".war"); row.classList.add("sent"); b.textContent="✓ اتبعت"; SFX.tick(); });
 }
+
+/* ===== التحضير الذاتي: الطلاب يدوسوا «أنا حاضر» من أجهزتهم والحضور يتسجّل لوحده ===== */
+let CI=null;
+function openCheckin(){ if(!rlCloudOk()) return; const c=cls(); if(!c.students.length){ toast("ضيف طلاب الأول"); return; }
+  const day=todayKey(); if(isWeekend(day)){ toast("النهارده إجازة"); return; }
+  if(RL){ toast("فيه لعبة عن بعد شغالة — خلّصها الأول"); return; }
+  ensureCodes(); save(); CI={cid:c.id,g:uid(),t0:Date.now(),late:CI&&CI.late!=null?CI.late:10,seen:{}};
+  Cloud.liveSet(c.id,{on:true,g:CI.g,mode:"checkin",title:"✋ تحضير الحصة",ph:"lobby",n:0,nq:0,dur:0,q:null,a:-1,res:{},top:[],teams:[],tm:{},pos:0,cls:c.name,teacher:(USER&&USER.displayName)||""}).catch(()=>toast("تعذّر البدء — اتأكد من النت"));
+  if(rlUnsub) rlUnsub(); rlUnsub=Cloud.listenLiveP(c.id,ciOnP);
+  ciDraw(); }
+function ciRec(){ const c=S.classes.find(x=>x.id===CI.cid), day=todayKey(); c.att=c.att||{}; if(!c.att[day]) c.att[day]={s:{},t:Date.now()}; const rec=c.att[day]; if(S.remote) rec.r=true;
+  if(!CI.init){ CI.init=true; c.students.forEach(s=>{ if(!rec.s[s.id]) rec.s[s.id]="a"; }); }   // اللي ما دخلش لسه = غايب لحد ما يدوس «أنا حاضر»
+  return {c,rec}; }
+function ciOnP(list){ if(!CI) return; let ch=false; const {c,rec}=ciRec();
+  list.forEach(d=>{ if(d.g!==CI.g||CI.seen[d.sid]) return; const s=c.students.find(x=>x.id===d.sid); if(!s) return; CI.seen[d.sid]=Date.now();
+    const late=CI.late&&Date.now()-CI.t0>CI.late*60e3; if(late) rec.s[s.id]="l"; else delete rec.s[s.id]; ch=true;
+    const el=document.querySelector(`.cist[data-sid="${s.id}"]`); if(el){ el.classList.add("in"); if(late) el.classList.add("late"); gsap.fromTo(el,{scale:1.3},{scale:1,duration:.5,ease:"back.out(2)",clearProps:"transform"}); } SFX.pop(); });
+  if(ch){ save(); render(); ciCount(); } }
+function ciCount(){ const c=S.classes.find(x=>x.id===CI.cid), n=Object.keys(CI.seen).length; const a=$("#ciN"), p=$("#ciProg"); if(a) a.textContent=n; if(p) p.style.width=(100*n/c.students.length)+"%";
+  if(n===c.students.length&&!CI.all){ CI.all=true; SFX.win(); confetti(innerWidth/2,innerHeight/3,140); toast("🎉 الفصل كله حاضر!"); } }
+function ciDraw(){ const c=S.classes.find(x=>x.id===CI.cid), n=Object.keys(CI.seen).length;
+  CI.redraw=true;
+  openSheet(`<h2>✋ تحضير ذاتي <small class="pkno">${esc(c.name)}</small></h2>
+    <div class="rlobby"><div class="rlhow"><div><b>1</b>${emo("📱")}<span>افتحوا صقر من أجهزتكم</span></div><div><b>2</b>${emo("🔑")}<span>ادخلوا بكود الطالب</span></div><div><b>3</b>${emo("✋")}<span>دوسوا «أنا حاضر»</span></div></div>
+      <div class="rlurl" dir="ltr">${esc(location.origin+location.pathname)}</div></div>
+    <div class="pkbar"><div class="pkcount"><b id="ciN">${n}</b> / ${c.students.length} <span>حاضر</span></div><div class="pkprog"><i id="ciProg" style="width:${100*n/c.students.length}%"></i></div></div>
+    <div class="seg2"><span class="sl">يتسجّل متأخر لو دخل بعد:</span>${[[5,"5 د"],[10,"10 د"],[15,"15 د"],[0,"لأ"]].map(([v,t])=>`<button data-cl="${v}" class="${CI.late===v?"on":""}">${t}</button>`).join("")}</div>
+    <div class="pkgrid cigrid">${[...c.students].sort((a,b)=>a.name.localeCompare(b.name,"ar")).map(s=>`<div class="pkst cist ${CI.seen[s.id]?"in":""}" data-sid="${s.id}"><span class="av">${avatar(s)}</span><span>${esc(s.name)}</span></div>`).join("")}</div>
+    <div class="row pkctl"><button class="btn pri big" id="ciEnd">✔ خلّص التحضير</button></div>
+    <p class="hint" style="text-align:center">اللي ما يدوسش «أنا حاضر» لحد ما تخلّص بيتسجّل ${S.remote?"غائب عن بعد":"غائب"} — وتقدر تعدّل أي حد من شاشة الحضور.</p>`, ()=>{ if(CI&&!CI.redraw) ciStop(); setTab("att"); });
+  CI.redraw=false; sheetStill(); gsap.from(".rlhow>div",{y:20,opacity:0,stagger:.08,duration:.4});
+  document.querySelectorAll("[data-cl]").forEach(b=>b.onclick=()=>{ CI.late=+b.dataset.cl; ciDraw(); });
+  $("#ciEnd").onclick=()=>{ const {c}=ciRec(), n=Object.keys(CI.seen).length; ciStop(); save(); render(); SFX.pos(); toast(`📋 اتسجّل ${n} حاضر و${c.students.length-n} غائب`); openAttendance(); }; }
+function ciStop(){ if(!CI) return; if(rlUnsub){ rlUnsub(); rlUnsub=null; } try{ Cloud.liveOff(CI.cid); }catch(e){} CI=null; }
 
 function repTabs(on){ return `<div class="tabs"><button class="tab ${on==="period"?"p on":""}" data-rt="period">📅 تقرير الفترة</button><button class="tab ${on==="stu"?"p on":""}" data-rt="stu">👤 تقرير طالب</button><button class="tab ${on==="rank"?"p on":""}" data-rt="rank">🏆 الترتيب</button><button class="tab ${on==="gb"?"p on":""}" data-rt="gb">📒 الدرجات</button></div>`; }
 function bindRepTabs(){ document.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>{ const t=b.dataset.rt; t==="period"?openPeriod():t==="stu"?openStuRep():t==="gb"?openGradebook():openReport(); }); }
