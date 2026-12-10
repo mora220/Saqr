@@ -1448,6 +1448,7 @@ function monthAtt(c,sid){ const m=todayKey().slice(0,7), r={days:0,a:0,l:0,x:0,e
 function weekOf(c,sid){ const t0=Date.now()-7*864e5, r={pos:0,neg:0}; c.log.forEach(l=>{ if(l.sid===sid&&l.t>=t0){ l.v>0?r.pos+=l.v:r.neg-=l.v; } }); return r; }
 let KIDMETA={};
 function kidPayloads(){ const m=new Map(), teacher=(USER&&USER.displayName)||"";
+  S.classes.forEach(c=>c.students.forEach(s=>{ try{ checkBadges(s,c,true); }catch(e){} }));
   S.classes.forEach(c=>c.students.forEach(s=>{ if(!s.code) return;
     m.set(s.code,{cid:c.id,sid:s.id,className:c.name,teacher,name:s.name,points:s.points,pos:s.pos,neg:s.neg,look:s.look,lookAt:s.lookAt||0,
       recent:c.log.filter(l=>l.sid===s.id).slice(-12).reverse().map(l=>({k:l.k,v:l.v,t:l.t,e:l.e||skillOf(l.k).e,nm:l.nm||skillOf(l.k).t})), att:monthAtt(c,s.id), today:attShow(c,todayKey(),s.id)||"",
@@ -2032,14 +2033,30 @@ const BADGES=[
   {id:"hw10",  e:"📘", t:"بطل الواجبات", d:"حلّ الواجب 10 مرات", f:x=>x.k("hw")>=10},
   {id:"help5", e:"💪", t:"الزميل الخدوم", d:"ساعد زمايله 5 مرات", f:x=>x.k("help")>=5},
   {id:"crea5", e:"💡", t:"المبدع", d:"5 مرات إبداع", f:x=>x.k("crea")>=5},
-  {id:"game10",e:"🎮", t:"عبقري الألعاب", d:"10 إجابات صح في الألعاب", f:x=>x.k("game")>=10},
+  {id:"game10",e:"🎮", t:"عبقري الألعاب", d:"10 إجابات صح في الألعاب", f:x=>x.k("game")+x.k("live")+x.k("plk")>=10},
   {id:"race",  e:"🏁", t:"بطل السباق", d:"كسب سباق الأسراب", f:x=>x.k("race")>=1},
   {id:"shop",  e:"🎁", t:"أول مكافأة", d:"اشترى أول مكافأة من المتجر", f:x=>x.k("shop")>=1},
   {id:"clean", e:"😌", t:"أسبوع مثالي", d:"3 نقاط إيجابية أو أكتر في أسبوع من غير أي ملاحظة", f:x=>x.wpos>=3&&x.wneg===0},
   {id:"att",   e:"✅", t:"حضور كامل", d:"10 أيام حضور في الشهر من غير غياب", f:x=>x.att.days>=10&&x.att.a===0},
+  {id:"attwk", e:"📅", t:"أسبوع حضور كامل", d:"حضر 5 أيام دراسة ورا بعض", f:x=>x.week5},
+  {id:"punct", e:"⏰", t:"المنضبط", d:"15 يوم حضور في الشهر من غير غياب ولا تأخير", f:x=>x.att.days>=15&&x.att.a===0&&x.att.l===0},
+  {id:"pts100",e:"💎", t:"مية نقطة", d:"جمع 100 نقطة", f:x=>x.points>=100},
+  {id:"pts200",e:"🚀", t:"صاروخ الفصل", d:"جمع 200 نقطة", f:x=>x.points>=200},
+  {id:"hw100", e:"💯", t:"الدرجة النهائية", d:"خد الدرجة النهائية في واجب", f:x=>x.hwFull>=1},
+  {id:"hw5",   e:"📚", t:"ملك الواجبات", d:"الدرجة النهائية في 5 واجبات", f:x=>x.hwFull>=5},
+  {id:"prac10",e:"🏋️", t:"متدرّب مجتهد", d:"كسب 10 نقاط من التدريب الذاتي", f:x=>x.kv("prac")>=10},
+  {id:"pracL", e:"🧠", t:"أسطورة التدريب", d:"وصل لمستوى «أسطورة» في التدريب الذاتي", f:x=>x.pracBest>=5},
+  {id:"live10",e:"💻", t:"نجم الحصة عن بعد", d:"10 إجابات صح في الألعاب عن بعد", f:x=>x.k("live")>=10},
+  {id:"plk10", e:"🪪", t:"بطل صقرقر", d:"10 إجابات صح بالكروت", f:x=>x.k("plk")>=10},
+  {id:"top",   e:"🎓", t:"المتفوّق", d:"90% أو أكتر في كشف الدرجات", f:x=>x.gbTop},
 ];
-function badgeCtx(s,c){ const mine=c.log.filter(l=>l.sid===s.id), w=weekOf(c,s.id), cnt={}; mine.forEach(l=>cnt[l.k]=(cnt[l.k]||0)+1);
-  return {pos:s.pos||0, points:s.points||0, lvl:levelOf(s.points).idx, k:k=>cnt[k]||0, wpos:w.pos, wneg:w.neg, att:monthAtt(c,s.id)}; }
+// أسبوع حضور كامل: آخر 5 أيام اتحضّرت للفصل (في آخر أسبوعين) والطالب حاضر فيها كلها
+function week5(c,sid){ const ks=Object.keys(c.att||{}).filter(k=>!isWeekend(k)).sort().slice(-5); if(ks.length<5||Date.now()-+fromKey(ks[0])>15*864e5) return false; return ks.every(k=>attOf(c,k,sid)==="p"); }
+function gbTop(c,s){ const g=c.gb; if(!g||!g.m) return false; return Object.keys(g.m).some(t=>{ const cols=(g.cols||{})[t]; if(!cols) return false; const r=g.m[t][s.id]; if(!r) return false; const filled=cols.filter(x=>r[x.id]!=null&&r[x.id]!=="").length; const tot=gbTotal(r,cols), mx=gbMax(cols); return filled===cols.length&&tot!=null&&mx&&tot>=mx*.9; }); }
+function badgeCtx(s,c){ const mine=c.log.filter(l=>l.sid===s.id), w=weekOf(c,s.id), cnt={}, sum={}; mine.forEach(l=>{ cnt[l.k]=(cnt[l.k]||0)+1; sum[l.k]=(sum[l.k]||0)+(l.v||0); });
+  const hwFull=Object.values(s.hwd||{}).filter(x=>x&&x[1]&&x[0]>=x[1]).length;
+  return {pos:s.pos||0, points:s.points||0, lvl:levelOf(s.points).idx, k:k=>cnt[k]||0, kv:k=>sum[k]||0, wpos:w.pos, wneg:w.neg, att:monthAtt(c,s.id),
+    week5:week5(c,s.id), hwFull, pracBest:s.pracBest||0, gbTop:gbTop(c,s)}; }
 function checkBadges(s,c,quiet){ c=c||cls(); s.badges=s.badges||{}; const x=badgeCtx(s,c), fresh=[];
   BADGES.forEach(b=>{ if(!s.badges[b.id] && b.f(x)){ s.badges[b.id]=Date.now(); fresh.push(b); } });
   if(fresh.length && !quiet) setTimeout(()=>{ const b=fresh[0]; SFX.level(); toast(`🏅 ${s.name} كسب وسام «${b.t}»${fresh.length>1?` و${fresh.length-1} كمان`:""}`);
@@ -2906,7 +2923,7 @@ function plkReveal(pick){ const q=PLK.q, st=plkStudents();
   PLK.reveal=true; cancelAnimationFrame(PCAM.raf); PCAM.raf=0;
   const corr=q.a!=null?q.ch.indexOf(q.a):-1, cnt=q.ch.map(()=>0); st.forEach(s=>{ const v=PLK.ans[s.id]; if(v!=null&&v<cnt.length) cnt[v]++; });
   const answered=st.filter(s=>PLK.ans[s.id]!=null), right=corr>=0?answered.filter(s=>PLK.ans[s.id]===corr):[], wrong=corr>=0?answered.filter(s=>PLK.ans[s.id]!==corr):[], none=st.filter(s=>PLK.ans[s.id]==null);
-  if(!PLK.awarded){ PLK.awarded=true; if(right.length) awardQuiet(right.map(s=>s.id),{...GAME_OK,v:GSET.pts}); PLK.hist.push({q:q.quick?"سؤال "+PLK.n:q.q,a:{...PLK.ans},corr,ids:st.map(s=>s.id)}); }
+  if(!PLK.awarded){ PLK.awarded=true; if(right.length) awardQuiet(right.map(s=>s.id),{...GAME_OK,k:"plk",e:"🪪",t:"إجابة صح في صقرقر",v:GSET.pts}); PLK.hist.push({q:q.quick?"سؤال "+PLK.n:q.q,a:{...PLK.ans},corr,ids:st.map(s=>s.id)}); }
   const max=Math.max(1,...cnt), pct=answered.length&&corr>=0?Math.round(100*right.length/answered.length):null;
   PLK.redraw=true;
   openSheet(`<h2>${emoL("eagle")} صقرقر <small class="pkno">سؤال ${PLK.n}</small></h2>
@@ -3066,7 +3083,7 @@ function rlReveal(){ const L=RL; if(!L||L.ph!=="q") return; clearInterval(rlTick
     if(a.i<cnt.length) cnt[a.i]++; const ok=a.i===corr; let g=0;
     if(ok){ right.push(j.sid); g=L.mode==="quiz"?Math.round(500+500*Math.max(0,1-a.t/(L.dur*1000))):100; }
     L.score[j.sid]=(L.score[j.sid]||0)+g; L.res[j.sid]=[ok?1:0,g,L.score[j.sid]]; });
-  if(right.length) awardQuiet(right,{...GAME_OK,v:L.pts});
+  if(right.length) awardQuiet(right,{...GAME_OK,k:"live",e:"💻",t:"إجابة صح في لعبة عن بعد",v:L.pts});
   // team modes: share of each team that answered right
   const frac=L.teams.map((t,i)=>{ const mem=Object.values(L.joined).filter(j=>L.tm[j.sid]===i); return mem.length?mem.filter(j=>right.includes(j.sid)).length/mem.length:0; });
   let over=false;
@@ -3889,7 +3906,7 @@ function openGradebook(term){ const c=cls(); if(!c.students.length){ toast("ضي
     inp.oninput=()=>{ const tr=inp.closest("tr"), sid=tr.dataset.sid; let v=inp.value.trim(); m[sid]=m[sid]||{};
       if(v===""){ delete m[sid][col.id]; inp.classList.remove("bad"); } else { let n=+v; if(isNaN(n)) return; if(n>col.max||n<0){ inp.classList.add("bad"); n=Math.max(0,Math.min(col.max,n)); } else inp.classList.remove("bad"); m[sid][col.id]=n; }
       const tot=gbTotal(m[sid],cols), b=tr.querySelector(".gbtot"); b.textContent=tot??"—"; b.className="gbtot "+gbCls(tot,mx);
-      clearTimeout(sv); sv=setTimeout(()=>save(),600); };
+      clearTimeout(sv); sv=setTimeout(()=>{ c.students.forEach(x=>checkBadges(x,c,true)); save(); },600); };
     inp.onblur=()=>{ if(inp.classList.contains("bad")){ inp.value=m[inp.closest("tr").dataset.sid][col.id]; inp.classList.remove("bad"); } };
     inp.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); const tr=inp.closest("tr").nextElementSibling; const nx=tr&&tr.querySelector(`.gbi[data-c="${col.id}"]`); if(nx){ nx.focus(); nx.select(); } } }; });
   $("#gbAuto").onclick=()=>{ const n=gbAutoFill(c,t); if(n.msg) toast(n.msg); openGradebook(t); };
@@ -4022,7 +4039,7 @@ const PRAC_LIVE={}, PRAC_UNSUB={};
 function pracSync(){ if(MODE!=="cloud"||!window.Cloud) return;
   S.classes.forEach(c=>{ if(!c.prac||!c.prac.on||PRAC_UNSUB[c.id]) return;
     PRAC_UNSUB[c.id]=Cloud.listenPracP(c.id,list=>{ const cc=S.classes.find(x=>x.id===c.id); if(!cc||!cc.prac) return; const P=cc.prac, L=PRAC_LIVE[c.id]=PRAC_LIVE[c.id]||{}; let ch=false;
-      list.forEach(d=>{ const s=cc.students.find(x=>x.id===d.sid); if(!s) return; L[s.id]=d; if(d.day!==todayKey()) return;
+      list.forEach(d=>{ const s=cc.students.find(x=>x.id===d.sid); if(!s) return; L[s.id]=d; if((d.lvl||0)>(s.pracBest||0)){ s.pracBest=d.lvl; if(checkBadges(s,cc,true).length) ch=true; ch=true; } if(d.day!==todayKey()) return;
         const earned=Math.min(P.max||5,Math.floor((d.ok||0)/(P.per||5))); if(!s.prac||s.prac.day!==d.day) s.prac={day:d.day,aw:0};
         const diff=earned-s.prac.aw; if(diff>0){ s.prac.aw=earned; s.points+=diff; s.pos=(s.pos||0)+1; cc.log.push({sid:s.id,k:PRAC_K.k,v:diff,t:Date.now(),e:PRAC_K.e,nm:PRAC_K.t}); checkBadges(s,cc); ch=true; } });
       if(ch){ if(cc.log.length>5000) cc.log=cc.log.slice(-5000); save(); render(); }
