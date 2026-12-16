@@ -825,7 +825,8 @@ body.board .wscene{min-height:72vh}
 #ov .sheet{width:100%;max-width:none;height:100%;max-height:none!important;border-radius:0;box-shadow:none;
   padding:16px 16px 32px;overscroll-behavior:contain}
 #ov .sheet>.x{position:sticky;top:0;float:left;margin:0 0 -38px;z-index:5;box-shadow:0 4px 12px rgba(27,42,74,.12)}
-#ov .sheet>.bbtn{z-index:5;left:64px;top:16px}
+#ov .sheet>.shbar{position:sticky;top:0;float:left;margin:0 0 -38px;z-index:5;display:flex;flex-direction:row-reverse;gap:8px}
+#ov .shbar>.x,#ov .shbar>.bbtn{position:static;box-shadow:0 4px 12px rgba(27,42,74,.12)}
 @media(min-width:900px){#ov .sheet{padding:24px 24px 36px}#ov .sheet h2{font-size:1.75rem}}
 #ov{transition:none}#ov .sheet{will-change:transform,opacity}
 body.board #ov .sheet{padding:24px 4vw 30px}
@@ -1595,7 +1596,7 @@ function refreshCard(id){ const s=stu(id), el=document.querySelector(`.card[data
 
 /* ---------- modal helpers ---------- */
 const BOARDABLE=/id="(pkQ|spT|qzAv|rcQ|rf0|tTxt|nFace|spAv|agrid|rwAv|luAv|cgame|wheel|cdown|rwL|ceL|cgGo|rcGo|tugA|tgGo|eggB|chB|memG|mgGo|jepB|jpGo|wdS|wdGo|lbPod)"|class="groups"/;
-function openSheet(html, onClose){ $("#toast").classList.remove("show"); const pf=$("#ov")._close; if(pf && $("#ov").classList.contains("show")){ const ct=(document.querySelector(".tb.on")||{dataset:{}}).dataset.tab; $("#ov")._close=null; try{ pf(); }catch(e){} if(ct) setTab(ct); } $("#sheet").innerHTML = `<button class="x" onclick="closeSheet()">✕</button>` + (BOARDABLE.test(html)&&!BOARD?`<button class="bbtn" onclick="setBoard(true)">${icon("tv")} السبورة</button>`:"") + html; const was=$("#ov").classList.contains("show"); SHEET_TOKEN++; $("#ov").classList.add("show"); $("#ov")._close=onClose;
+function openSheet(html, onClose){ $("#toast").classList.remove("show"); const pf=$("#ov")._close; if(pf && $("#ov").classList.contains("show")){ const ct=(document.querySelector(".tb.on")||{dataset:{}}).dataset.tab; $("#ov")._close=null; try{ pf(); }catch(e){} if(ct) setTab(ct); } $("#sheet").innerHTML = (BOARDABLE.test(html)&&!BOARD?`<div class="shbar"><button class="x" onclick="closeSheet()">✕</button><button class="bbtn" onclick="setBoard(true)">${icon("tv")} السبورة</button></div>`:`<button class="x" onclick="closeSheet()">✕</button>`) + html; const was=$("#ov").classList.contains("show"); SHEET_TOKEN++; $("#ov").classList.add("show"); $("#ov")._close=onClose;
   setTimeout(()=>hydrateEmo($("#sheet")),30);
   gsap.killTweensOf("#sheet"); gsap.set("#ov",{opacity:1});
   if(NAVDIR!==null || !was){ const d=NAVDIR||0; NAVDIR=null; NAVANIM=true; $("#sheet").scrollTop=0;      // page change: slide in from the side of the tapped tab
@@ -2165,6 +2166,19 @@ const AI_KEY="saqr.gemini";
 // remove spaces, line breaks and invisible direction marks that phones add when pasting into Arabic fields
 const cleanKey=v=>String(v||"").replace(/[\s\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff"'`]/g,"");
 const aiKey=()=>cleanKey(lsGet(AI_KEY)||S.geminiKey||"");
+// «صقر بيجهزلك الأسئلة» شغالة من خلال صقر نفسه للمعلم المسجّل — مفيش مفتاح ولا إعداد
+function aiNeedLogin(){
+  openSheet(`<h2>✨ صقر بيجهزلك الأسئلة</h2>${emo("🦅")}
+    <p class="hint" style="font-size:1rem">الخدمة دي للمعلمين المسجّلين: ادخل بحساب جوجل أو الإيميل، وصقر يجهّزلك الأسئلة من الكتاب أو من اسم الدرس — مجاناً ومن غير أي إعداد.</p>
+    <p class="hint">فصولك اللي عملتها في وضع التجربة بتتنقل معاك لما تسجّل.</p>
+    <div class="row"><button class="btn pri" id="anIn">تسجيل الدخول</button></div>`);
+  $("#anIn").onclick=()=>{ closeSheet(); showLogin(); }; }
+function openAIInfo(){
+  if(!useSaqrAI()) return aiNeedLogin();
+  openSheet(`<h2>✨ صقر بيجهزلك الأسئلة</h2><p class="hint" style="font-size:1rem">مفعّلة لحسابك ✅ — من غير أي إعداد.</p>
+    <div class="row" style="flex-direction:column;align-items:stretch;gap:8px"><button class="btn pri" id="aiB1">📚 تحويل كتاب (PDF) لبنك أسئلة</button><button class="btn" id="aiB2">📝 أسئلة لوحدة أو درس بالاسم</button></div>
+    <p class="hint">في عدد طلبات يومي لكل معلم عشان الخدمة تفضل مجانية للكل.</p>`);
+  $("#aiB1").onclick=openAIBook; $("#aiB2").onclick=()=>openAIGen(); }
 function openAIKey(){
   openSheet(`<h2>✨ الذكاء الاصطناعي</h2>
     <p class="hint">عشان صقر يجهّزلك الأسئلة ويحوّل كتاب المنهج لبنك أسئلة، محتاج <b>مفتاح مجاني من جوجل</b> مرة واحدة:</p>
@@ -2192,7 +2206,7 @@ function aiModelScore(name){ const b=name.replace("models/",""), m=b.match(/gemi
   return /flash/.test(b)?300+v:v; }
 async function aiPickModel(key){
   let r; try{ r=await fetch(`${GAPI}/v1beta/models?pageSize=200&key=${encodeURIComponent(key)}`); }
-  catch(e){ throw new Error("مفيش اتصال بخدمة الذكاء الاصطناعي — اتأكد من الإنترنت وجرّب تاني"); }
+  catch(e){ throw new Error("مفيش اتصال — اتأكد من الإنترنت وجرّب تاني"); }
   const j=await r.json().catch(()=>({}));
   if(!r.ok){ const m=(j.error&&j.error.message)||"";
     if(/API key not valid|API_KEY_INVALID/i.test(m)) throw new Error("جوجل رفض المفتاح — انسخه تاني من aistudio.google.com/apikey");
@@ -2265,7 +2279,7 @@ ${opt.mcq?"اجعل أغلب الأسئلة اختيار من متعدد: ضع �
   return aiUnitsFrom(j);
 }
 function openAIBook(){
-  if(!aiKey()){ toast("أضف مفتاح الذكاء الاصطناعي الأول ✨"); openAIKey(); return; }
+  if(!useSaqrAI() && !aiKey()) return aiNeedLogin();
   let file=null, n=5, mcq=true; const m=openAIBook.m=openAIBook.m||{subject:"",grade:"",term:""}; let scope=openAIBook.scope||"";
   const draw=()=>{ openSheet(`<h2>✨ تحويل الكتاب لبنك أسئلة</h2>
     <label class="drop ${file?"has":""}">${emo(file?"✅":"📚")}<b>${file?esc(file.name):"اختار ملف الكتاب (PDF)"}</b><small class="hint">${file?(file.size/1048576).toFixed(1)+" MB":"لحد 50 MB"}</small><input type="file" id="aiF" accept="application/pdf,.pdf" hidden></label>
@@ -2286,7 +2300,7 @@ function openAIBook(){
   draw();
 }
 async function runAI(file,opt){
-  const steps=["تجهيز الذكاء الاصطناعي","رفع الكتاب","قراءة الكتاب واستخراج الوحدات والدروس","كتابة الأسئلة","ترتيب البنك"];
+  const steps=["تجهيز صقر","رفع الكتاب","قراءة الكتاب واستخراج الوحدات والدروس","كتابة الأسئلة","ترتيب البنك"];
   let cur=0;
   const paint=()=>{ const el=$("#aiSteps"); if(el) el.innerHTML=steps.map((t,i)=>`<div class="aistep ${i<cur?"done":i===cur?"on":""}"><i>${i<cur?"✓":i+1}</i>${t}</div>`).join(""); };
   openSheet(`<h2>✨ جاري التحويل…</h2><div class="aifal" id="aiFal">${falconSVG({level:1,body:"#7b5cd6",acc:"grad",mood:"happy"})}</div><div id="aiSteps"></div>
@@ -2295,6 +2309,10 @@ async function runAI(file,opt){
   $("#aiFal .fal").classList.add("flap"); gsap.to("#aiFal",{y:-12,duration:.8,yoyo:true,repeat:-1,ease:"sine.inOut"}); paint();
   const key=aiKey();
   try{
+    if(useSaqrAI()){ cur=1; paint(); const t1=setTimeout(()=>{ cur=2; paint(); },8000), t2=setTimeout(()=>{ cur=3; paint(); },40000);
+      let res; try{ res=await saqrBook(file,opt); } finally{ clearTimeout(t1); clearTimeout(t2); } cur=4; paint();
+      if(res.limit) setTimeout(()=>toast(`📚 باقيلك ${Math.max(0,res.limit-res.used)} كتاب النهارده`),900);
+      res.meta=opt.meta; aiPreview(res, res.title||file.name.replace(/\.pdf$/i,"")); return; }
     if(!AIMODEL) await aiPickModel(key); cur=1; paint();
     const part=await aiUpload(file,key); cur=2; paint();
     const t=setTimeout(()=>{ cur=3; paint(); },25000);
@@ -2302,13 +2320,21 @@ async function runAI(file,opt){
     if(!res.units.length) throw new Error("مالقيتش دروس في الملف — اتأكد إنه كتاب فيه نص");
     res.meta=opt.meta; aiPreview(res, file.name.replace(/\.pdf$/i,""));
   }catch(e){ openSheet(`<h2>❌ التحويل ماكملش</h2><p class="hint" style="font-size:1rem">${esc(e.message||"حصل خطأ")}</p>
-    <div class="row"><button class="btn pri" id="aiRetry">جرّب تاني</button><button class="btn" id="aiKeyB">المفتاح</button></div>`);
-    $("#aiRetry").onclick=openAIBook; $("#aiKeyB").onclick=openAIKey; }
+    <div class="row"><button class="btn pri" id="aiRetry">جرّب تاني</button></div>`);
+    $("#aiRetry").onclick=openAIBook; }
 }
 /* ---------- AI questions without a book: from subject, grade, unit and lesson ---------- */
 // «صقر AI»: وكيل الأسئلة على Cloudflare (ai-worker/worker.js). لما الرابط يتحط هنا، المعلم المسجّل مش محتاج مفتاح خاص
 const SAQR_AI_URL="https://saqr-ai.as01000as.workers.dev";
 const useSaqrAI=()=>!!SAQR_AI_URL && MODE==="cloud" && !!USER && !USER.isAnonymous;
+async function saqrBook(file,opt){
+  const tok=await Cloud.idToken(); if(!tok) throw new Error("سجّل دخولك الأول");
+  const meta={subject:opt.meta.subject,grade:opt.meta.grade,term:opt.meta.term||"",scope:opt.scope||"",range:opt.range||"",n:opt.n,mcq:opt.mcq};
+  let r; try{ r=await fetch(SAQR_AI_URL.replace(/\/$/,"")+"/book",{method:"POST",headers:{"Content-Type":"application/pdf","Authorization":"Bearer "+tok,"X-Saqr-Book":encodeURIComponent(JSON.stringify(meta))},body:file}); }
+  catch(e){ throw new Error("مفيش اتصال بالإنترنت — اتأكد وجرّب تاني"); }
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.message||"حصل خطأ — جرّب تاني");
+  return j; }
 async function saqrAI(opt){
   const tok=await Cloud.idToken(); if(!tok) throw new Error("سجّل دخولك الأول");
   let r; try{ r=await fetch(SAQR_AI_URL.replace(/\/$/,"")+"/questions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+tok},
@@ -2335,7 +2361,7 @@ ${opt.mcq?"اجعل الأسئلة اختيار من متعدد: الإجابة 
   return aiUnitsFrom(j);
 }
 function openAIGen(pre){ pre=pre||{};
-  if(!useSaqrAI() && !aiKey()){ toast("أضف مفتاح الذكاء الاصطناعي الأول ✨"); openAIKey(); return; }
+  if(!useSaqrAI() && !aiKey()) return aiNeedLogin();
   const B=S.banks||[], bk=pre.bank&&B.find(x=>x.id===pre.bank);
   const m=bk&&bk.subject?{subject:bk.subject,grade:bk.grade||"",term:bk.term||""}:(openAIBook.m=openAIBook.m||{subject:"",grade:"",term:""});
   const st={unit:pre.unit||"",lesson:pre.lesson||"",n:pre.n||5,mcq:pre.mcq!==undefined?pre.mcq:true,notes:""};
@@ -2372,8 +2398,8 @@ async function runAIGen(opt,bid){
     if(!res.units.length) throw new Error("ماطلعتش أسئلة — جرّب تكتب اسم الوحدة أو الدرس بشكل أوضح");
     res.meta=opt.meta; res.title=autoBankTitle(opt.meta); aiPreview(res,res.title,bid);
   }catch(e){ openSheet(`<h2>❌ ماقدرتش أجهّز الأسئلة</h2><p class="hint" style="font-size:1rem">${esc(e.message||"حصل خطأ")}</p>
-    <div class="row"><button class="btn pri" id="agRetry">جرّب تاني</button><button class="btn" id="agKey">المفتاح</button></div>`);
-    $("#agRetry").onclick=()=>openAIGen({bank:bid,unit:opt.unit,lesson:opt.lesson,n:opt.n,mcq:opt.mcq}); $("#agKey").onclick=openAIKey; }
+    <div class="row"><button class="btn pri" id="agRetry">جرّب تاني</button></div>`);
+    $("#agRetry").onclick=()=>openAIGen({bank:bid,unit:opt.unit,lesson:opt.lesson,n:opt.n,mcq:opt.mcq}); }
 }
 function aiPreview(res,fname,bid){
   const total=res.units.reduce((a,u)=>a+u.lessons.reduce((x,l)=>x+l.qs.length,0),0), B=S.banks=S.banks||[];
@@ -2461,7 +2487,7 @@ function openSettings(){
     <div class="sgh">عام</div><div class="sgrp">
       ${row("sound",S.sound?"sound":"mute","#2e9c9a","الأصوات",S.sound?"شغالة":"مقفولة",`<span class="sw2 ${S.sound?"on":""}"></span>`)}
       ${row("zoom","search","#5b6b8c","تكبير الشاشة بالأصابع",zoomOn()?"مفتوح — تقدر تكبّر بإصبعين":"مقفول عشان الضغط بالغلط",`<span class="sw2 ${zoomOn()?"on":""}"></span>`)}
-      ${row("ai","sparkle","#7b5cd6","الذكاء الاصطناعي",aiKey()?"مفعّل ✅ — لتحويل الكتب لبنوك أسئلة":"أضف المفتاح المجاني")}
+      ${row("ai","sparkle","#7b5cd6","صقر بيجهزلك الأسئلة",useSaqrAI()?"مفعّلة ✅ — من الكتاب أو من اسم الدرس":"سجّل دخول عشان تستخدمها")}
       ${row("about","info","#97a0b8","عن صقر","الإصدار 2.0 · صُمّم للمعلم السعودي 🦅")}
     </div>
     <div class="sgrp">
@@ -2480,7 +2506,7 @@ function openSettings(){
     else if(k==="install") pwaInstall();
     else if(k==="remote"){ setRemote(!S.remote); openSettings(); toast(S.remote?"💻 وضع الحصة عن بعد اتفعّل":"🏫 رجعنا للحصص الحضوري"); }
     else if(k==="zoom"){ setZoom(!zoomOn()); openSettings(); toast(zoomOn()?"🔍 التكبير اتفتح":"🔒 التكبير اتقفل"); }
-    else if(k==="ai") openAIKey(); else if(k==="dev") contactDev(); else if(k==="share") shareSaqr(); else if(k==="school") openSchool();
+    else if(k==="ai") openAIInfo(); else if(k==="dev") contactDev(); else if(k==="share") shareSaqr(); else if(k==="school") openSchool();
     else if(k==="about") openAbout(); });
 }
 function setRemote(on){ S.remote=!!on; save(); if(MODE==="cloud"&&window.Cloud) try{ Cloud.saveMe({remote:S.remote}); }catch(e){} document.body.classList.toggle("remote",S.remote); render(); }
@@ -2638,7 +2664,7 @@ function openAddQ(bid, ui, li, keep){ const b=(S.banks||[]).find(x=>x.id===bid);
 function openBanks(){
   migrateQs(); const B=S.banks=S.banks||[];
   openSheet(`<h2>📚 بنوك الأسئلة والمنهج</h2>
-    <button class="aibtn" id="aiBook"><span class="aiic">✨</span><span class="grow"><b>حوّل كتاب المنهج لبنك أسئلة</b><small>ارفع ملف الكتاب PDF، والذكاء الاصطناعي يرتّبه وحدات ودروس ويطلّع أسئلة لكل درس</small></span><span class="chev">‹</span></button>
+    <button class="aibtn" id="aiBook"><span class="aiic">✨</span><span class="grow"><b>حوّل كتاب المنهج لبنك أسئلة</b><small>ارفع ملف الكتاب PDF، وصقر يرتّبه وحدات ودروس ويطلّع أسئلة لكل درس</small></span><span class="chev">‹</span></button>
     <button class="aibtn ai2" id="aiGen"><span class="aiic">🪄</span><span class="grow"><b>صقر يجهّزلك الأسئلة من غير كتاب</b><small>اختار المادة والصف واكتب الوحدة أو الدرس، وصقر يجهّزلك الأسئلة من المنهج</small></span><span class="chev">‹</span></button>
     <div class="list">${B.map(b=>`<button class="li" data-b="${b.id}" style="width:100%;text-align:right"><span class="big-e">${emo("📚")}</span><div class="grow"><b>${esc(b.title)}</b>${bankLabel(b)?`<span class="bmeta">${esc(bankLabel(b))}</span>`:""}<small>${b.units.length} وحدة · ${bankCount(b)} سؤال</small></div><span class="chev" style="color:#b6bfd3">‹</span></button>`).join("")||"<p class='hint'>لسه مفيش بنوك</p>"}</div>
     <div class="row" style="margin-top:12px"><button class="btn pri" id="nbGo">➕ بنك جديد (مادة وصف)</button></div>`, ()=>setTab("home"));
@@ -4888,24 +4914,79 @@ function firstRender(){ hideLogin(); fixCur(); $("#soundBtn").innerHTML=icon(S.s
   gsap.from(".card",{y:30,opacity:0,scale:.9,stagger:.035,duration:.45,ease:"back.out(1.6)"});
   gsap.from(".brand .logo",{y:-60,rotate:-30,duration:1,ease:"bounce.out"}); }
 
+// بنك صغير متنوع للتجربة عشان الألعاب تشتغل من أول دقيقة (المعلم يمسحه أو يضيف بنكه)
+function demoBank(){ const Q=(q,a,...w)=>({q,a,ch:[a,...w]}), L=(name,qs)=>({id:uid(),name,qs});
+  return {id:uid(),title:"أسئلة للتجربة — منوّعة",subject:"عام",grade:"",term:"",demo:true,units:[
+    {id:uid(),name:"منوّعات",lessons:[
+      L("رياضيات",[Q("7 × 8 = ؟","56","54","64","48"),Q("نصف العدد 50 هو","25","20","30","15"),Q("كم ضلعاً للمثلث؟","3","4","5","6"),Q("12 + 19 = ؟","31","29","32","21"),Q("أي عدد زوجي؟","14","9","21","15")]),
+      L("علوم",[Q("ما الكوكب الذي نعيش عليه؟","الأرض","المريخ","زحل","عطارد"),Q("يتنفس الإنسان غاز","الأكسجين","الهيليوم","النيتروجين فقط","ثاني أكسيد الكربون"),Q("الماء يتجمد عند درجة","0 °س","100 °س","50 °س","10 °س"),Q("النبات يصنع غذاءه في","الأوراق","الجذور","البذور","الأزهار"),Q("أكبر حيوان في العالم","الحوت الأزرق","الفيل","الزرافة","القرش")]),
+      L("لغتي",[Q("جمع كلمة «كتاب»","كتب","كتابات","كاتبون","مكتبة"),Q("ضد كلمة «طويل»","قصير","كبير","عريض","سريع"),Q("مرادف «سعيد»","فرحان","حزين","غاضب","تعبان"),Q("الحرف الأول في كلمة «مدرسة»","م","د","ر","س"),Q("«الشمسُ ساطعةٌ» جملة","اسمية","فعلية","شرطية","استفهامية")]),
+      L("English",[Q("Apple is a ...","fruit","color","animal","number"),Q("The opposite of «big» is","small","tall","long","fast"),Q("How many days are in a week?","7","5","10","12"),Q("Cat, dog and bird are","animals","colors","fruits","numbers")]),
+      L("ثقافة عامة",[Q("عاصمة المملكة العربية السعودية","الرياض","جدة","الدمام","مكة المكرمة"),Q("عدد أيام السنة الميلادية العادية","365","360","366","354"),Q("أطول نهر في العالم","النيل","الأمازون","الفرات","دجلة"),Q("كم قارة في العالم؟","7","5","6","8")])]}]}; }
 function startGuest(){ MODE="guest"; lsSet(MODE_KEY,"guest"); const L=store.load();
-  S.classes = (L && L.classes && L.classes.length) ? L.classes : demo().classes; S.banks=(L&&L.banks)||[]; if(L && L.cur && !S.cur) S.cur=L.cur; fixCur(); save(); firstRender(); }
+  S.classes = (L && L.classes && L.classes.length) ? L.classes : demo().classes; S.banks=(L&&L.banks)||[];
+  if(!S.banks.length && lsGet("saqr.demoBank")!=="1"){ S.banks=[demoBank()]; lsSet("saqr.demoBank","1"); } if(L && L.cur && !S.cur) S.cur=L.cur; fixCur(); save(); firstRender(); }
 
 let gotFirst=false;
 let WANT=null, PARENT=null, PKIDS={}, PCODES=[], PVIEW=null, PDATA={};
 const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
 const isStandalone=()=>matchMedia("(display-mode: standalone)").matches || navigator.standalone===true;
 const NTYPES=[["ann","📢 إعلانات المعلم للفصل"],["pos","⭐ لما ياخد نقطة أو يترقّى"],["neg","✋ لما ياخد ملاحظة سلبية"],["att","📋 الغياب والتأخير"],["hw","📘 الواجبات الجديدة"],["note","📝 رسائل المعلم"]];
+/* ---- parent alerts without a server: صقر compares each update of the kid's page and shows the alert on this device
+   (works while صقر is open here, even in the background / as an installed app). Same wording as functions/index.js. */
+const PN_SKILLS = {
+  part: ["🙋", "مشاركة"], hw: ["📘", "حلّ الواجب"], team: ["🤝", "تعاون"], crea: ["💡", "إبداع"], calm: ["😌", "هدوء"],
+  help: ["💪", "مساعدة زميل"], excel: ["🌟", "إجابة مميزة"], neat: ["✨", "نظافة وترتيب"],
+  noise: ["📢", "إزعاج"], nohw: ["📕", "بدون واجب"], late: ["⏰", "تأخير"], focus: ["😴", "عدم انتباه"], phone: ["📱", "جوال"], rude: ["🙅", "عدم احترام"]
+};
+const PN_LEVELS = [[0, "فرخ صغير"], [10, "صقر"], [30, "صقر جارح"], [60, "صقر ذهبي"]];
+const pnLevel = p => PN_LEVELS.reduce((i, l, k) => (p >= l[0] ? k : i), 0);
+
+function pnMessages(b, a) {
+  const out = [], name = a.name || "ابنك", pa = a.points || 0, pb = b.points || 0;
+  const last = (a.recent || [])[0], sk = last && (last.e ? [last.e, last.nm || ""] : PN_SKILLS[last.k]);
+  if (pa > pb) {
+    out.push({ type: "pos", title: `⭐ ${name} خد نقطة!`, body: `${sk ? sk[0] + " " + sk[1] + " " : ""}(+${pa - pb}) — مجموعه ${pa} نقطة` });
+    if (pnLevel(pa) > pnLevel(pb)) out.push({ type: "pos", title: `🎉 ${name} ترقّى!`, body: `بقى «${PN_LEVELS[pnLevel(pa)][1]}» 🦅` });
+  } else if (pa < pb) {
+    out.push({ type: "neg", title: `✋ ملاحظة على ${name}`, body: `${sk ? sk[0] + " " + sk[1] + " " : ""}(−${pb - pa})` });
+  }
+  if (a.today !== b.today && ["a", "l", "x"].includes(a.today)) {
+    const t = { a: `❌ ${name} غائب النهارده`, l: `⏰ ${name} اتأخر النهارده`, x: `📝 ${name} مستأذن النهارده` }[a.today];
+    out.push({ type: "att", title: t, body: a.className || "" });
+  }
+  const an = (a.anns || [])[0], bn = (b.anns || [])[0];
+  if (an && an.at && (!bn || an.at !== bn.at)) {
+    out.push({ type: "ann", title: `📢 إعلان من ${a.teacher ? "أ. " + a.teacher : "المعلم"} — ${a.className || ""}`, body: String(an.t).slice(0, 180), tag: `ann-${a.cid}-${an.at}` });
+  }
+  const oldHw = new Set((b.hw || []).map(h => h.id));
+  (a.hw || []).filter(h => !oldHw.has(h.id)).slice(0, 2).forEach(h => {
+    out.push({ type: "hw", title: `📘 واجب جديد لـ ${name}`, body: `«${h.t}» — ${h.n} سؤال، يتحل من صفحة الطالب في صقر`, tag: `hw-${h.id}` });
+  });
+  if (a.note && a.noteAt && a.noteAt !== b.noteAt) {
+    out.push({ type: "note", title: `📝 رسالة من ${a.teacher ? "أ. " + a.teacher : "المعلم"}`, body: String(a.note).slice(0, 180) });
+  }
+  return out;
+}
+function pnShow(prev,data){
+  if(!prev||!data||lsGet("saqr.notifOn")!=="1"||!window.Notification||Notification.permission!=="granted") return;
+  const pr={ann:true,pos:true,neg:true,att:true,note:true,hw:true,...(PDATA.notif||{})};
+  pnMessages(prev,data).filter(m=>pr[m.type]!==false).forEach(m=>{
+    if(!document.hidden){ return; }                       // visible: the page itself already shows it
+    const opt={body:m.body,icon:"icons/icon-192.png",badge:"icons/icon-192.png",tag:m.tag||m.type+"-"+(data.sid||""),lang:"ar",dir:"rtl"};
+    (navigator.serviceWorker?navigator.serviceWorker.ready:Promise.reject()).then(r=>r.showNotification(m.title,opt)).catch(()=>{ try{ new Notification(m.title,opt); }catch(e){} });
+  }); }
 async function drawBell(){
   const el=$("#pBell"); if(!el) return;
-  const myTok=lsGet("saqr.push"), on = myTok && (PDATA.tokens||[]).includes(myTok) && window.Notification && Notification.permission==="granted";
-  if(on){ el.innerHTML=`<div class="bell on"><span class="ic">🔔</span><div class="grow"><b>الإشعارات شغالة على الجهاز ده</b><small>هيوصلك تنبيه لما ابنك ياخد نقطة أو يغيب أو المعلم يبعت رسالة</small></div><button class="btn" id="bSet">⚙️</button></div>`;
+  if(lsGet("saqr.push")&&!lsGet("saqr.notifOn")) lsSet("saqr.notifOn","1");
+  const on = lsGet("saqr.notifOn")==="1" && window.Notification && Notification.permission==="granted";
+  if(on){ el.innerHTML=`<div class="bell on"><span class="ic">🔔</span><div class="grow"><b>التنبيهات شغالة على الجهاز ده</b><small>بتوصلك طول ما صقر مفتوح هنا (حتى لو في الخلفية): نقطة، غياب، واجب، أو رسالة من المعلم. لو قفلت صقر خالص، هتلاقي كل الجديد أول ما تفتحه.</small></div><button class="btn" id="bSet">⚙️</button></div>`;
     $("#bSet").onclick=openNotifSettings; return; }
   if(isIOS && !isStandalone()){ el.innerHTML=`<div class="bell"><span class="ic">📲</span><div class="grow"><b>عشان توصلك الإشعارات على الآيفون</b><small>١) اضغط زر المشاركة <b style="display:inline">⬆️</b> في Safari<br>٢) اختار «إضافة إلى الشاشة الرئيسية»<br>٣) افتح صقر من الأيقونة وفعّل الإشعارات من هناك</small></div></div>`; return; }
   if(window.Notification && Notification.permission==="denied"){ el.innerHTML=`<div class="bell"><span class="ic">🔕</span><div class="grow"><b>الإشعارات مقفولة</b><small>افتح إعدادات المتصفح أو الموبايل واسمح بالإشعارات لصقر، وبعدين ارجع هنا</small></div></div>`; return; }
-  const ok = window.Cloud ? await Cloud.pushSupported() : false;
+  const ok = !!window.Notification;
   if(!ok){ el.innerHTML=""; return; }
-  el.innerHTML=`<div class="bell"><span class="ic">🔔</span><div class="grow"><b>فعّل الإشعارات</b><small>يوصلك تنبيه على الموبايل أول ما ابنك ياخد نقطة أو يغيب</small></div><button class="btn pri" id="bOn">تفعيل</button></div>`;
+  el.innerHTML=`<div class="bell"><span class="ic">🔔</span><div class="grow"><b>فعّل التنبيهات</b><small>يوصلك تنبيه أول ما ابنك ياخد نقطة أو يغيب، طول ما صقر مفتوح على جهازك</small></div><button class="btn pri" id="bOn">تفعيل</button></div>`;
   $("#bOn").onclick=enableNotif;
 }
 function enableNotif(){
@@ -4914,8 +4995,8 @@ function enableNotif(){
   Promise.resolve(perm).then(async r=>{
     if(r!=="granted"){ toast("مسمحتش بالإشعارات 🔕"); drawBell(); return; }
     const b=$("#bOn"); if(b){ b.disabled=true; b.textContent="لحظة…"; }
-    try{ const t=await Cloud.enablePush(); lsSet("saqr.push",t); SFX.pos(); toast("🔔 تم تفعيل الإشعارات!"); }
-    catch(e){ toast("تعذّر تفعيل الإشعارات: "+(e.code||e.message)); }
+    lsSet("saqr.notifOn","1"); SFX.pos(); toast("🔔 تم تفعيل التنبيهات على الجهاز ده");
+    try{ const t=await Cloud.enablePush(); lsSet("saqr.push",t); }catch(e){}   // background push (needs the server part) — optional
     drawBell(); });
 }
 function openNotifSettings(){
@@ -4925,7 +5006,7 @@ function openNotifSettings(){
     <div class="row" style="margin-top:14px"><button class="btn red" id="nOff">إيقاف الإشعارات على الجهاز ده</button></div>`);
     sheetStill();
     document.querySelectorAll(".sw2").forEach(b=>b.onclick=async()=>{ pr[b.dataset.k]=!pr[b.dataset.k]; draw(); try{ await Cloud.setNotif(pr); }catch(e){ toast("تعذّر الحفظ"); } });
-    $("#nOff").onclick=async()=>{ try{ await Cloud.disablePush(lsGet("saqr.push")); }catch(e){} lsSet("saqr.push",null); closeSheet(); toast("🔕 اتقفلت الإشعارات على الجهاز ده"); drawBell(); };
+    $("#nOff").onclick=async()=>{ lsSet("saqr.notifOn",null); try{ await Cloud.disablePush(lsGet("saqr.push")); }catch(e){} lsSet("saqr.push",null); closeSheet(); toast("🔕 اتقفلت الإشعارات على الجهاز ده"); drawBell(); };
   };
   draw();
 }
@@ -4947,7 +5028,7 @@ function startParent(u){
   hideLogin(); $("#par").classList.add("show"); drawParent(); drawBell();
   Cloud.onForeground(m=>{ const n=m.notification||{}; if(n.title) toast(n.title+(n.body?" — "+n.body:"")); });
   Cloud.listenParent((codes,data)=>{ PDATA=data||{}; PCODES=codes; drawBell(); Object.keys(PKIDS).forEach(c=>{ if(!codes.includes(c)) delete PKIDS[c]; }); drawParent();
-    Cloud.watchMany(codes,(code,data)=>{ const prev=PKIDS[code]; PKIDS[code]=data; if(PVIEW===code && data){ const pv=KID; KID=data; drawKid(pv); } else drawParent(code, prev); });
+    Cloud.watchMany(codes,(code,data)=>{ const prev=PKIDS[code]; PKIDS[code]=data; try{ pnShow(prev,data); }catch(e){} if(PVIEW===code && data){ const pv=KID; KID=data; drawKid(pv); } else drawParent(code, prev); });
     Cloud.watchThreads(codes,(code,t)=>{ const was=pUnread(code); PTH[code]=t; if(pUnread(code)&&!was&&!CHAT) SFX.msg(); if(PVIEW===code) drawKidChat(); else drawParent(); }); });
 }
 function drawPAnn(){ const el=$("#pAnn"); if(!el) return; const seen=+(lsGet("saqr.annseen")||0), m=new Map();
@@ -5225,9 +5306,10 @@ async function pwaInstall(){ if(isStandalone()){ toast("✅ صقر متثبّت 
 function pwaPill(){ if((!PWA.ev&&!(isIOS&&!isStandalone()))||$("#pwaPill")||isStandalone()) return;
   let snooze=0; try{ snooze=+localStorage.getItem("saqr.pwaNo")||0; }catch(e){} if(Date.now()-snooze<3*864e5) return;
   if($("#ov").classList.contains("show")||$("#klive")) return setTimeout(pwaPill,5000);
-  const d=document.createElement("div"); d.id="pwaPill"; d.className="pwa"+($("#tabbar")&&$("#tabbar").offsetParent?" up":"");
+  const d=document.createElement("div"); d.id="pwaPill"; d.className="pwa";
   d.innerHTML=`<img src="icons/icon-192.png" alt=""><span>ثبّت صقر على جهازك</span><button type="button" class="pwgo">تثبيت</button><button type="button" class="pwx" aria-label="مش دلوقتي">×</button>`;
   document.body.appendChild(d); gsap.from(d,{y:80,opacity:0,duration:.5,ease:"back.out(1.7)"});
+  const pos=()=>{ if(!d.isConnected) return clearInterval(t); const tb=$("#tabbar"); d.classList.toggle("up",!!(tb&&tb.offsetHeight&&getComputedStyle(tb).display!=="none"&&getComputedStyle(tb).visibility!=="hidden")); }, t=setInterval(pos,700); pos();
   d.querySelector(".pwgo").onclick=()=>{ if(!PWA.ev){ d.remove(); pwaSteps(); return; } pwaInstall(); };
   d.querySelector(".pwx").onclick=()=>{ d.remove(); try{ localStorage.setItem("saqr.pwaNo",Date.now()); }catch(x){} }; }
 

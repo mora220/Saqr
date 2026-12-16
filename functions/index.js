@@ -7,7 +7,7 @@ const admin = require("firebase-admin");
 admin.initializeApp();
 setGlobalOptions({ region: process.env.SAQR_REGION || "us-central1", maxInstances: 10 });
 
-const SITE = "https://mora220.github.io/Saqr/";
+const SITE = "https://saqr.mawhibax.com/";
 const ICON = SITE + "icons/icon-192.png";
 const SKILLS = {
   part: ["🙋", "مشاركة"], hw: ["📘", "حلّ الواجب"], team: ["🤝", "تعاون"], crea: ["💡", "إبداع"], calm: ["😌", "هدوء"],
