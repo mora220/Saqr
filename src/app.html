@@ -300,6 +300,13 @@ main{padding-bottom:130px}
 .tbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .tbtns button{padding:14px 6px;border-radius:16px;color:#fff;font-weight:800;font-size:1rem}
 .seg2{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+/* ---- متوسط/ثانوي: شعار بدل الشخصية، وحركات أهدى ---- */
+body.teen .fal.emb{animation:none!important}
+body.teen .fal.emb *{animation:none!important}
+.fal.emb.happy .emglow{animation:emglow 1.2s ease-in-out infinite alternate!important}
+@keyframes emglow{from{opacity:.35}to{opacity:1}}
+.fal.emb.sad{filter:saturate(.55)}
+body.teen .card .fal,body.teen .scard .fal{transform:none}
 .seg2 button{padding:8px 12px;border-radius:12px;background:#eef1f8;font-weight:700;color:var(--ink)}
 .seg2 button.on{background:var(--violet);color:#fff}
 .cring{width:120px;height:120px;margin:0 auto;position:relative}
@@ -1303,7 +1310,40 @@ function shade(hex, amt){
   return "#"+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,"0")).join("");
 }
 let gradN = 0;
+/* ---- المرحلة: ابتدائي = الصقر الكرتوني، متوسط/ثانوي = شعار صقر أنيق وأسماء مستويات أنضج ---- */
+let TEEN = false;
+const STAGES = [["p","🎈 ابتدائي"],["m","📘 متوسط"],["s","🎓 ثانوي"]];
+function guessStage(name){ const n=String(name||"");
+  if(/ثانوي|\d\s*ث(?![\u0600-\u06ff])|(^|\s)ث\s*\d|(^|\s)(أول|اول|ثاني|ثالث)\s*ث(\s|$)/.test(n)) return "s";
+  if(/متوسط|\d\s*م(?![\u0600-\u06ff])|(^|\s)م\s*\d|(^|\s)(أول|اول|ثاني|ثالث)\s*م(\s|$)/.test(n)) return "m";
+  return "p"; }
+const stageOf = c => (c && (c.stage || guessStage(c.name))) || "p";
+function setTeen(on){ on=!!on; if(on===TEEN && document.body.classList.contains("teen")===on) return; TEEN=on; document.body.classList.toggle("teen",on); }
+function emblemSVG(opt){
+  const idx = opt.idx ?? (opt.level===2?3:opt.level===1?1:0), gold = idx>=3, mood=opt.mood||"idle", id="e"+(++gradN);
+  let body = opt.body || BODY[0], skin=null; if(body[0]==="*"){ skin=SKINS[body.slice(1)]||null; body = skin?skin.base:BODY[0]; }
+  const base = gold && !skin && !BODY_PLUS.some(p=>p[0]===body) ? "#e9a919" : body, d=shade(base,-.38), l=shade(base,.28);
+  const fill = skin ? skin.def(id+"b") : `<linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l}"/><stop offset="1" stop-color="${d}"/></linearGradient>`;
+  const chev = gold ? "" : [0,1,2].slice(0,idx+1).map(i=>`<path d="M51 ${99-i*5} L60 ${94-i*5} L69 ${99-i*5}" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`).join("");
+  const star = gold ? `<path d="M60 89 l2.6 5.3 l5.8 .8 l-4.2 4.1 l1 5.8 l-5.2 -2.7 l-5.2 2.7 l1 -5.8 l-4.2 -4.1 l5.8 -.8z" fill="#fff6c9" stroke="#a86f00" stroke-width="1"/>` : "";
+  const ring = gold ? `<path d="M60 6 L104 31 V89 L60 114 L16 89 V31 Z" fill="none" stroke="url(#${id}g)" stroke-width="5" stroke-linejoin="round"/>` : "";
+  const moodRing = mood==="happy" ? `<path d="M60 4 L106 30 V90 L60 116 L14 90 V30 Z" fill="none" stroke="#ffd84d" stroke-width="3" opacity=".9" class="emglow"/>`
+    : mood==="alarm"||mood==="sad" ? `<path d="M60 4 L106 30 V90 L60 116 L14 90 V30 Z" fill="none" stroke="#ef5b5b" stroke-width="3" opacity=".75"/>` : "";
+  return `<svg class="fal emb ${mood}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صقر">
+  <defs>${fill}<linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="#f5b301"/><stop offset="1" stop-color="#a86f00"/></linearGradient></defs>
+  ${moodRing}
+  <path d="M60 10 L100 33 V87 L60 110 L20 87 V33 Z" fill="url(#${id}b)" stroke="${d}" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M60 17 L94 37 V83 L60 103 L26 83 V37 Z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.6"/>
+  ${skin&&skin.over?`<g opacity=".7">${skin.over}</g>`:""}${ring}
+  <g transform="translate(64,50) scale(.84) translate(-66,-64)">
+   <path d="M36 84 C33 66 40 50 53 43 C64 37 78 39 85 47 C88 50 89.5 53 90 56 C92 56 95 57 97 59 C100 62 100.5 66 99 70 C98 72 96 72.5 95 71 C94 69 92.5 68 90.5 68 C89 71 86 73 82 74 C77 75 74 77 72 81 C71 85 72 89 74 92 C61 94 45 92 36 84 Z" fill="#fff"/>
+   <path d="M90 56 C92 56 95 57 97 59 C100 62 100.5 66 99 70 C98 72 96 72.5 95 71 C94 69 92.5 68 90.5 68 C90.8 64 90.6 60 90 56 Z" fill="${gold?"#f5b301":"#ffcf4d"}" stroke="${d}" stroke-width="1" stroke-opacity=".5"/>
+   <path d="M71 47 C76 45.5 82 46.5 86.5 50.5 C82 50 77 50.3 71 52 Z" fill="${d}" opacity=".9"/>
+   ${mood==="happy"?`<path d="M74.5 56.5 Q79 51 83.5 56.5" stroke="#1f2a44" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<circle cx="79" cy="55.5" r="4.6" fill="#1f2a44"/><circle cx="80.4" cy="54.2" r="1.5" fill="#fff"/>`}
+   <path d="M76 60 C76 66 73 72 69 77 L75 75 C79 70 81 65 80.5 60 Z" fill="${d}" opacity=".85"/>
+  </g>${chev}${star}</svg>`; }
 function falconSVG(opt = {}){
+  if(TEEN && !opt.kid) return emblemSVG(opt);
   const level = opt.level ?? 1;            // 0 chick, 1 falcon, 2 golden
   const mood  = opt.mood || "idle";         // idle | happy | sad | alarm
   let body = opt.body || BODY[0];
@@ -1407,7 +1447,9 @@ const LEVELS = [
   {min:30, name:"صقر جارح",  lv:1},
   {min:60, name:"صقر ذهبي",  lv:2},
 ];
-function levelOf(p){ let L=LEVELS[0],i=0; LEVELS.forEach((l,k)=>{ if(p>=l.min){L=l;i=k} }); const next=LEVELS[i+1];
+const TEEN_NAMES = ["مبتدئ","صاعد","متمكّن","صقر ذهبي"];
+function levelOf(p){ let L=LEVELS[0],i=0; LEVELS.forEach((l,k)=>{ if(p>=l.min){L=l;i=k} }); let next=LEVELS[i+1];
+  if(TEEN){ L={...L,name:TEEN_NAMES[i]}; if(next) next={...next,name:TEEN_NAMES[i+1]}; }
   const prog = next ? (Math.max(0,p)-L.min)/(next.min-L.min) : 1; return {...L, idx:i, next, prog:Math.max(0,Math.min(1,prog))}; }
 
 /* ---------- skills ---------- */
@@ -1452,7 +1494,7 @@ let KIDMETA={};
 function kidPayloads(){ const m=new Map(), teacher=(USER&&USER.displayName)||"";
   S.classes.forEach(c=>c.students.forEach(s=>{ try{ checkBadges(s,c,true); }catch(e){} }));
   S.classes.forEach(c=>c.students.forEach(s=>{ if(!s.code) return;
-    m.set(s.code,{cid:c.id,sid:s.id,className:c.name,teacher,name:s.name,points:s.points,pos:s.pos,neg:s.neg,look:s.look,lookAt:s.lookAt||0,
+    m.set(s.code,{cid:c.id,sid:s.id,className:c.name,stage:stageOf(c),teacher,name:s.name,points:s.points,pos:s.pos,neg:s.neg,look:s.look,lookAt:s.lookAt||0,
       recent:c.log.filter(l=>l.sid===s.id).slice(-12).reverse().map(l=>({k:l.k,v:l.v,t:l.t,e:l.e||skillOf(l.k).e,nm:l.nm||skillOf(l.k).t})), att:monthAtt(c,s.id), today:attShow(c,todayKey(),s.id)||"",
       week:weekOf(c,s.id), note:s.note||"", noteAt:s.noteAt||0, balance:balance(s), rewards:rewardsOf(c).map(r=>({id:r.id,e:r.e,t:r.t,c:r.c})), anns:[...(c.anns||[]).slice(0,3).map(a=>({t:a.text,at:a.at})),...((SCHOOL&&SCHOOL.anns)||[]).slice(0,3).map(a=>({t:"🏫 "+a.t,at:a.at}))].sort((x,y)=>y.at-x.at).slice(0,3), badges:Object.keys(s.badges||{}),
       hw:(c.hw||[]).filter(h=>h.due>Date.now()-3*DAY).slice(0,6).map(h=>({id:h.id,t:h.title,due:h.due,n:h.n,pts:h.pts,s:(s.hwd||{})[h.id]||null}))}); }));
@@ -1555,7 +1597,7 @@ const emo=(e,c="")=>{ const n=FE[String(e||"").replace(/\ufe0f/g,"")]; return n?
 const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let selMode=false, selected=new Set();
 
-function avatar(s, mood){ const L=levelOf(s.points); return falconSVG({level:L.lv, body:s.look.body, acc:s.look.acc, mood}); }
+function avatar(s, mood){ const L=levelOf(s.points); return falconSVG({level:L.lv, idx:L.idx, body:s.look.body, acc:s.look.acc, mood}); }
 
 function renderClasses(){
   $("#classSel").innerHTML = S.classes.map(c=>`<option value="${c.id}" ${c.id===S.cur?"selected":""}>${esc(c.name)}</option>`).join("");
@@ -1578,8 +1620,8 @@ function cardHTML(s){
     <div class="lv">${L.name}${L.next?` · باقي ${L.next.min-p}`:" 👑"}</div></div>`;
 }
 function render(){
+  const c=cls(); setTeen(stageOf(c)!=="p");
   renderClasses(); renderStats(); setTimeout(ttTick,0);
-  const c=cls();
   $("#logo").innerHTML = falconSVG({level:1, body:"#9a6235", acc:"none"});
   if(!c.students.length){
     $("#grid").innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="av">${falconSVG({level:0,body:"#e8833a",mood:"happy"})}</div><h2>العش فاضي!</h2><p>ضيف طلاب الفصل عشان يبدأوا يحلّقوا 🦅</p><button class="btn pri" onclick="openAdd()">➕ إضافة طلاب</button></div>`;
@@ -1796,10 +1838,13 @@ function openClassMenu(){
   const c=cls();
   openSheet(`<h2>⚙️ إدارة الفصول</h2>
     <b>اسم الفصل الحالي</b><div class="row" style="margin:6px 0 14px"><input class="field" id="cName" value="${esc(c.name)}" style="flex:1"><button class="btn pri" id="cRename">حفظ</button></div>
+    <b>المرحلة</b><div class="seg2 stg" style="margin:6px 0 4px">${STAGES.map(([k,t])=>`<button data-stg="${k}" class="${stageOf(c)===k?"on":""}">${t}</button>`).join("")}</div>
+    <p class="hint" style="margin:0 0 14px">${stageOf(c)==="p"?"صقور كرتونية وإكسسوارات — مناسبة للأطفال.":"شعار صقر أنيق، مستويات: مبتدئ ← صاعد ← متمكّن ← صقر ذهبي، وحركات أهدى."}</p>
     <b>فصل جديد</b><div class="row" style="margin:6px 0 14px"><input class="field" id="cNew" placeholder="مثلاً: خامس ب" style="flex:1"><button class="btn vio" id="cAdd">إنشاء</button></div>
     ${MODE==="cloud"?`<div class="row" style="margin-bottom:10px"><button class="btn vio" id="cCodes">🎒 أكواد دخول الطلاب</button></div>`:""}
     <div class="row"><button class="btn" id="cResetAll">تصفير نقاط الفصل</button><button class="btn red" id="cDel">حذف هذا الفصل</button></div>
     <p class="hint" style="margin-top:14px">${MODE==="cloud"?"☁️ فصولك محفوظة في السحابة على حسابك.":"📱 البيانات محفوظة على هذا الجهاز فقط — سجّل بجوجل من زر الحساب عشان تتحفظ في السحابة."}</p>`);
+  document.querySelectorAll("[data-stg]").forEach(b=>b.onclick=()=>{ c.stage=b.dataset.stg; save(); render(); openClassMenu(); toast(c.stage==="p"?"🎈 شكل الابتدائي":"✨ شكل "+(c.stage==="m"?"المتوسط":"الثانوي")); });
   $("#cRename").onclick=()=>{ c.demo=false; c.name=$("#cName").value.trim()||c.name; save(); closeSheet(); render(); };
   if($("#cCodes")) $("#cCodes").onclick=openCodes;
   $("#cAdd").onclick=()=>{ const n=$("#cNew").value.trim(); if(!n) return; const nc={id:uid(),name:n,created:Date.now(),students:[],log:[]}; S.classes.push(nc); S.cur=nc.id; save(); closeSheet(); render(); };
@@ -2029,7 +2074,7 @@ function openSkills(){
 /* ---------- badges ---------- */
 const BADGES=[
   {id:"first", e:"🌟", t:"أول نقطة", d:"خد أول نقطة إيجابية", f:x=>x.pos>=1},
-  {id:"falcon",e:"🦅", t:"صار صقر", d:"وصل لمستوى «صقر» (10 نقاط)", f:x=>x.lvl>=1},
+  {id:"falcon",e:"🦅", get t(){ return TEEN?"بقى صاعد":"صار صقر"; }, get d(){ return TEEN?"وصل لمستوى «صاعد» (10 نقاط)":"وصل لمستوى «صقر» (10 نقاط)"; }, f:x=>x.lvl>=1},
   {id:"pts25", e:"🔥", t:"25 نقطة", d:"جمع 25 نقطة", f:x=>x.points>=25},
   {id:"pts50", e:"🏆", t:"نص المية", d:"جمع 50 نقطة", f:x=>x.points>=50},
   {id:"gold",  e:"👑", t:"الصقر الذهبي", d:"وصل للمستوى الذهبي", f:x=>x.lvl>=3},
@@ -5042,7 +5087,7 @@ function drawParent(changed, prev){ drawPAnn();
   const seen=(()=>{ try{ return JSON.parse(lsGet("saqr.pseen"))||{} }catch(e){ return {} } })();
   const kids=PCODES.map(c=>[c,PKIDS[c]]);
   $("#pGrid").innerHTML = kids.map(([c,k])=>{ if(!k) return `<div class="pkid"><div class="grow"><b>…</b><small dir="ltr">${esc(c)}</small></div></div>`;
-    const L=levelOf(k.points), st=k.today, w=k.week||{pos:0,neg:0};
+    setTeen(k.stage && k.stage!=="p"); const L=levelOf(k.points), st=k.today, w=k.week||{pos:0,neg:0};
     return `<button class="pkid" data-c="${esc(c)}">${pUnread(c)?`<span class="newnote">💬 رسالة من المعلم</span>`:k.note&&k.noteAt>(seen[c]||0)?`<span class="newnote">📝 رسالة جديدة</span>`:""}
       <span class="av">${avatar({points:k.points,look:k.look||{body:BODY[0],acc:"none"}})}</span>
       <div class="grow"><b>${esc(k.name)}</b><small>${esc(k.className)}${k.teacher?" · أ. "+esc(k.teacher):""}</small>
@@ -5202,16 +5247,17 @@ const UNLOCK={none:0,cap:0,glasses:0,bow:5,headband:5,flower:5,bowtie:8,star:10,
 const BODY_NEED=b=>{ const x=BODY_PLUS.find(p=>p[0]===b); return x?x[1]:0; };
 const ALL_BODIES=()=>BODY.concat(BODY_PLUS.map(p=>p[0]));
 // everything that opens with points, in order — for "next unlock" and progress
-const UNLOCKS=()=>[...ACCS.filter(a=>UNLOCK[a]>0).map(a=>({k:"acc",id:a,n:ACC_NAMES[a],c:UNLOCK[a]})),...BODY_PLUS.map(([b,c,n])=>({k:"body",id:b,n:"لون "+n,c}))].sort((x,y)=>x.c-y.c);
+const UNLOCKS=()=>[...(TEEN?[]:ACCS.filter(a=>UNLOCK[a]>0).map(a=>({k:"acc",id:a,n:ACC_NAMES[a],c:UNLOCK[a]}))),...BODY_PLUS.map(([b,c,n])=>({k:"body",id:b,n:"لون "+n,c}))].sort((x,y)=>x.c-y.c);
 // wardrobe: colors + accessories by category; lock=false for the teacher
 function wardrobeHTML(look,pts,lock,cat,lv){ const L=x=>lock&&pts<x;
-  const tabs=[["color","🎨 الألوان"],["head","🎩 على الراس"],["face","😎 على الوش"],["more","🎀 إضافات"]];
+  if(TEEN) cat="color";
+  const tabs=TEEN?[["color","🎨 لون الشعار"]]:[["color","🎨 الألوان"],["head","🎩 على الراس"],["face","😎 على الوش"],["more","🎀 إضافات"]];
   const items=cat==="color"?ALL_BODIES().map(b=>{ const need=BODY_NEED(b), lk=L(need), nm=(BODY_PLUS.find(p=>p[0]===b)||[])[2]||"";
       return `<button class="sw ${b===look.body?"on":""} ${lk?"lock":""} ${b[0]==="*"?"skin":""}" style="background:${bodyBg(b)}" data-c="${b}" ${lk?`data-need="🔒 ${need}"`:""} title="${nm}"></button>`; }).join("")
     :["none",...ACC_CAT[cat]].map(a=>{ const lk=L(UNLOCK[a]);
       return `<button class="acc ${a===look.acc?"on":""} ${lk?"lock":""}" data-a="${a}" ${lk?`data-need="🔒 ${UNLOCK[a]}"`:""}>${falconSVG({level:1,body:look.body,acc:a})}<small>${ACC_NAMES[a]}</small></button>`; }).join("");
   const U=UNLOCKS(), got=U.filter(u=>pts>=u.c).length, nx=U.find(u=>pts<u.c);
-  return `<div class="wrdhero"><div class="av">${falconSVG({level:lv,body:look.body,acc:look.acc,mood:"happy"})}</div>
+  return `<div class="wrdhero"><div class="av">${falconSVG({level:lv,idx:levelOf(pts).idx,body:look.body,acc:look.acc,mood:"happy"})}</div>
       ${lock?`<div class="wrdprog"><b>فتحت ${got} من ${U.length}</b><div class="pkprog"><i style="width:${100*got/U.length}%"></i></div>${nx?`<small>🎁 الجاي: «${nx.n}» — باقي ${nx.c-pts} نقطة</small>`:`<small>🏆 فتحت كل حاجة!</small>`}</div>`:""}</div>
     <div class="tabs wrdtabs">${tabs.map(([k,t])=>`<button class="tab ${cat===k?"p on":""}" data-wc="${k}">${t}</button>`).join("")}</div>
     <div class="${cat==="color"?"swatches wsw":"accs waccs"}">${items}</div>`; }
@@ -5231,6 +5277,7 @@ function startKid(code){
   }).catch(()=>showLogin("تعذّر تحميل الخدمة. تأكد من الإنترنت."));
 }
 function drawKid(prev){
+  setTeen(KID && KID.stage && KID.stage!=="p");
   const k=KID, s={points:k.points, look:k.look||{body:BODY[0],acc:"none"}}, L=levelOf(k.points);
   $("#kLogo").innerHTML=falconSVG({level:1,body:"#9a6235"});
   $("#kFal").innerHTML=avatar(s, prev&&k.points>prev.points?"happy":"idle");
@@ -5255,7 +5302,7 @@ function drawKid(prev){
   const w=k.week||{pos:0,neg:0}; $("#kWeek").innerHTML=`<span style="background:#22b573">⭐ +${w.pos} نقطة</span><span style="background:#ff5d5d">✋ −${w.neg}</span>`;
   const an=k.anns||[]; $("#kAnnCard").hidden=!an.length; $("#kAnn").innerHTML=an.map(a=>`<div class="ann"><p>${esc(a.t)}</p><small>${(()=>{ try{ return new Date(a.at).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"short"}) }catch(e){ return "" } })()}</small></div>`).join("");
   $("#kNoteCard").hidden=!k.note; $("#kNote").textContent=k.note||""; try{ $("#kNoteAt").textContent=k.noteAt?new Date(k.noteAt).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"}):""; }catch(e){}
-  $("#kStyle").hidden=!!PVIEW; $("#kAttH").textContent=PVIEW?"📋 الحضور الشهر ده":"📋 حضورك الشهر ده";
+  $("#kStyle").hidden=!!PVIEW; $("#kStyle").textContent=TEEN?"🎨 غيّر لون شعارك":"🎨 غيّر شكل صقرك"; $("#kAttH").textContent=PVIEW?"📋 الحضور الشهر ده":"📋 حضورك الشهر ده";
   $("#kOut").textContent=PVIEW?"↩ أبنائي":"خروج";
   const f=$("#kFal .fal"); if(f) f.classList.add("flap");
   if(prev){
@@ -5270,7 +5317,7 @@ function drawKid(prev){
 }
 function kidStyle(){
   let look={...(KID.look||{body:BODY[0],acc:"none"})}, cat="head"; const pts=KID.points;
-  const draw=()=>{ openSheet(`<h2>🎨 خزانة صقرك</h2><p class="hint">كل ما تجمع نقاط بتفتح ألوان وإكسسوارات جديدة — ومن غير ما تقلّ نقاطك 🦅</p>${wardrobeHTML(look,pts,true,cat,levelOf(pts).lv)}
+  const draw=()=>{ openSheet(`<h2>🎨 ${TEEN?"شعارك":"خزانة صقرك"}</h2><p class="hint">${TEEN?"كل ما تجمع نقاط بتفتح ألوان جديدة لشعارك — ومن غير ما تقلّ نقاطك.":"كل ما تجمع نقاط بتفتح ألوان وإكسسوارات جديدة — ومن غير ما تقلّ نقاطك 🦅"}</p>${wardrobeHTML(look,pts,true,cat,levelOf(pts).lv)}
     <div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri big" id="ksSave">حفظ ✔</button></div>`);
     sheetStill(); const f=$(".wrdhero .fal"); if(f) f.classList.add("flap");
     document.querySelectorAll("[data-wc]").forEach(b=>b.onclick=()=>{ cat=b.dataset.wc; SFX.tick(); draw(); });
