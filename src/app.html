@@ -301,6 +301,12 @@ main{padding-bottom:130px}
 .tbtns button{padding:14px 6px;border-radius:16px;color:#fff;font-weight:800;font-size:1rem}
 .seg2{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 /* ---- متوسط/ثانوي: شعار بدل الشخصية، وحركات أهدى ---- */
+.tis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:6px 0}
+.ti{position:relative;border:2px solid #e3e8f3;background:#fff;border-radius:14px;padding:9px 16px;font:inherit;font-weight:800;color:var(--ink,#1f2a44);cursor:pointer}
+.ti.on{border-color:#7b5cd6;background:#f1ecff;color:#5b3fc0}
+.ti.lock{opacity:.55;padding-bottom:22px}.ti.lock::after{content:attr(data-need);position:absolute;bottom:3px;left:0;right:0;font-size:.72rem;color:#6b7590}
+.lv .ttl{color:#7b5cd6}
+.kttl{display:block;font-size:.5em;color:#7b5cd6;margin-top:2px}
 body.teen .fal.emb{animation:none!important}
 body.teen .fal.emb *{animation:none!important}
 .fal.emb.happy .emglow{animation:emglow 1.2s ease-in-out infinite alternate!important}
@@ -1319,6 +1325,25 @@ function guessStage(name){ const n=String(name||"");
   return "p"; }
 const stageOf = c => (c && (c.stage || guessStage(c.name))) || "p";
 function setTeen(on){ on=!!on; if(on===TEEN && document.body.classList.contains("teen")===on) return; TEEN=on; document.body.classList.toggle("teen",on); }
+/* ---- إطارات وألقاب للكبار: بتتخزن في look.acc كـ "F<إطار>~<رقم اللقب>" (الإكسسوارات مش مستخدمة في الشعار) ---- */
+const FRAMES = [["none",0,"بدون"],["sil",15,"فضي"],["eme",30,"زمردي"],["fla",50,"لهب"],["roy",75,"ملكي"],["dia",100,"ماسي"]];
+const TITLES = [["",0],["المبادر",10],["المثابر",20],["المتميّز",35],["المُلهِم",50],["القائد",70],["النخبة",95],["الأسطورة",130]];
+const FR_NEED = k => (FRAMES.find(f=>f[0]===k)||[0,0])[1], TI_NEED = i => (TITLES[i]||[0,0])[1];
+function teenParts(acc){ const m=/^F([a-z]*)~(\d+)$/.exec(acc||""); return m?{fr:FRAMES.some(f=>f[0]===m[1])?m[1]:"none",ti:Math.min(TITLES.length-1,+m[2])}:{fr:"none",ti:0}; }
+const teenAcc = (fr,ti) => "F"+(fr==="none"?"":fr)+"~"+(ti|0);
+const titleOf = look => TITLES[teenParts(look&&look.acc).ti][0];
+function frameSVG(fr,id){
+  const H="M60 4 L106 30 V90 L60 116 L14 90 V30 Z", V=[[60,4],[106,30],[106,90],[60,116],[14,90],[14,30]];
+  switch(fr){
+    case "sil": return `<linearGradient id="${id}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9c3d3"/><stop offset="1" stop-color="#7d8798"/></linearGradient><path d="${H}" fill="none" stroke="url(#${id}f)" stroke-width="5" stroke-linejoin="round"/>`;
+    case "eme": return `<path d="${H}" fill="none" stroke="#1f9d63" stroke-width="5" stroke-linejoin="round"/><path d="M60 0 L110 28 V92 L60 120 L10 92 V28 Z" fill="none" stroke="#7fe3b0" stroke-width="1.6" stroke-linejoin="round"/>`;
+    case "fla": return `<linearGradient id="${id}f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e8381b"/><stop offset=".6" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ffd23f"/></linearGradient><path d="${H}" fill="none" stroke="url(#${id}f)" stroke-width="5.5" stroke-linejoin="round"/>
+      <g fill="url(#${id}f)"><path d="M60 -3 C56 3 57 6 60 8 C63 6 64 3 60 -3Z"/><path d="M14 24 C11 30 12 33 15 34 C17 31 17 28 14 24Z"/><path d="M106 24 C103 28 103 31 105 34 C108 33 109 30 106 24Z"/></g>`;
+    case "roy": return `<path d="${H}" fill="none" stroke="#5b2fb8" stroke-width="6" stroke-linejoin="round"/><path d="${H}" fill="none" stroke="#f5c542" stroke-width="1.6" stroke-linejoin="round"/>
+      ${V.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#f5c542" stroke="#8a5a00" stroke-width="1"/>`).join("")}`;
+    case "dia": return `<linearGradient id="${id}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9fdff"/><stop offset=".45" stop-color="#5fd6f5"/><stop offset=".7" stop-color="#b9f3ff"/><stop offset="1" stop-color="#2a9fd6"/></linearGradient><path d="${H}" fill="none" stroke="url(#${id}f)" stroke-width="5.5" stroke-linejoin="round"/>
+      <g fill="#fff">${[[60,4],[106,30],[14,90]].map(([x,y])=>`<path d="M${x} ${y-6} l1.8 4.2 l4.2 1.8 l-4.2 1.8 l-1.8 4.2 l-1.8 -4.2 l-4.2 -1.8 l4.2 -1.8z"/>`).join("")}</g>`;
+  } return ""; }
 function emblemSVG(opt){
   const idx = opt.idx ?? (opt.level===2?3:opt.level===1?1:0), gold = idx>=3, mood=opt.mood||"idle", id="e"+(++gradN);
   let body = opt.body || BODY[0], skin=null; if(body[0]==="*"){ skin=SKINS[body.slice(1)]||null; body = skin?skin.base:BODY[0]; }
@@ -1326,7 +1351,8 @@ function emblemSVG(opt){
   const fill = skin ? skin.def(id+"b") : `<linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l}"/><stop offset="1" stop-color="${d}"/></linearGradient>`;
   const chev = gold ? "" : [0,1,2].slice(0,idx+1).map(i=>`<path d="M51 ${99-i*5} L60 ${94-i*5} L69 ${99-i*5}" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`).join("");
   const star = gold ? `<path d="M60 89 l2.6 5.3 l5.8 .8 l-4.2 4.1 l1 5.8 l-5.2 -2.7 l-5.2 2.7 l1 -5.8 l-4.2 -4.1 l5.8 -.8z" fill="#fff6c9" stroke="#a86f00" stroke-width="1"/>` : "";
-  const ring = gold ? `<path d="M60 6 L104 31 V89 L60 114 L16 89 V31 Z" fill="none" stroke="url(#${id}g)" stroke-width="5" stroke-linejoin="round"/>` : "";
+  const fr = teenParts(opt.acc).fr;
+  const ring = fr!=="none" ? frameSVG(fr,id) : gold ? `<path d="M60 6 L104 31 V89 L60 114 L16 89 V31 Z" fill="none" stroke="url(#${id}g)" stroke-width="5" stroke-linejoin="round"/>` : "";
   const moodRing = mood==="happy" ? `<path d="M60 4 L106 30 V90 L60 116 L14 90 V30 Z" fill="none" stroke="#ffd84d" stroke-width="3" opacity=".9" class="emglow"/>`
     : mood==="alarm"||mood==="sad" ? `<path d="M60 4 L106 30 V90 L60 116 L14 90 V30 Z" fill="none" stroke="#ef5b5b" stroke-width="3" opacity=".75"/>` : "";
   return `<svg class="fal emb ${mood}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="صقر">
@@ -1408,7 +1434,7 @@ function falconSVG(opt = {}){
     <path d="M51 66 Q60 60 69 66 Q68 75 60 83 Q55 76 51 66Z" fill="#ffcf3a" stroke="#e0a400" stroke-width="1.5"/>
     <path d="M60 83 Q63 79 64 74 Q60 78 57 77Z" fill="#3a3a3a"/>
     ${mouth}
-    ${accSVG(acc, body)}
+    ${acc[0]==="F"?"":accSVG(acc, body)}
     ${crown}
   </g></g></svg>`;
 }
@@ -1617,7 +1643,7 @@ function cardHTML(s){
     <span class="pts ${p<0?"neg":p===0?"zero":""}">${p}</span>${weekTop(cls())===s.id?`<span class="wkc" title="صقر الأسبوع">🏆</span>`:""}${s.code&&KIDMETA[s.code]&&KIDMETA[s.code].req?`<span class="reqb">🎁 طلب</span>`:""}${st&&st!=="p"&&st!=="rp"?`<span class="attb" style="background:${ATT[st].c}">${emo(ATT[st].e)} ${ATT[st].t}</span>`:""}
     <div class="avw"><svg class="ring2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle class="pr" cx="50" cy="50" r="46" pathLength="100" stroke-dasharray="${(L.prog*100).toFixed(1)} 100" style="stroke:${L.lv===2?"#f5b301":"url(#rg)"}"/></svg><div class="av">${avatar(s)}</div></div>
     <div class="nm">${esc(s.name)}</div>
-    <div class="lv">${L.name}${L.next?` · باقي ${L.next.min-p}`:" 👑"}</div></div>`;
+    <div class="lv">${TEEN&&titleOf(s.look)?`<b class="ttl">${titleOf(s.look)}</b> · `:""}${L.name}${L.next?` · باقي ${L.next.min-p}`:" 👑"}</div></div>`;
 }
 function render(){
   const c=cls(); setTeen(stageOf(c)!=="p");
@@ -1730,12 +1756,14 @@ function openStudent(id){
 function openEdit(id){
   const s=stu(id); let look={...s.look}, name=s.name, ecat="head";
   const draw=()=>{ openSheet(`<h2>🎨 صقر ${esc(name)}</h2>
-    <div class="who"><div class="av" style="width:120px;height:120px">${falconSVG({level:levelOf(s.points).lv,body:look.body,acc:look.acc,mood:"happy"})}</div>
+    <div class="who"><div class="av" style="width:120px;height:120px">${falconSVG({level:levelOf(s.points).lv,idx:levelOf(s.points).idx,body:look.body,acc:look.acc,mood:"happy"})}</div>
     <div style="flex:1;display:flex;flex-direction:column;gap:6px"><input class="field" id="eName" value="${esc(name)}" maxlength="40">
       <div class="row" style="gap:6px"><input class="field" id="ePh" inputmode="tel" placeholder="📱 جوال ولي الأمر 05XXXXXXXX" value="${s.phone?"0"+s.phone.slice(3):""}" style="flex:1" dir="ltr"><button class="btn" id="eWa" title="رسالة واتساب">📲</button></div></div></div>
+    ${TEEN?(()=>{ if(!["color","frame","title"].includes(ecat)) ecat="color"; return `<div class="tabs wrdtabs">${[["color","🎨 اللون"],["frame","🔷 الإطار"],["title","🏷️ اللقب"]].map(([k,t])=>`<button class="tab ${ecat===k?"p on":""}" data-wc="${k}">${t}</button>`).join("")}</div>`
+      +(ecat==="color"?`<div class="swatches wsw">${ALL_BODIES().map(c=>`<button class="sw ${c===look.body?"on":""} ${c[0]==="*"?"skin":""}" style="background:${bodyBg(c)}" data-c="${c}"></button>`).join("")}</div>`:`<div class="${ecat==="title"?"tis":"accs waccs"}">${teenItems(look,ecat,()=>false)}</div>`); })():`
     <div class="tabs wrdtabs">${[["color","🎨 الألوان"],["head","🎩 على الراس"],["face","😎 على الوش"],["more","🎀 إضافات"]].map(([k,t])=>`<button class="tab ${ecat===k?"p on":""}" data-wc="${k}">${t}</button>`).join("")}</div>
     ${ecat==="color"?`<div class="swatches wsw">${ALL_BODIES().map(c=>`<button class="sw ${c===look.body?"on":""} ${c[0]==="*"?"skin":""}" style="background:${bodyBg(c)}" data-c="${c}"></button>`).join("")}</div>`
-      :`<div class="accs waccs">${["none",...ACC_CAT[ecat]].map(a=>`<button class="acc ${a===look.acc?"on":""}" data-a="${a}" title="${ACC_NAMES[a]}">${falconSVG({level:1,body:look.body,acc:a})}<small>${ACC_NAMES[a]}</small></button>`).join("")}</div>`}
+      :`<div class="accs waccs">${["none",...ACC_CAT[ecat]].map(a=>`<button class="acc ${a===look.acc?"on":""}" data-a="${a}" title="${ACC_NAMES[a]}">${falconSVG({level:1,body:look.body,acc:a})}<small>${ACC_NAMES[a]}</small></button>`).join("")}</div>`}`}
     ${MODE==="cloud"?`<b style="display:block;margin-top:12px">📝 رسالة لولي الأمر</b><textarea class="field" id="eNote" style="min-height:70px" placeholder="مثلاً: عبدالله شارك بتميّز النهارده 👏" maxlength="500">${esc(s.note||"")}</textarea>`:""}
     ${MODE==="cloud"&&s.code?`<div class="li" style="margin-top:10px"><div class="grow"><b>🎒 كود دخول الطالب</b><small>يدخل بيه من «أنا طالب»</small></div><b dir="ltr" style="font-size:1.3rem;letter-spacing:2px">${s.code}</b><button class="btn" id="eCopy">نسخ الرابط</button></div>`:""}
     <div class="row" style="margin-top:12px"><button class="btn pri" id="eSave">حفظ</button><button class="btn" id="eReset">تصفير النقاط</button><span class="spacer"></span><button class="btn red" id="eDel">حذف الطالب</button></div>`);
@@ -1745,7 +1773,7 @@ function openEdit(id){
     $("#eWa").onclick=()=>{ if(!keepPh()) return; save(); openWa("week",null,s.id); };
     if($("#eCopy")) $("#eCopy").onclick=()=>copyText(kidMsg(s),"📋 اتنسخ — ابعته لولي الأمر");
     document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{look.body=b.dataset.c; draw()});
-    document.querySelectorAll(".acc").forEach(b=>b.onclick=()=>{look.acc=b.dataset.a; draw()});
+    document.querySelectorAll(".acc[data-a]").forEach(b=>b.onclick=()=>{look.acc=b.dataset.a; draw()}); bindTeen(look,draw);
     document.querySelectorAll("[data-wc]").forEach(b=>b.onclick=()=>{ ecat=b.dataset.wc; draw(); });
     $("#eSave").onclick=()=>{ if(!keepPh()) return; const nt=$("#eNote")?$("#eNote").value.trim():null; if(nt!==null && nt!==(s.note||"")){ s.note=nt; s.noteAt=Date.now(); } if(look.body!==s.look.body||look.acc!==s.look.acc) s.lookAt=Date.now(); s.look=look; s.name=(name.trim()||s.name); save(); closeSheet(); render(); };
     $("#eReset").onclick=()=>ask("تصفير نقاط "+s.name+"؟",()=>{ s.points=0; s.pos=0; s.neg=0; save(); closeSheet(); render(); });
@@ -5247,20 +5275,27 @@ const UNLOCK={none:0,cap:0,glasses:0,bow:5,headband:5,flower:5,bowtie:8,star:10,
 const BODY_NEED=b=>{ const x=BODY_PLUS.find(p=>p[0]===b); return x?x[1]:0; };
 const ALL_BODIES=()=>BODY.concat(BODY_PLUS.map(p=>p[0]));
 // everything that opens with points, in order — for "next unlock" and progress
-const UNLOCKS=()=>[...(TEEN?[]:ACCS.filter(a=>UNLOCK[a]>0).map(a=>({k:"acc",id:a,n:ACC_NAMES[a],c:UNLOCK[a]}))),...BODY_PLUS.map(([b,c,n])=>({k:"body",id:b,n:"لون "+n,c}))].sort((x,y)=>x.c-y.c);
+const UNLOCKS=()=>[...(TEEN?[...FRAMES.filter(f=>f[1]>0).map(([k,c,n])=>({k:"fr",id:k,n:"إطار "+n,c})),...TITLES.filter(t=>t[1]>0).map(([n,c],i)=>({k:"ti",id:i,n:"لقب "+n,c}))]:ACCS.filter(a=>UNLOCK[a]>0).map(a=>({k:"acc",id:a,n:ACC_NAMES[a],c:UNLOCK[a]}))),...BODY_PLUS.map(([b,c,n])=>({k:"body",id:b,n:"لون "+n,c}))].sort((x,y)=>x.c-y.c);
 // wardrobe: colors + accessories by category; lock=false for the teacher
 function wardrobeHTML(look,pts,lock,cat,lv){ const L=x=>lock&&pts<x;
-  if(TEEN) cat="color";
-  const tabs=TEEN?[["color","🎨 لون الشعار"]]:[["color","🎨 الألوان"],["head","🎩 على الراس"],["face","😎 على الوش"],["more","🎀 إضافات"]];
+  if(TEEN && !["color","frame","title"].includes(cat)) cat="color";
+  const tabs=TEEN?[["color","🎨 اللون"],["frame","🔷 الإطار"],["title","🏷️ اللقب"]]:[["color","🎨 الألوان"],["head","🎩 على الراس"],["face","😎 على الوش"],["more","🎀 إضافات"]];
   const items=cat==="color"?ALL_BODIES().map(b=>{ const need=BODY_NEED(b), lk=L(need), nm=(BODY_PLUS.find(p=>p[0]===b)||[])[2]||"";
       return `<button class="sw ${b===look.body?"on":""} ${lk?"lock":""} ${b[0]==="*"?"skin":""}" style="background:${bodyBg(b)}" data-c="${b}" ${lk?`data-need="🔒 ${need}"`:""} title="${nm}"></button>`; }).join("")
+    :TEEN?teenItems(look,cat,L)
     :["none",...ACC_CAT[cat]].map(a=>{ const lk=L(UNLOCK[a]);
       return `<button class="acc ${a===look.acc?"on":""} ${lk?"lock":""}" data-a="${a}" ${lk?`data-need="🔒 ${UNLOCK[a]}"`:""}>${falconSVG({level:1,body:look.body,acc:a})}<small>${ACC_NAMES[a]}</small></button>`; }).join("");
   const U=UNLOCKS(), got=U.filter(u=>pts>=u.c).length, nx=U.find(u=>pts<u.c);
   return `<div class="wrdhero"><div class="av">${falconSVG({level:lv,idx:levelOf(pts).idx,body:look.body,acc:look.acc,mood:"happy"})}</div>
       ${lock?`<div class="wrdprog"><b>فتحت ${got} من ${U.length}</b><div class="pkprog"><i style="width:${100*got/U.length}%"></i></div>${nx?`<small>🎁 الجاي: «${nx.n}» — باقي ${nx.c-pts} نقطة</small>`:`<small>🏆 فتحت كل حاجة!</small>`}</div>`:""}</div>
     <div class="tabs wrdtabs">${tabs.map(([k,t])=>`<button class="tab ${cat===k?"p on":""}" data-wc="${k}">${t}</button>`).join("")}</div>
-    <div class="${cat==="color"?"swatches wsw":"accs waccs"}">${items}</div>`; }
+    <div class="${cat==="color"?"swatches wsw":cat==="title"?"tis":"accs waccs"}">${items}</div>`; }
+function teenItems(look,cat,L){ const P=teenParts(look.acc);
+  if(cat==="frame") return FRAMES.map(([k,need,n])=>{ const lk=L(need); return `<button class="acc ${P.fr===k?"on":""} ${lk?"lock":""}" data-fr="${k}" ${lk?`data-need="🔒 ${need}"`:""}>${emblemSVG({idx:1,body:look.body,acc:teenAcc(k,0)})}<small>${n}</small></button>`; }).join("");
+  return TITLES.map(([t,need],i)=>{ const lk=L(need); return `<button class="ti ${P.ti===i?"on":""} ${lk?"lock":""}" data-ti="${i}" ${lk?`data-need="🔒 ${need}"`:""}>${t?"«"+t+"»":"بدون لقب"}</button>`; }).join(""); }
+function bindTeen(look,draw,lockMsg){
+  document.querySelectorAll("[data-fr]").forEach(b=>b.onclick=()=>{ if(b.classList.contains("lock")){ SFX.neg(); return lockMsg&&lockMsg(FR_NEED(b.dataset.fr),"إطار «"+FRAMES.find(f=>f[0]===b.dataset.fr)[2]+"»"); } const P=teenParts(look.acc); look.acc=teenAcc(b.dataset.fr,P.ti); SFX.pick(); draw(); });
+  document.querySelectorAll("[data-ti]").forEach(b=>b.onclick=()=>{ if(b.classList.contains("lock")){ SFX.neg(); return lockMsg&&lockMsg(TI_NEED(+b.dataset.ti),"لقب «"+TITLES[+b.dataset.ti][0]+"»"); } const P=teenParts(look.acc); look.acc=teenAcc(P.fr,+b.dataset.ti); SFX.pick(); draw(); }); }
 
 let KID=null, KCODE=null;
 function startKid(code){
@@ -5281,7 +5316,7 @@ function drawKid(prev){
   const k=KID, s={points:k.points, look:k.look||{body:BODY[0],acc:"none"}}, L=levelOf(k.points);
   $("#kLogo").innerHTML=falconSVG({level:1,body:"#9a6235"});
   $("#kFal").innerHTML=avatar(s, prev&&k.points>prev.points?"happy":"idle");
-  $("#kName").textContent=k.name; $("#kCls").textContent=k.className+(k.teacher?" · أ. "+k.teacher:"");
+  $("#kName").innerHTML=esc(k.name)+(TEEN&&titleOf(k.look)?`<span class="kttl">«${titleOf(k.look)}»</span>`:""); $("#kCls").textContent=k.className+(k.teacher?" · أ. "+k.teacher:"");
   $("#kPts").textContent=k.points; $("#kLv").textContent=L.name+(L.lv===2?" 👑":"");
   $("#kBar").style.width=(L.prog*100)+"%"; $("#kNext").textContent=L.next?`باقي ${L.next.min-k.points} نقطة وتبقى «${L.next.name}»`:"وصلت لأعلى مستوى! 🏆";
   $("#kPath").innerHTML=LEVELS.map((l,i)=>`<div class="kstep ${i>L.idx?"lock":""} ${i===L.idx?"now":""}"><span class="av">${falconSVG({level:l.lv,body:s.look.body,acc:i<=L.idx?s.look.acc:"none"})}</span>${l.name}<br><small>${l.min} نقطة</small></div>`).join("");
@@ -5302,7 +5337,7 @@ function drawKid(prev){
   const w=k.week||{pos:0,neg:0}; $("#kWeek").innerHTML=`<span style="background:#22b573">⭐ +${w.pos} نقطة</span><span style="background:#ff5d5d">✋ −${w.neg}</span>`;
   const an=k.anns||[]; $("#kAnnCard").hidden=!an.length; $("#kAnn").innerHTML=an.map(a=>`<div class="ann"><p>${esc(a.t)}</p><small>${(()=>{ try{ return new Date(a.at).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"short"}) }catch(e){ return "" } })()}</small></div>`).join("");
   $("#kNoteCard").hidden=!k.note; $("#kNote").textContent=k.note||""; try{ $("#kNoteAt").textContent=k.noteAt?new Date(k.noteAt).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"}):""; }catch(e){}
-  $("#kStyle").hidden=!!PVIEW; $("#kStyle").textContent=TEEN?"🎨 غيّر لون شعارك":"🎨 غيّر شكل صقرك"; $("#kAttH").textContent=PVIEW?"📋 الحضور الشهر ده":"📋 حضورك الشهر ده";
+  $("#kStyle").hidden=!!PVIEW; $("#kStyle").textContent=TEEN?"🎨 شعارك وإطارك ولقبك":"🎨 غيّر شكل صقرك"; $("#kAttH").textContent=PVIEW?"📋 الحضور الشهر ده":"📋 حضورك الشهر ده";
   $("#kOut").textContent=PVIEW?"↩ أبنائي":"خروج";
   const f=$("#kFal .fal"); if(f) f.classList.add("flap");
   if(prev){
@@ -5317,12 +5352,13 @@ function drawKid(prev){
 }
 function kidStyle(){
   let look={...(KID.look||{body:BODY[0],acc:"none"})}, cat="head"; const pts=KID.points;
-  const draw=()=>{ openSheet(`<h2>🎨 ${TEEN?"شعارك":"خزانة صقرك"}</h2><p class="hint">${TEEN?"كل ما تجمع نقاط بتفتح ألوان جديدة لشعارك — ومن غير ما تقلّ نقاطك.":"كل ما تجمع نقاط بتفتح ألوان وإكسسوارات جديدة — ومن غير ما تقلّ نقاطك 🦅"}</p>${wardrobeHTML(look,pts,true,cat,levelOf(pts).lv)}
+  const draw=()=>{ openSheet(`<h2>🎨 ${TEEN?"شعارك":"خزانة صقرك"}</h2><p class="hint">${TEEN?"كل ما تجمع نقاط بتفتح ألوان وإطارات وألقاب جديدة — ومن غير ما تقلّ نقاطك.":"كل ما تجمع نقاط بتفتح ألوان وإكسسوارات جديدة — ومن غير ما تقلّ نقاطك 🦅"}</p>${wardrobeHTML(look,pts,true,cat,levelOf(pts).lv)}
     <div class="row" style="justify-content:center;margin-top:10px"><button class="btn pri big" id="ksSave">حفظ ✔</button></div>`);
     sheetStill(); const f=$(".wrdhero .fal"); if(f) f.classList.add("flap");
     document.querySelectorAll("[data-wc]").forEach(b=>b.onclick=()=>{ cat=b.dataset.wc; SFX.tick(); draw(); });
     document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{ if(b.classList.contains("lock")){ SFX.neg(); toast(`محتاج ${BODY_NEED(b.dataset.c)} نقطة عشان تفتح اللون ده 💪`); return; } look.body=b.dataset.c; SFX.pick(); draw(); });
-    document.querySelectorAll(".acc").forEach(b=>b.onclick=()=>{ if(b.classList.contains("lock")){ SFX.neg(); toast(`محتاج ${UNLOCK[b.dataset.a]} نقطة عشان تفتح «${ACC_NAMES[b.dataset.a]}» 💪`); return; } look.acc=b.dataset.a; SFX.pick(); draw(); });
+    document.querySelectorAll(".acc[data-a]").forEach(b=>b.onclick=()=>{ if(b.classList.contains("lock")){ SFX.neg(); toast(`محتاج ${UNLOCK[b.dataset.a]} نقطة عشان تفتح «${ACC_NAMES[b.dataset.a]}» 💪`); return; } look.acc=b.dataset.a; SFX.pick(); draw(); });
+    bindTeen(look,draw,(need,n)=>toast(`محتاج ${need} نقطة عشان تفتح ${n} 💪`));
     $("#ksSave").onclick=async()=>{ try{ await Cloud.setKidLook(KCODE,look); SFX.pos(); closeSheet(); toast("✨ صقرك اتغيّر!"); }catch(e){ toast("تعذّر الحفظ — جرّب تاني"); } };
   };
   draw();

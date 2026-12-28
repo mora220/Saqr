@@ -14,3 +14,16 @@ k=r.page("kid"); k.set_viewport_size({"width":400,"height":860}); k.click("#kidB
 print("kid emblem:", k.evaluate("()=>!!document.querySelector('#kFal .fal.emb')"), k.inner_text("#kStyle"))
 k.click("#kStyle"); k.wait_for_timeout(600); r.shot(k,"teen_wardrobe"); print("tabs:", k.evaluate("()=>[...document.querySelectorAll('[data-wc]')].map(b=>b.textContent)"))
 r.close()
+# إطارات وألقاب
+r=Run(); t=teacher(r); add_students(t,["سلطان","فهد"])
+t.evaluate("()=>{ const c=cls(); c.stage='s'; c.students[0].points=72; c.students[1].points=8; save(); render(); }"); t.wait_for_timeout(500)
+code=codes(t)[0][1]
+k=r.page("kid"); k.set_viewport_size({"width":400,"height":860}); k.click("#kidBtn"); k.fill("#kCode", code); k.click("#kGo"); k.wait_for_selector("#kid.show",timeout=8000); k.wait_for_timeout(1500)
+k.click("#kStyle"); k.wait_for_timeout(500); k.click("[data-wc=frame]"); k.wait_for_timeout(300); r.shot(k,"teen_frames")
+print("locked frames:", k.evaluate("()=>[...document.querySelectorAll('[data-fr].lock')].map(b=>b.dataset.fr)"))
+k.click("[data-fr=roy]"); k.click("[data-wc=title]"); k.wait_for_timeout(300); r.shot(k,"teen_titles")
+k.click("[data-ti='5']"); k.wait_for_timeout(200); k.click("#ksSave"); k.wait_for_timeout(2500)
+print("kid name:", k.inner_text("#kName").replace("\n"," "))
+t.wait_for_timeout(2500); t.evaluate("()=>render()"); t.wait_for_timeout(500)
+print("teacher card:", t.evaluate("()=>document.querySelector('#grid .card .lv').textContent"), t.evaluate("()=>cls().students[0].look.acc"))
+r.shot(t,"teen_card"); r.close()
