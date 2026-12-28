@@ -163,11 +163,12 @@ textarea.field{min-height:150px;resize:vertical;line-height:1.7}
 .chip.p{background:#ddf7ea;color:#14935b}.chip.n{background:#ffe5e5;color:#d63e3e}
 
 /* ---------- login ---------- */
-#login{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 30%,#3a5aa8,#1b2a4a 70%);color:#fff;display:none;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+#login{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 30%,#3a5aa8,#1b2a4a 70%);color:#fff;display:none;align-items:safe center;justify-content:center;padding:24px;overflow:hidden auto}
 #login.show{display:flex}
 .lclouds{position:absolute;inset:0;width:100%;height:100%}
 .lbox{position:relative;text-align:center;width:min(420px,100%)}
-#loginFal{width:200px;height:200px;margin:0 auto}
+#loginFal{width:clamp(96px,calc(100vh - 620px),200px);aspect-ratio:1;margin:0 auto}
+@media(max-height:820px){#login{padding-block:14px}#login h1{font-size:2.5rem!important}#login .tag{font-size:.98rem!important;margin:2px 0 12px!important}#login .gbtn{padding:12px}#login .obtn,#login .kbtn{padding:11px}#login .lguest{margin-top:4px;padding:6px}}
 #login h1{font-size:3.6rem;margin:0;line-height:1.1;font-weight:800}
 #login .tag{opacity:.85;font-size:1.1rem;margin:6px 0 24px;line-height:1.6}
 .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f2a44;font-weight:800;font-size:1.1rem;padding:15px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -855,6 +856,25 @@ body.board .wscene{min-height:72vh}
 @media(min-width:900px){#ov .sheet{padding:24px 24px 36px}#ov .sheet h2{font-size:1.75rem}}
 #ov{transition:none}#ov .sheet{will-change:transform,opacity}
 body.board #ov .sheet{padding:24px 4vw 30px}
+.shbar .bk{font-size:1.25rem}
+#ov .sheet>.x,#ov .shbar .x{color:#4a5674}
+/* عنوان الشاشة ثابت فوق وزراير القفل والرجوع جنبه، فمبتغطيش المحتوى */
+body:not(.board) #ov .shbar+h2,body:not(.board) #ov .shbar+div>h2:first-child{position:sticky;top:-16px;z-index:4;background:#fff;margin:-16px 0 6px;padding:16px 0 10px;padding-left:var(--shw,56px);min-height:64px;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}
+body:not(.board) #ov .sheet>.shbar{top:0}
+@media(min-width:900px){body:not(.board) #ov .shbar+h2,body:not(.board) #ov .shbar+div>h2:first-child{top:-24px;margin-top:-24px;padding-top:24px}}
+/* الكمبيوتر: المحتوى بعرض مقروء بدل ما يتمط على الشاشة كلها */
+@media(min-width:1000px){body:not(.board) #ov .sheet:not(.wide){padding-inline:max(24px,calc(50vw - 450px))}body:not(.board) #ov .sheet.wide{padding-inline:max(24px,calc(50vw - 640px))}}
+.kh2{font-size:1rem;margin:18px 4px 8px;color:var(--ink)}.kh2:first-of-type{margin-top:4px}
+.stmore{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:14px}.stmore .btn{min-height:46px}
+.elb{color:var(--muted);font-weight:700}
+.esave{position:sticky;bottom:-32px;background:#fff;padding:12px 0;margin-top:12px;border-top:1px solid #eef1f8;z-index:3}
+.hsearch{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:4px 14px;margin:0 0 12px;max-width:420px;box-shadow:0 2px 8px rgba(27,42,74,.06);color:var(--muted)}.hsearch[hidden]{display:none}
+.hsearch input{flex:1;border:0;outline:0;background:none;font:inherit;font-weight:700;padding:9px 0;color:var(--ink);min-width:0}.hsearch .ico{width:20px;height:20px}.hsearch:focus-within{box-shadow:0 0 0 3px #7b5cd655}
+#grid .card[hidden]{display:none}
+.first{list-style:none;counter-reset:f;padding:0;margin:14px auto;max-width:420px;text-align:right;display:grid;gap:8px}.first li{counter-increment:f;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;background:#fff;border-radius:16px;padding:10px 14px;position:relative;padding-inline-start:52px}
+.first li::before{content:counter(f);position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:10px;background:#ffc93c;color:#1f2a44;display:grid;place-items:center;font-weight:800}.first b{color:var(--ink);line-height:1.4}.first span{grid-row:2;color:var(--muted);font-weight:600;font-size:.92rem;line-height:1.5}.first .btn{grid-row:1/3;grid-column:2}
+.empty.start{padding-top:10px}.empty.start .av{width:110px;height:110px;margin:0 auto}.empty.start h2{margin:4px 0}
+#sheet a:not([class]){color:#2b4cb0;font-weight:700}
 
 /* ---------- no accidental zoom (double tap / pinch) unless enabled in settings ---------- */
 html:not(.zoomok),html:not(.zoomok) body{touch-action:pan-x pan-y}
@@ -1204,7 +1224,7 @@ body.board .klqt,body.board .rlq .qtext{font-size:2.6rem}
 
 
 
-<main><div class="grid" id="grid"></div></main>
+<main><div class="hsearch" id="hSearch" hidden><span data-ic="find"></span><input id="hq" type="search" placeholder="دوّر على طالب…" autocomplete="off" aria-label="بحث عن طالب"></div><div class="grid" id="grid"></div></main>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffc93c"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs></svg>
 
 <div class="selbar" id="selbar" hidden>
@@ -1232,7 +1252,7 @@ body.board .klqt,body.board .rlq .qtext{font-size:2.6rem}
       <p class="tlabel" style="margin-top:16px">أو</p><div class="lalt"><button class="kbtn" id="kidBtn" style="margin-top:0">🎒 أنا طالب</button><button class="kbtn" id="parBtn" style="margin-top:0;background:linear-gradient(135deg,#7ee0b0,#22b573)">👨‍👩‍👦 أنا ولي أمر</button></div>
       <div class="lalt"><button class="obtn" id="admBtn">🏫 أنا مدير المدرسة</button></div>
       <button class="lguest" id="guestBtn">جرّب بدون حساب (على هذا الجهاز فقط)</button>
-      <a class="lguest" href="about.html" style="display:block;opacity:.65;font-size:.92rem;margin-top:0">تعرّف على صقر ←</a></div>
+      <a class="lguest" href="about.html" style="display:block;opacity:.65;font-size:.92rem;margin-top:0">تعرّف على صقر</a></div>
     <form id="emailForm" class="lform" hidden>
       <div class="seg"><button type="button" class="on" data-m="in">دخول</button><button type="button" data-m="up">حساب جديد</button></div>
       <input class="lin" id="eNm" placeholder="اسمك (يظهر للطلاب)" autocomplete="name" hidden>
@@ -1682,7 +1702,11 @@ function render(){
   renderClasses(); renderStats(); setTimeout(ttTick,0);
   $("#logo").innerHTML = falconSVG({level:1, body:"#9a6235", acc:"none"});
   if(!c.students.length){
-    $("#grid").innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="av">${falconSVG({level:0,body:"#e8833a",mood:"happy"})}</div><h2>العش فاضي!</h2><p>ضيف طلاب الفصل عشان يبدأوا يحلّقوا 🦅</p><button class="btn pri" onclick="openAdd()">➕ إضافة طلاب</button></div>`;
+    $("#hSearch").hidden=true; const other=S.classes.some(x=>x.students.length);
+    $("#grid").innerHTML = `<div class="empty start" style="grid-column:1/-1"><div class="av">${falconSVG({level:0,body:"#e8833a",mood:"happy"})}</div><h2>${other?"الفصل ده لسه فاضي":"أهلاً بك في صقر 👋"}</h2>
+      ${other?`<p>ضيف طلاب «${esc(c.name)}» عشان يبدأوا يحلّقوا</p>`:`<ol class="first"><li><b>سمّي فصلك</b><span>اسمه دلوقتي «${esc(c.name)}»</span><button class="btn" id="fsName">تغيير</button></li><li><b>ضيف الطلاب</b><span>اكتب الأسماء أو ارفع ملف نور</span></li><li><b>دوس على أي طالب</b><span>وادّيله أول نقطة</span></li></ol>`}
+      <div class="row" style="justify-content:center"><button class="btn pri" onclick="openAdd()">✍️ أكتب الأسماء</button><button class="btn vio" onclick="openAdd('noor')">📥 من نظام نور</button></div></div>`;
+    if($("#fsName")) $("#fsName").onclick=openClassMenu;
     return;
   }
   const whole = `<div class="card whole" data-id="__all"><span class="pts" style="background:#ffc93c;color:#1f2a44">∑</span><div class="av">${falconSVG({level:2,body:"#f2b01e",acc:"none",mood:"happy"})}</div><div class="nm">الفصل كله</div><div class="lv">نقطة لكل الطلاب</div></div>`;
@@ -1690,13 +1714,34 @@ function render(){
   const g=$("#grid"); g.classList.toggle("seat",seat); g.classList.toggle("arr",ARR); g.style.gridTemplateColumns = seat?`repeat(${c.cols},minmax(0,1fr))`:"";
   g.innerHTML = (ARR?arrBar(c):"") + (seat?`<div class="boardlbl">🟩 السبورة</div>`:"") + (seat||ARR?"":whole) + list.map(cardHTML).join("") + (ARR?"":(seat?whole:"")+addC);
   if(ARR) bindArr(c);
+  $("#hSearch").hidden = ARR || seat || c.students.length<10; if($("#hSearch").hidden) $("#hq").value=""; homeFilter();
   updateSelBar();
 }
-function refreshCard(id){ const s=stu(id), el=document.querySelector(`.card[data-id="${id}"]`); if(!s||!el) return; el.outerHTML = cardHTML(s); renderStats(); }
+const normN=t=>String(t||"").replace(/[\u064b-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase().trim();
+function homeFilter(){ const q=normN($("#hq").value), c=cls(); let n=0;
+  document.querySelectorAll("#grid .card").forEach(el=>{ const s=el.dataset.id&&el.dataset.id!=="__all"?c.students.find(x=>x.id===el.dataset.id):null, on=!q||!!(s&&normN(s.name).includes(q)); el.hidden=!on; if(on&&s) n++; });
+  let e=$("#hNo"); if(q&&!n){ if(!e){ e=document.createElement("p"); e.id="hNo"; e.className="hint"; e.style.cssText="grid-column:1/-1;text-align:center;padding:30px"; $("#grid").appendChild(e); } e.textContent="مفيش طالب بالاسم ده"; } else if(e) e.remove(); }
+$("#hq").oninput=homeFilter;
+function refreshCard(id){ const s=stu(id), el=document.querySelector(`.card[data-id="${id}"]`); if(!s||!el) return; el.outerHTML = cardHTML(s); renderStats(); if($("#hq").value) homeFilter(); }
 
 /* ---------- modal helpers ---------- */
 const BOARDABLE=/id="(pkQ|spT|qzAv|rcQ|rf0|tTxt|nFace|spAv|agrid|rwAv|luAv|cgame|wheel|cdown|rwL|ceL|cgGo|rcGo|tugA|tgGo|eggB|chB|memG|mgGo|jepB|jpGo|wdS|wdGo|lbPod)"|class="groups"/;
-function openSheet(html, onClose){ $("#toast").classList.remove("show"); const pf=$("#ov")._close; if(pf && $("#ov").classList.contains("show")){ const ct=(document.querySelector(".tb.on")||{dataset:{}}).dataset.tab; $("#ov")._close=null; try{ pf(); }catch(e){} if(ct) setTab(ct); } $("#sheet").innerHTML = (BOARDABLE.test(html)&&!BOARD?`<div class="shbar"><button class="x" onclick="closeSheet()">✕</button><button class="bbtn" onclick="setBoard(true)">${icon("tv")} السبورة</button></div>`:`<button class="x" onclick="closeSheet()">✕</button>`) + html; const was=$("#ov").classList.contains("show"); SHEET_TOKEN++; $("#ov").classList.add("show"); $("#ov")._close=onClose;
+const WIDE=/class="(gbwrap|gcards2|kit)|class="ttt/;
+// «رجوع»: الشاشة اللي اتفتحت منها (الأدوات، الإعدادات، الألعاب، صفحة الطالب)
+let BACKFN=null;
+function under(parent,go){ BACKFN=parent; go(); }
+function goBack(){ const f=BACKFN; BACKFN=null; NAVDIR=1; f?f():closeSheet(); }
+// زرار الرجوع في الموبايل: يرجع خطوة جوه صقر بدل ما يقفله
+function deviceBack(){ if($("#askOv").classList.contains("show")){ $("#askNo").click(); return true; }
+  const bo=$("#bpOv"); if(bo && !bo.hidden){ $("#bpBack").click(); return true; }
+  if($("#ov").classList.contains("show")){ goBack(); return true; }
+  if(PVIEW && $("#kid").classList.contains("show")){ $("#kOut").click(); return true; }
+  return false; }
+const armBack=()=>{ if(!(history.state&&history.state.saqr)) history.pushState({saqr:1},""); };
+addEventListener("pointerup",armBack,{passive:true});
+addEventListener("popstate",()=>{ if(deviceBack()) armBack(); });
+function openSheet(html, onClose){ $("#toast").classList.remove("show"); const pf=$("#ov")._close; if(pf && $("#ov").classList.contains("show")){ const ct=(document.querySelector(".tb.on")||{dataset:{}}).dataset.tab; $("#ov")._close=null; try{ pf(); }catch(e){} if(ct) setTab(ct); } const bd=BOARDABLE.test(html); $("#sheet").innerHTML = `<div class="shbar"><button class="x" onclick="closeSheet()" aria-label="إغلاق">✕</button>${BACKFN?`<button class="x bk" onclick="goBack()" aria-label="رجوع" title="رجوع">↩</button>`:""}${bd&&!BOARD?`<button class="bbtn" onclick="setBoard(true)" title="عرض كبير للسبورة الذكية">${icon("tv")} تكبير</button>`:""}</div>` + html;
+  $("#sheet").classList.toggle("wide",bd||WIDE.test(html)); $("#sheet").style.setProperty("--shw",($("#sheet .shbar").offsetWidth+10)+"px"); const was=$("#ov").classList.contains("show"); SHEET_TOKEN++; $("#ov").classList.add("show"); $("#ov")._close=onClose;
   setTimeout(()=>hydrateEmo($("#sheet")),30);
   gsap.killTweensOf("#sheet"); gsap.set("#ov",{opacity:1});
   if(NAVDIR!==null || !was){ const d=NAVDIR||0; NAVDIR=null; NAVANIM=true; $("#sheet").scrollTop=0;      // page change: slide in from the side of the tapped tab
@@ -1705,7 +1750,7 @@ function openSheet(html, onClose){ $("#toast").classList.remove("show"); const p
 let NAVDIR=null, NAVANIM=false, SHEET_TOKEN=0;
 // redraw in place (same page): stop the small fade, but never cut a page transition
 function sheetStill(){ if(NAVANIM) return; gsap.killTweensOf("#sheet"); gsap.set("#sheet",{x:0,y:0,opacity:1}); }
-function closeSheet(){ setTab("home"); const f=$("#ov")._close; $("#ov")._close=null; if(f) f();
+function closeSheet(){ BACKFN=null; setTab("home"); const f=$("#ov")._close; $("#ov")._close=null; if(f) f();
   if(!$("#ov").classList.contains("show")) return;
   const tok=SHEET_TOKEN, d=NAVDIR!==null?NAVDIR:0; NAVDIR=null; NAVANIM=false; gsap.killTweensOf("#sheet");
   gsap.to("#sheet",{x:-d*48,opacity:0,duration:.22,ease:"power2.in",onComplete:()=>{ if(tok!==SHEET_TOKEN) return; $("#ov").classList.remove("show"); gsap.set("#sheet",{x:0,opacity:1}); }});
@@ -1768,14 +1813,15 @@ function levelUp(id){
 }
 
 /* ---------- student sheet ---------- */
-function openStudent(id){
+function openStudent(id){ const up=BACKFN===openKit?openKit:null; BACKFN=up;
   const all = id==="__all", s = all?null:stu(id), L = all?null:levelOf(s.points);
   const head = all
     ? `<div class="who"><div class="av">${falconSVG({level:2,body:"#f2b01e",mood:"happy"})}</div><div class="info"><b>الفصل كله</b><span>${cls().students.length} طالب</span></div></div>`
-    : `<div class="who"><div class="av">${avatar(s)}</div><div class="info"><b>${esc(s.name)}</b><span>${L.name} · ${s.points} نقطة</span><div class="row" style="margin-top:6px"><button class="btn" onclick="openEdit('${id}')">🎨 تعديل الصقر</button><button class="btn bstrip" onclick="openBadges('${id}')">🏅 ${badgeCount(s)} ${BADGES.filter(b=>s.badges&&s.badges[b.id]).slice(-3).map(b=>emo(b.e)).join("")}</button></div></div></div>`;
+    : `<div class="who"><div class="av">${avatar(s)}</div><div class="info"><b>${esc(s.name)}</b><span>${L.name} · ${s.points} نقطة</span><div class="row" style="margin-top:6px"><button class="btn" onclick="under(()=>openStudent('${id}'),()=>openEdit('${id}'))">✏️ بياناته وشكله</button><button class="btn bstrip" onclick="under(()=>openStudent('${id}'),()=>openBadges('${id}'))">🏅 ${badgeCount(s)} ${BADGES.filter(b=>s.badges&&s.badges[b.id]).slice(-3).map(b=>emo(b.e)).join("")}</button></div></div></div>`;
   openSheet(`${head}<div class="tabs"><button class="tab p on" data-t="p">👍 إيجابي</button><button class="tab n" data-t="n">✋ يحتاج تحسين</button></div><div class="skills" id="skills"></div>
-    <div class="row" style="justify-content:center;margin-top:12px">${all?"":`<button class="btn" onclick="msgParent('${id}')">💬 ولي الأمر</button>`}${all?"":`<button class="btn vio" id="goShop">🎁 المتجر · رصيد ${balance(s)}</button>`}<button class="btn" id="goSkills">🎚️ تعديل المهارات والنقاط</button></div>`);
-  $("#goSkills").onclick=openSkills; if($("#goShop")) $("#goShop").onclick=()=>openShop(id);
+    <div class="stmore">${all?"":`<button class="btn" onclick="msgParent('${id}')">💬 ولي الأمر</button><button class="btn" id="goRep">📊 تقريره</button><button class="btn" id="goCert">🏅 شهادة</button><button class="btn" id="goShop">🎁 المتجر · ${balance(s)}</button>`}<button class="btn" id="goSkills">🎚️ تعديل المهارات</button></div>`);
+  const me=()=>openStudent(id); $("#goSkills").onclick=()=>under(me,openSkills);
+  if(!all){ $("#goShop").onclick=()=>under(me,()=>openShop(id)); $("#goRep").onclick=()=>under(me,()=>openStuRep(id)); $("#goCert").onclick=()=>under(me,()=>openCert(id)); }
   const draw = t => { const list=t==="p"?posList():negList(); $("#skills").innerHTML = list.map((k,i)=>`<button class="skill ${t}" data-i="${i}" data-t="${t}"><span class="em" data-v="${k.v>0?"+":""}${k.v}">${emo(k.e)}</span>${k.t}</button>`).join("");
     document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.t===t)); };
   draw("p");
@@ -1786,23 +1832,24 @@ function openStudent(id){
 
 /* ---------- edit falcon ---------- */
 function openEdit(id){
-  const s=stu(id); let look={...s.look}, name=s.name, ecat="head";
-  const draw=()=>{ openSheet(`<h2>🎨 صقر ${esc(name)}</h2>
+  const s=stu(id); let look={...s.look}, name=s.name, ecat="head", ph=s.phone?"0"+s.phone.slice(3):"", note=s.note||"";
+  const draw=()=>{ openSheet(`<h2>✏️ بيانات الطالب</h2>
     <div class="who"><div class="av" style="width:120px;height:120px">${falconSVG({level:levelOf(s.points).lv,idx:levelOf(s.points).idx,body:look.body,acc:look.acc,mood:"happy"})}</div>
-    <div style="flex:1;display:flex;flex-direction:column;gap:6px"><input class="field" id="eName" value="${esc(name)}" maxlength="40">
-      <div class="row" style="gap:6px"><input class="field" id="ePh" inputmode="tel" placeholder="📱 جوال ولي الأمر 05XXXXXXXX" value="${s.phone?"0"+s.phone.slice(3):""}" style="flex:1" dir="ltr"><button class="btn" id="eWa" title="رسالة واتساب">📲</button></div></div></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:4px;min-width:0"><small class="elb">اسم الطالب</small><input class="field" id="eName" value="${esc(name)}" maxlength="40">
+      <small class="elb">جوال ولي الأمر (للواتساب)</small><div class="row" style="gap:6px;flex-wrap:nowrap"><input class="field" id="ePh" inputmode="tel" placeholder="05XXXXXXXX" value="${esc(ph)}" style="flex:1;min-width:0" dir="ltr"><button class="btn" id="eWa" title="رسالة واتساب">📲</button></div></div></div>
+    ${MODE==="cloud"&&s.code?`<div class="li" style="margin-top:10px"><div class="grow"><b>🎒 كود الدخول</b><small>للطالب وولي أمره</small></div><b dir="ltr" style="font-size:1.3rem;letter-spacing:2px">${s.code}</b><button class="btn" id="eCopy">نسخ الرابط</button></div>`:""}
+    ${MODE==="cloud"?`<b style="display:block;margin-top:12px">📝 ملاحظة تظهر لولي الأمر في صفحته</b><textarea class="field" id="eNote" style="min-height:70px" placeholder="مثلاً: عبدالله شارك بتميّز النهارده 👏" maxlength="500">${esc(note)}</textarea>`:""}
+    <b style="display:block;margin:12px 0 6px">🎨 ${TEEN?"شعاره":"شكل صقره"}</b>
     ${TEEN?(()=>{ if(!["color","frame","title"].includes(ecat)) ecat="color"; return `<div class="tabs wrdtabs">${[["color","🎨 اللون"],["frame","🔷 الإطار"],["title","🏷️ اللقب"]].map(([k,t])=>`<button class="tab ${ecat===k?"p on":""}" data-wc="${k}">${t}</button>`).join("")}</div>`
       +(ecat==="color"?`<div class="swatches wsw">${ALL_BODIES().map(c=>`<button class="sw ${c===look.body?"on":""} ${c[0]==="*"?"skin":""}" style="background:${bodyBg(c)}" data-c="${c}"></button>`).join("")}</div>`:`<div class="${ecat==="title"?"tis":"accs waccs"}">${teenItems(look,ecat,()=>false)}</div>`); })():`
     <div class="tabs wrdtabs">${[["color","🎨 الألوان"],["head","🎩 على الراس"],["face","😎 على الوش"],["more","🎀 إضافات"]].map(([k,t])=>`<button class="tab ${ecat===k?"p on":""}" data-wc="${k}">${t}</button>`).join("")}</div>
     ${ecat==="color"?`<div class="swatches wsw">${ALL_BODIES().map(c=>`<button class="sw ${c===look.body?"on":""} ${c[0]==="*"?"skin":""}" style="background:${bodyBg(c)}" data-c="${c}"></button>`).join("")}</div>`
       :`<div class="accs waccs">${["none",...ACC_CAT[ecat]].map(a=>`<button class="acc ${a===look.acc?"on":""}" data-a="${a}" title="${ACC_NAMES[a]}">${falconSVG({level:1,body:look.body,acc:a})}<small>${ACC_NAMES[a]}</small></button>`).join("")}</div>`}`}
-    ${MODE==="cloud"?`<b style="display:block;margin-top:12px">📝 رسالة لولي الأمر</b><textarea class="field" id="eNote" style="min-height:70px" placeholder="مثلاً: عبدالله شارك بتميّز النهارده 👏" maxlength="500">${esc(s.note||"")}</textarea>`:""}
-    ${MODE==="cloud"&&s.code?`<div class="li" style="margin-top:10px"><div class="grow"><b>🎒 كود دخول الطالب</b><small>يدخل بيه من «أنا طالب»</small></div><b dir="ltr" style="font-size:1.3rem;letter-spacing:2px">${s.code}</b><button class="btn" id="eCopy">نسخ الرابط</button></div>`:""}
-    <div class="row" style="margin-top:12px"><button class="btn pri" id="eSave">حفظ</button><button class="btn" id="eReset">تصفير النقاط</button><span class="spacer"></span><button class="btn red" id="eDel">حذف الطالب</button></div>`);
+    <div class="row esave"><button class="btn pri" id="eSave">حفظ</button><button class="btn" id="eReset">تصفير النقاط</button><span class="spacer"></span><button class="btn red" id="eDel">حذف الطالب</button></div>`);
     sheetStill();
-    $("#eName").oninput=e=>name=e.target.value;
+    $("#eName").oninput=e=>name=e.target.value; $("#ePh").oninput=e=>ph=e.target.value; if($("#eNote")) $("#eNote").oninput=e=>note=e.target.value;
     const keepPh=()=>{ const v=$("#ePh").value.trim(); if(!v){ delete s.phone; return true; } const p=normPhone(v); if(!p){ toast("رقم الجوال مش مظبوط — اكتبه زي 05XXXXXXXX"); return false; } s.phone=p; return true; };
-    $("#eWa").onclick=()=>{ if(!keepPh()) return; save(); openWa("week",null,s.id); };
+    $("#eWa").onclick=()=>{ if(!keepPh()) return; save(); under(()=>openEdit(id),()=>openWa("week",null,s.id)); };
     if($("#eCopy")) $("#eCopy").onclick=()=>copyText(kidMsg(s),"📋 اتنسخ — ابعته لولي الأمر");
     document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{look.body=b.dataset.c; draw()});
     document.querySelectorAll(".acc[data-a]").forEach(b=>b.onclick=()=>{look.acc=b.dataset.a; draw()}); bindTeen(look,draw);
@@ -2058,6 +2105,7 @@ const ICONS={
   megaphone:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8.5a4 4 0 0 1 0 7"/><path d="M18 6a8 8 0 0 1 0 12"/>',
   sparkle:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/>',
   chat:'<path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/><path d="M9 10.5h.01M12 10.5h.01M15 10.5h.01"/>',
+  find:'<circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.5-4.5"/>',
   key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
 };
 const icon=n=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||""}</svg>`;
@@ -2070,23 +2118,26 @@ function setBoard(on){ BOARD=on; document.body.classList.toggle("board",on); $("
   document.querySelectorAll(".bbtn").forEach(b=>b.remove());
   try{ if(on && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
        if(!on && document.fullscreenElement) document.exitFullscreen().catch(()=>{}); }catch(e){}
-  if(on) toast("📺 وضع السبورة — الشاشات هتظهر بحجم كبير"); }
+  if(on) toast("📺 العرض الكبير — الشاشات هتظهر بحجم يناسب السبورة الذكية"); }
 $("#boardExit").onclick=()=>setBoard(false);
 document.addEventListener("fullscreenchange",()=>{ if(!document.fullscreenElement && BOARD) setBoard(false); });
 function setTab(t){ document.querySelectorAll(".tb").forEach(b=>b.classList.toggle("on",b.dataset.tab===t)); }
-function openKit(){
-  const T=[["bplus","wboard","BoardPlus السبورة","#0f8fd6"],["tt","calendar","جدول الحصص","#3d5bd9"],["random","dice","اختيار عشوائي","#ff8a3d"],["timer","timer","المؤقت","#3d8be0"],["groups","flock","الأسراب","#22b573"],["noise","noise","مقياس الهدوء","#2e9c9a"],
-    ["wa","chat","واتساب أولياء الأمور","#25a35a"],["hw","book","الواجبات","#3d8be0"],["prac","target","التدريب الذاتي","#ff8a3d"],["gb","book","كشف الدرجات","#14a38b"],["lb","trophy","لوحة الصدارة","#f5a300"],["all","star","نقطة للفصل كله","#f5b301"],["select","check","تحديد عدة طلاب","#7b5cd6"],["skills","sliders","المهارات والنقاط","#e0609a"],["shop","gift","متجر المكافآت","#ff5d9a"],["seat","seat","ترتيب الجلوس","#8a5a2b"],["ann","megaphone","إعلان لأولياء الأمور","#7b5cd6"],["board","tv","وضع السبورة","#1b2a4a"]];
-  openSheet(`<h2>🪄 أدوات الحصة</h2><div class="kit">${T.map(([k,ic,t,c])=>`<button class="kt" data-k="${k}"><span class="bx" style="background:${c}">${icon(ic)}</span>${t}</button>`).join("")}</div>`, ()=>setTab("home"));
-  gsap.from(".kt",{y:20,opacity:0,scale:.9,stagger:.04,duration:.35,ease:"back.out(1.7)"});
-  document.querySelectorAll(".kt").forEach(b=>b.onclick=()=>{ const k=b.dataset.k; ac();
-    if(k==="bplus") openBoardPlus(); else if(k==="tt") openTimetable(); else if(k==="random") randomPick(); else if(k==="timer") openTimer(); else if(k==="groups") openGroups(); else if(k==="noise") openNoise();
-    else if(k==="all") openStudent("__all"); else if(k==="select"){ closeSheet(); toggleSel(true); toast("دوس على الطلاب اللي عايز تحددهم"); }
-    else if(k==="skills") openSkills(); else if(k==="add") openAdd(); else if(k==="board"){ closeSheet(); setBoard(!BOARD); } else if(k==="shop") openShop(); else if(k==="seat") openSeating(); else if(k==="ann") openAnn(); else if(k==="hw") openHomework(); else if(k==="gb") openGradebook(); else if(k==="prac") openPractice(); else if(k==="wa") openWa("week"); else if(k==="lb") openLeaderboard(); });
+function openKit(){ BACKFN=null;
+  const G=[["في الحصة",[["random","dice","اختيار عشوائي","#ff8a3d"],["timer","timer","المؤقت","#3d8be0"],["groups","flock","تقسيم الأسراب","#22b573"],["noise","noise","مقياس الهدوء","#2e9c9a"],["bplus","wboard","سبورة BoardPlus","#0f8fd6"],["board","tv","عرض كبير للشاشة","#1b2a4a"],["all","star","نقطة للفصل كله","#f5b301"],["select","check","نقاط لعدة طلاب","#7b5cd6"],["seat","seat","ترتيب الجلوس","#8a5a2b"]]],
+    ["الأسئلة والواجبات",[["hw","book","الواجبات","#3d8be0"],["prac","target","التدريب الذاتي","#ff8a3d"],["banks","book","بنوك الأسئلة","#e0609a"],["ai","sparkle","صقر بيجهزلك الأسئلة","#7b5cd6"]]],
+    ["المتابعة والتحفيز",[["gb","clipboard","كشف الدرجات","#14a38b"],["lb","trophy","لوحة الصدارة","#f5a300"],["shop","gift","متجر المكافآت","#ff5d9a"],["cert","star","شهادات التميّز","#c27c00"]]],
+    ["التواصل مع أولياء الأمور",[["msgs","chat","الرسائل","#3d5bd9"],["wa","chat","رسايل واتساب","#25a35a"],["ann","megaphone","إعلان للفصل","#ff5d5d"]]]];
+  openSheet(`<h2>🪄 الأدوات</h2>${G.map(([h,T])=>`<div class="sgh kh2">${h}</div><div class="kit">${T.map(([k,ic,t,c])=>`<button class="kt" data-k="${k}"><span class="bx" style="background:${c}">${icon(ic)}</span>${t}</button>`).join("")}</div>`).join("")}`, ()=>setTab("home"));
+  setTab("kit");
+  gsap.from(".kt",{y:16,opacity:0,scale:.94,stagger:.02,duration:.3,ease:"back.out(1.7)"});
+  const F={bplus:openBoardPlus,random:randomPick,timer:openTimer,groups:openGroups,noise:openNoise,all:()=>openStudent("__all"),shop:()=>openShop(),ann:openAnn,hw:openHomework,gb:()=>openGradebook(),prac:openPractice,wa:()=>openWa("week"),lb:()=>openLeaderboard(),banks:openBanks,ai:openAIInfo,cert:()=>openCert(),msgs:openInbox,
+    select:()=>{ closeSheet(); toggleSel(true); toast("دوس على الطلاب اللي عايز تحددهم"); }, seat:openSeating, board:()=>{ closeSheet(); setBoard(!BOARD); }};
+  document.querySelectorAll(".kt").forEach(b=>b.onclick=()=>{ ac(); under(openKit,F[b.dataset.k]); });
 }
 const TABS=["home","att","kit","games","report","settings"];
 document.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{ ac(); const t=b.dataset.tab;
-  const cur=(document.querySelector(".tb.on")||{dataset:{tab:"home"}}).dataset.tab; if(cur===t && t!=="home" && $("#ov").classList.contains("show")) return;
+  const cur=(document.querySelector(".tb.on")||{dataset:{tab:"home"}}).dataset.tab; if(cur===t && t!=="home" && $("#ov").classList.contains("show") && !BACKFN) return;
+  BACKFN=null;
   NAVDIR=TABS.indexOf(t)>TABS.indexOf(cur)?-1:1;
   if(t==="home"){ closeSheet(); window.scrollTo({top:0,behavior:"smooth"}); }
   else if(t==="att") openAttendance(); else if(t==="kit") openKit(); else if(t==="games") openGames(); else if(t==="report") openPeriod(); else if(t==="settings") openSettings();
@@ -2555,57 +2606,50 @@ function setZoom(on){ lsSet("saqr.zoom",on?"1":"0"); document.documentElement.cl
 ["gesturestart","gesturechange"].forEach(ev=>document.addEventListener(ev,e=>{ if(!zoomOn()) e.preventDefault(); },{passive:false}));
 let lastTouchEnd=0; document.addEventListener("touchend",e=>{ const n=Date.now(); if(!zoomOn() && n-lastTouchEnd<300 && !e.target.closest("input,textarea,select")) e.preventDefault(); lastTouchEnd=n; },{passive:false});
 function openAbout(){
-  openSheet(`<h2>🦅 عن صقر</h2><p style="font-size:1.1rem">صقر — إدارة الفصل بروح الصقور، من تصميم أ. محمد رجب.</p>
+  openSheet(`<h2>🦅 عن صقر</h2><p style="font-size:1.1rem">صقر — إدارة الفصل بروح الصقور، من تصميم أ. محمد رجب.</p><p><a href="privacy.html">🔒 الخصوصية والبيانات</a> · <a href="about.html">تعريف بصقر</a></p>
     <div class="rsec"><h3>🎨 حقوق الرسومات والأصوات</h3><ul class="credits">
       <li>إيموجي متحركة: Noto Emoji Animation من Google — رخصة CC BY 4.0</li>
       <li>إيموجي: Fluent Emoji من Microsoft — رخصة MIT</li>
       <li>أصوات الألعاب: Kenney.nl — رخصة CC0، و Juhani Junkala — رخصة CC0</li>
       <li>ماسح كروت صقرقر: js-aruco2 — رخصة MIT، وقاموس العلامات ArUco لـ Rafael Muñoz Salinas — رخصة BSD</li>
       <li>حركات الاحتفال: LottieFiles، والخط: Baloo Bhaijaan 2 — رخصة OFL</li></ul></div>`, ()=>setTab("home")); }
-function openSettings(){
+function openSettings(){ BACKFN=null;
   const cloud=MODE==="cloud"&&USER, nm=cloud?(USER.displayName||USER.email||"معلم"):"وضع التجربة";
   const row=(k,ic,c,t,sub,extra="")=>`<button class="srow" data-s="${k}"><span class="sb" style="background:${c}">${icon(ic)}</span><span class="grow">${t}${sub?`<small>${sub}</small>`:""}</span>${extra||'<span class="chev">‹</span>'}</button>`;
   const qn=(S.banks||[]).reduce((a,b)=>a+bankCount(b),0);
   openSheet(`<h2>⚙️ الإعدادات</h2>
     <div class="prof"><span class="pa">${cloud?esc(nm.trim()[0]):falconSVG({level:0,body:"#e8833a",mood:"happy"})}</span><div class="grow"><b>${esc(nm)}</b><small dir="${cloud?"ltr":"rtl"}" style="text-align:right">${cloud?esc(USER.email||""):"البيانات على الجهاز ده بس"}</small></div>
       <button class="btn" id="stAcct">${cloud?"حسابي":"تسجيل الدخول"}</button></div>
-    <div class="sgh">الفصل والطلاب</div><div class="sgrp">
+    <div class="sgh">الفصل</div><div class="sgrp">
       ${row("classes","school","#3d8be0","الفصول",`${S.classes.length} فصل · الحالي: ${esc(cls().name)}`)}
-      ${row("add","userplus","#5b6b8c","إضافة طلاب",`${cls().students.length} طالب في الفصل`)}
+      ${row("add","userplus","#5b6b8c","إضافة طلاب",`${cls().students.length} طالب في الفصل · بالكتابة أو من نور`)}
       ${row("skills","sliders","#e0609a","المهارات والنقاط",`${posList().length} إيجابي · ${negList().length} سلبي`)}
+      ${row("tt","calendar","#3d5bd9","جدول الحصص",Object.keys(ttOf().slots).length?"صقر بيفتحلك فصل الحصة لوحده":"حط فصولك في الجدول وصقر يفتح فصل الحصة لوحده")}
+      ${row("remote","globe","#14a38b","وضع الحصة عن بعد",S.remote?"مفعّل — الحضور «عن بعد» والألعاب يدخلها الطلاب من أجهزتهم":"الحصص حضوري في الفصل",`<span class="sw2 ${S.remote?"on":""}"></span>`)}
     </div>
-    <div class="sgh">الطلاب وأولياء الأمور</div><div class="sgrp">
+    <div class="sgh">دخول الطلاب وأولياء الأمور</div><div class="sgrp">
       ${row("codes","key","#7b5cd6","أكواد الدخول","كود لكل طالب يدخل بيه هو وولي أمره")}
       ${row("print","printer","#22b573","طباعة بطاقات الدخول","بطاقة لكل طالب فيها الكود وQR")}
-      ${row("ann","megaphone","#ff5d5d","إعلانات أولياء الأمور",`${(cls().anns||[]).length} إعلان في الفصل ده`)}
     </div>
     <div class="sgh">المدرسة</div><div class="sgrp">
       ${row("school","school","#1b2a4a","المدرسة",SCHOOL?(isPrincipal()?`لوحة المدير · ${esc(SCHOOL.name)}${pendReqs().length?` · 🔔 ${pendReqs().length} طلب انضمام`:""}`:esc(SCHOOL.name)):SREQ?"⏳ طلبك مستني موافقة المدير":"لوحة المدير، أو انضم لمدرستك بالكود")}
     </div>
-    <div class="sgh">الحصة</div><div class="sgrp">
-      ${row("install","download","#1b2a4a","ثبّت صقر كتطبيق",isStandalone()?"✅ متثبّت — انت فاتحه كتطبيق":"على الكمبيوتر (ويندوز وماك) والموبايل — يفتح بضغطة من سطح المكتب")}
-      ${row("bplus","wboard","#0f8fd6","BoardPlus — السبورة التفاعلية","افتحها جوه صقر بنفس حسابك، بكل مميزاتها")}
-      ${row("tt","calendar","#3d5bd9","جدول الحصص",Object.keys(ttOf().slots).length?"صقر بيفتحلك فصل الحصة لوحده":"حط فصولك في الجدول وصقر يفتح فصل الحصة لوحده")}
-      ${row("remote","globe","#14a38b","وضع الحصة عن بعد",S.remote?"مفعّل — الحضور «عن بعد» والألعاب يدخلها الطلاب من أجهزتهم":"الحصص حضوري في الفصل",`<span class="sw2 ${S.remote?"on":""}"></span>`)}
-    </div>
-    <div class="sgh">المحتوى</div><div class="sgrp">
-      ${row("banks","book","#ff8a3d","بنوك الأسئلة والمنهج",`${(S.banks||[]).length} بنك · ${qn} سؤال`)}
-    </div>
-    <div class="sgh">عام</div><div class="sgrp">
+    <div class="sgh">الجهاز ده</div><div class="sgrp">
       ${row("sound",S.sound?"sound":"mute","#2e9c9a","الأصوات",S.sound?"شغالة":"مقفولة",`<span class="sw2 ${S.sound?"on":""}"></span>`)}
       ${row("zoom","search","#5b6b8c","تكبير الشاشة بالأصابع",zoomOn()?"مفتوح — تقدر تكبّر بإصبعين":"مقفول عشان الضغط بالغلط",`<span class="sw2 ${zoomOn()?"on":""}"></span>`)}
-      ${row("ai","sparkle","#7b5cd6","صقر بيجهزلك الأسئلة",useSaqrAI()?"مفعّلة ✅ — من الكتاب أو من اسم الدرس":"سجّل دخول عشان تستخدمها")}
-      ${row("about","info","#97a0b8","عن صقر","الإصدار 2.0 · صُمّم للمعلم السعودي 🦅")}
+      ${row("install","download","#1b2a4a","ثبّت صقر كتطبيق",isStandalone()?"✅ متثبّت — انت فاتحه كتطبيق":"يفتح بضغطة من الموبايل أو سطح المكتب")}
     </div>
-    <div class="sgrp">
-      ${row("share","megaphone","#3d8be0","شارك صقر مع زميل","ابعت رابط التعريف بصقر لمعلم تاني")}
+    <div class="sgh">عن صقر</div><div class="sgrp">
       ${row("dev","chat","#25d366","تواصل مع المطور","اقتراح، مشكلة، أو طلب ميزة جديدة")}
+      ${row("share","megaphone","#3d8be0","شارك صقر مع زميل","ابعت رابط التعريف بصقر لمعلم تاني")}
+      ${row("privacy","key","#5b6b8c","الخصوصية والبيانات","إيه اللي بيتحفظ، ومين يشوفه، وإزاي تمسحه")}
+      ${row("about","info","#97a0b8","عن صقر وحقوق الرسومات","الإصدار 2.1")}
     </div>`, ()=>setTab("home"));
   setTab("settings");
   gsap.from(".sgrp,.prof",{y:16,opacity:0,stagger:.05,duration:.35});
-  $("#stAcct").onclick=()=>{ cloud?openAcct():(closeSheet(),showLogin()); };
-  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{ const k=b.dataset.s; ac();
-    if(k==="classes") openClassMenu(); else if(k==="add") openAdd(); else if(k==="skills") openSkills(); else if(k==="codes") cloudOnly(openCodes);
+  $("#stAcct").onclick=()=>{ cloud?under(openSettings,openAcct):(closeSheet(),showLogin()); };
+  document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{ const k=b.dataset.s; ac(); if(!["sound","zoom","remote"].includes(k)) BACKFN=openSettings;
+    if(k==="privacy") location.href="privacy.html"; else if(k==="classes") openClassMenu(); else if(k==="add") openAdd(); else if(k==="skills") openSkills(); else if(k==="codes") cloudOnly(openCodes);
     else if(k==="print") cloudOnly(openPrintCards); else if(k==="ann") openAnn(); else if(k==="banks") openBanks();
     else if(k==="sound"){ S.sound=!S.sound; save(); if(S.sound) SFX.pos(); openSettings(); }
     else if(k==="bplus") openBoardPlus();
@@ -2624,12 +2668,12 @@ function openBoardPlus(){ if(MODE!=="cloud"||!USER||!window.Cloud){ toast("سج�
   if($("#ov").classList.contains("show")) closeSheet();
   let o=$("#bpOv"); if(o){ o.hidden=false; gsap.fromTo(o,{opacity:0,y:30},{opacity:1,y:0,duration:.3}); return; }
   o=document.createElement("div"); o.id="bpOv";
-  o.innerHTML=`<div class="bph"><button class="btn" id="bpBack">↩ رجوع لصقر</button><b>${icon("wboard")} BoardPlus</b><span class="spacer"></span><small>الحصة شغالة — ترجع لها من أدوات الحصة</small><button class="btn red" id="bpEnd">إغلاق السبورة</button></div>
+  o.innerHTML=`<div class="bph"><button class="btn" id="bpBack">↩ رجوع لصقر</button><b>${icon("wboard")} BoardPlus</b><span class="spacer"></span><small>الحصة شغالة — ترجع لها من الأدوات</small><button class="btn red" id="bpEnd">إغلاق السبورة</button></div>
     <iframe id="bpFrame" src="${BP_URL}?embed=saqr&lang=ar" allow="camera; microphone; fullscreen; display-capture; clipboard-read; clipboard-write; autoplay; screen-wake-lock" allowfullscreen></iframe>
     <div class="bpload" id="bpLoad">${falconSVG({level:2,mood:"happy"})}<b>بنفتح السبورة بحسابك…</b></div>`;
   document.body.appendChild(o); const fl=o.querySelector(".bpload .fal"); if(fl) fl.classList.add("flap");
   $("#bpFrame").onload=()=>{ bpSendToken(); setTimeout(()=>{ const l=$("#bpLoad"); if(l) gsap.to(l,{opacity:0,duration:.4,onComplete:()=>l.remove()}); },900); };
-  $("#bpBack").onclick=()=>{ o.hidden=true; toast("✍️ السبورة لسه شغالة — افتحها تاني من أدوات الحصة"); };
+  $("#bpBack").onclick=()=>{ o.hidden=true; toast("✍️ السبورة لسه شغالة — افتحها تاني من الأدوات"); };
   $("#bpEnd").onclick=()=>ask("إغلاق السبورة؟ الطلاب هيخرجوا من الحصة على BoardPlus.",()=>{ o.remove(); toastHide(); });
   gsap.fromTo(o,{opacity:0,y:30},{opacity:1,y:0,duration:.3});
 }
@@ -2881,7 +2925,7 @@ function withChoices(q){
 }
 
 const GLIVE={cloud:"sparkles",tug:"muscle",race:"rocket",chest:"gem",memory:"mind",jep:"trophy",word:"idea",quiz:"target",plk:"eagle",wheel:"star",egg:"gift"};
-function openGames(){
+function openGames(){ BACKFN=null;
   const G=[["cloud","☁️","صيد الغيوم","الإجابات طايرة في السما — الطالب يلمس الغيمة الصح والصقر يطير يصطادها!","#4fb3ff","#2d7ff9"],
     ["tug","🪢","شد الحبل","فريقين بيشدّوا الحبل — كل إجابة صح الحبل يتسحب ناحيتكم!","#ff8a3d","#c2452d"],
     ["race","🏁","سباق الأسراب","الفصل أسراب بتتسابق فوق الصحرا — كل إجابة صح الصقر ينطلق قدام!","#22b573","#0f8c6e"],
@@ -2900,8 +2944,8 @@ function openGames(){
     <div class="gcards2">${G.map(([k,e,t,d,c1,c2])=>`<button class="gc2" data-g="${k}" style="--c1:${c1};--c2:${c2}"><span class="gsky">${k==="bank"?"":sceneSVG({night:k==="quiz"||k==="memory"||k==="jep"})}</span><span class="gface">${GLIVE[k]?emoL(GLIVE[k]):emo(e)}</span><span class="gtxt"><b>${t}</b><small>${d}</small></span></button>`).join("")}</div>`, ()=>setTab("home"));
   gsap.from(".gc2,.rgm",{y:30,opacity:0,stagger:.05,duration:.45,ease:"back.out(1.6)"});
   if(!S.remote) $(".gcards2").insertAdjacentHTML("afterend",RG);
-  document.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>{ ac(); openRemoteGames(b.dataset.rg); });
-  document.querySelectorAll(".gc2").forEach(b=>b.onclick=()=>{ ac(); const g=b.dataset.g; ({cloud:cloudSetup,tug:tugSetup,race:raceSetup,egg:eggGame,wheel:wheelGame,chest:chestGame,memory:memSetup,jep:jepSetup,word:wordSetup,quiz:quizGame,plk:openPlk,bank:openBanks})[g](); });
+  document.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>{ ac(); under(openGames,()=>openRemoteGames(b.dataset.rg)); });
+  document.querySelectorAll(".gc2").forEach(b=>b.onclick=()=>{ ac(); const g=b.dataset.g; under(openGames,({cloud:cloudSetup,tug:tugSetup,race:raceSetup,egg:eggGame,wheel:wheelGame,chest:chestGame,memory:memSetup,jep:jepSetup,word:wordSetup,quiz:quizGame,plk:openPlk,bank:openBanks})[g]); });
 }
 
 /* ===== سؤال الصقر — stage, drumroll pick, coloured answer tiles, timer ===== */
@@ -4869,11 +4913,11 @@ function needVerify(next){ if(Cloud.isVerified()) return false;
   $("#nvC").onclick=async()=>{ const b=$("#nvC"); b.disabled=true; try{ if(await Cloud.checkVerified()){ SFX.pos(); toast("✅ إيميلك اتأكد"); return next(); } $("#nvM").textContent="لسه ماتأكدش — افتح الرابط اللي في الإيميل الأول"; }catch(e){ $("#nvM").textContent=authMsg(e); } b.disabled=false; };
   return true; }
 // تأكيد الهوية قبل العمليات الحساسة (القواعد بترفض لو آخر دخول من أكتر من 10 دقايق)
-function confirmMe(title,note,go){ const g=Cloud.usesGoogle();
+function confirmMe(title,note,go,back){ const g=Cloud.usesGoogle();
   openSheet(`<div><h2>🔐 ${title}</h2><p class="hint" style="font-size:1rem">${note}</p>
     ${g?"":`<input class="field" id="cmP" type="password" dir="ltr" placeholder="كلمة المرور" autocomplete="current-password">`}
     <div class="row" style="margin-top:12px"><button class="btn pri" id="cmG">${g?"أكّد بحساب جوجل":"تأكيد"}</button><button class="btn" id="cmX">إلغاء</button></div><p class="hint" id="cmM"></p></div>`,()=>setTab("home"));
-  $("#cmX").onclick=()=>openSchool();
+  $("#cmX").onclick=()=>(back||openSchool)();
   $("#cmG").onclick=()=>{ const v=g?undefined:$("#cmP").value; if(!g&&!v){ $("#cmM").textContent="اكتب كلمة المرور"; return; }
     $("#cmG").disabled=true; let pr; try{ pr=Cloud.reauth(v); }catch(e){ pr=Promise.reject(e); }
     pr.then(go).catch(e=>{ const m=$("#cmM"); if(m){ m.textContent=e.code==="auth/invalid-credential"||e.code==="auth/wrong-password"?"كلمة المرور غلط":schoolErr(e); $("#cmG").disabled=false; } }); }; }
@@ -5343,7 +5387,13 @@ function openAcct(){
   if(MODE==="cloud" && USER){
     openSheet(`<h2>👤 حسابك</h2><div class="li"><div class="grow"><b>${esc(USER.displayName||"معلم صقر")}</b><small dir="ltr">${esc(USER.email||"")}</small></div><span class="chip p">☁️ متزامن</span></div>
       <p class="hint">فصولك محفوظة في السحابة، وتقدر تفتحها من أي جهاز بنفس الحساب. وبتشتغل كمان من غير نت وتتزامن لما يرجع.</p>
-      <button class="btn red" id="aOut">تسجيل الخروج</button>`);
+      <div class="row"><button class="btn" id="aOut">تسجيل الخروج</button><span class="spacer"></span><button class="btn red" id="aDel">حذف حسابي نهائياً</button></div>
+      <p class="hint"><a href="privacy.html">🔒 الخصوصية والبيانات</a></p>`);
+    const afterOut=()=>{ USER=null; MODE=null; THREADS=[]; drawMsgBadge(); resetSchool(); lsSet(MODE_KEY,null); S.classes=[]; showLogin(); };
+    $("#aDel").onclick=()=>{ if(isPrincipal() && Object.keys(SCHOOL.teachers||{}).length>1){ toast("إنت مدير مدرسة فيها معلمين — انقل الإدارة الأول من لوحة المدرسة"); return; }
+      confirmMe("حذف الحساب نهائياً",`هيتمسح كل حاجة: <b>${S.classes.length} فصل و${S.classes.reduce((a,c)=>a+c.students.length,0)} طالب</b> بنقاطهم وحضورهم ودرجاتهم، والواجبات والرسائل وبنوك الأسئلة، وأكواد الطلاب هتقف. <b>مفيش رجوع بعد كده.</b>`,async()=>{
+        const g=$("#cmG"); if(g) g.textContent="جاري الحذف…"; const bo=$("#bpOv"); if(bo) bo.remove(); const ids=S.classes.map(c=>c.id), sc=SCHOOL&&{...SCHOOL}; kidsReady=false;
+        await Cloud.deleteAccount(ids,sc); try{ localStorage.removeItem("saqr.tt"); }catch(e){} closeSheet(); afterOut(); lmsg("اتمسح حسابك وكل بياناتك",true); },openAcct); };
     $("#aOut").onclick=async()=>{ closeSheet(); toastHide(); const bo=$("#bpOv"); if(bo) bo.remove(); await Cloud.signOut(); USER=null; MODE=null; THREADS=[]; drawMsgBadge(); resetSchool(); lsSet(MODE_KEY,null); S.classes=[]; showLogin(); };
   } else {
     openSheet(`<h2>👤 وضع التجربة</h2><p class="hint">البيانات محفوظة على هذا الجهاز بس. سجّل دخول عشان تتحفظ في السحابة وتفتحها من أي جهاز — وهننقل فصولك الحالية معاك (ما عدا الفصل التجريبي).</p>

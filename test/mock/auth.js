@@ -25,3 +25,4 @@ const re = async () => set({ ...auth.currentUser, at: Date.now() });
 export const reauthenticateWithPopup = re;
 export const EmailAuthProvider = { credential: (email, pass) => ({ email, pass }) };
 export const reauthenticateWithCredential = async (u, c) => { if (c.pass === "wrong") throw Object.assign(new Error("x"), { code: "auth/invalid-credential" }); return re(); };
+export const deleteUser = async () => signOut();

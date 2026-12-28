@@ -1,7 +1,7 @@
 // صقر – cloud layer (Firebase Auth + Firestore). Bundled into cloud.js by build.py
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut,
-  signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signInAnonymously, sendEmailVerification, reauthenticateWithPopup, reauthenticateWithCredential, EmailAuthProvider } from "firebase/auth";
+  signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, updateProfile, signInAnonymously, sendEmailVerification, reauthenticateWithPopup, reauthenticateWithCredential, EmailAuthProvider, deleteUser } from "firebase/auth";
 import { getMessaging, getToken, isSupported as msgSupported, onMessage } from "firebase/messaging";
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, deleteField, onSnapshot, query, where, orderBy, limit, serverTimestamp, arrayUnion, arrayRemove, writeBatch, disableNetwork, enableNetwork } from "firebase/firestore";
 
@@ -24,12 +24,22 @@ catch (e) { db = initializeFirestore(app, {}); }
 let uid = null, unsub = null, unsubKids = null, unsubKid = null, unsubParent = null;
 const kidWatch = new Map();         // parent side: code -> unsubscribe
 const thWatch = new Map();          // parent side: code -> unsubscribe (message threads)
-let unsubThreads = null, unsubSubs = null, unsubSchool = null, unsubReq = null, unsubReqs = null;
+let unsubThreads = null, unsubSubs = null, unsubSchool = null, unsubReq = null, unsubReqs = null, unsubMe = null;
 // new token (email verified / just re-authenticated) + reconnect, so open Firestore streams don't keep the old one
 const freshToken = async () => { await auth.currentUser.getIdToken(true); await disableNetwork(db); await enableNetwork(db); };
 const lastKid = new Map();          // code -> JSON last written/seen (teacher side)
 const kidLookAt = new Map();        // code -> lookAt seen from the student doc
 const last = new Map();               // class id -> JSON last written/seen
+let dead = false;                     // the account is being deleted: stop every background write
+const wipe = async q => { const s = await getDocs(q); await Promise.all(s.docs.map(d => deleteDoc(d.ref).catch(() => {}))); };
+// before a student's page goes: its conversation (the rules need the page to prove ownership)
+const purgeThread = async code => { await wipe(collection(db, "threads", code, "msgs")).catch(() => {}); await deleteDoc(doc(db, "threads", code)).catch(() => {}); };
+// everything a class published for its students
+async function purgeClass(id) {
+  for (const k of ["live", "prac"]) { await wipe(collection(db, k, id, "p")).catch(() => {}); await deleteDoc(doc(db, k, id)).catch(() => {}); }
+  await deleteDoc(doc(db, "boards", id)).catch(() => {});
+  for (const k of ["subs", "hw"]) await wipe(query(collection(db, k), where("owner", "==", uid), where("cid", "==", id))).catch(() => {});
+}
 const strip = c => { const { owner, updatedAt, ...rest } = c; return rest; };
 
 const Cloud = {
@@ -50,7 +60,7 @@ const Cloud = {
   async getRole() { const d = await getDoc(doc(db, "users", uid)); return d.exists() ? d.data().role : null; },
   setRole: (role, name) => setDoc(doc(db, "users", uid), { role, name: name || "", at: serverTimestamp() }, { merge: true }),
   // ---- teacher's own doc (question banks) ----
-  listenMe(cb) { return onSnapshot(doc(db, "users", uid), d => cb(d.exists() ? d.data() : {}, d.metadata.hasPendingWrites), () => {}); },
+  listenMe(cb) { if (unsubMe) unsubMe(); return unsubMe = onSnapshot(doc(db, "users", uid), d => cb(d.exists() ? d.data() : {}, d.metadata.hasPendingWrites), () => {}); },
   saveBanks: banks => setDoc(doc(db, "users", uid), { banks }, { merge: true }),
   saveMe: obj => setDoc(doc(db, "users", uid), obj, { merge: true }),
   // ---- parent side ----
@@ -86,7 +96,7 @@ const Cloud = {
     for (const [c, u] of kidWatch) if (!codes.includes(c)) { u(); kidWatch.delete(c); }
     for (const c of codes) if (!kidWatch.has(c)) kidWatch.set(c, onSnapshot(doc(db, "kids", c), d => cb(c, d.exists() ? d.data() : null), () => cb(c, null)));
   },
-  async signOut() { if (unsubParent) unsubParent(); unsubParent = null; if (unsubThreads) unsubThreads(); unsubThreads = null; if (unsubSubs) unsubSubs(); unsubSubs = null; if (unsubSchool) unsubSchool(); unsubSchool = null; if (unsubReq) unsubReq(); if (unsubReqs) unsubReqs(); unsubReq = unsubReqs = null; for (const u of thWatch.values()) u(); thWatch.clear(); for (const u of kidWatch.values()) u(); kidWatch.clear(); if (unsub) unsub(); if (unsubKids) unsubKids(); unsub = unsubKids = null; last.clear(); lastKid.clear(); kidLookAt.clear(); await signOut(auth); },
+  async signOut() { if (unsubMe) unsubMe(); unsubMe = null; if (unsubParent) unsubParent(); unsubParent = null; if (unsubThreads) unsubThreads(); unsubThreads = null; if (unsubSubs) unsubSubs(); unsubSubs = null; if (unsubSchool) unsubSchool(); unsubSchool = null; if (unsubReq) unsubReq(); if (unsubReqs) unsubReqs(); unsubReq = unsubReqs = null; for (const u of thWatch.values()) u(); thWatch.clear(); for (const u of kidWatch.values()) u(); kidWatch.clear(); if (unsub) unsub(); if (unsubKids) unsubKids(); unsub = unsubKids = null; last.clear(); lastKid.clear(); kidLookAt.clear(); await signOut(auth); },
   // ---- messages: one thread per student code (teacher ↔ linked parents) ----
   // threads/{code}: owner, kid, cls, lastAt, lastBy ('t'|'p'), lastText, lastName, tSeen, pSeen{uid:ms}
   // threads/{code}/msgs/{id}: by, uid, name, text, at
@@ -226,7 +236,7 @@ const Cloud = {
     }, () => {});
   },
   syncKids(map) {                      // map: code -> payload (without owner)
-    if (!uid) return;
+    if (!uid || dead) return;
     for (const [code, data] of map) {
       const d = { ...data };
       if ((d.lookAt || 0) < (kidLookAt.get(code) || 0)) { delete d.look; delete d.lookAt; }   // student changed it more recently
@@ -235,7 +245,7 @@ const Cloud = {
       lastKid.set(code, j);
       setDoc(doc(db, "kids", code), { ...d, owner: uid, updatedAt: serverTimestamp() }, { merge: true }).catch(() => {});
     }
-    for (const code of [...lastKid.keys()]) if (!map.has(code)) { lastKid.delete(code); deleteDoc(doc(db, "kids", code)).catch(() => {}); }
+    for (const code of [...lastKid.keys()]) if (!map.has(code)) { lastKid.delete(code); purgeThread(code).finally(() => deleteDoc(doc(db, "kids", code)).catch(() => {})); }
   },
   // ---- student side (no sign-in) ----
   watchKid(code, cb, onErr) {
@@ -245,8 +255,28 @@ const Cloud = {
   stopKid() { if (unsubKid) unsubKid(); unsubKid = null; },
   setKidLook: (code, look) => updateDoc(doc(db, "kids", code), { look, lookAt: Date.now() }),
   // write only the classes that changed, delete removed ones
+  // delete the account and everything it owns (call right after reauth). school = the user's school, or null
+  async deleteAccount(classIds, school) {
+    dead = true;
+    try {
+      const me = uid, mine = k => query(collection(db, k), where("owner", "==", me));
+      for (const u of [unsub, unsubMe, unsubKids, unsubThreads, unsubSubs, unsubSchool, unsubReq, unsubReqs]) if (u) u();
+      unsub = unsubMe = unsubKids = unsubThreads = unsubSubs = unsubSchool = unsubReq = unsubReqs = null;
+      for (const d of (await getDocs(mine("kids"))).docs) { await purgeThread(d.id); await deleteDoc(d.ref); }
+      await wipe(mine("threads"));
+      for (const id of classIds) await purgeClass(id);
+      for (const k of ["subs", "hw"]) await wipe(mine(k));
+      await wipe(mine("classes"));
+      if (school && school.owner === me) { if (school.inv) await deleteDoc(doc(db, "invites", school.inv)).catch(() => {}); for (const k of ["reqs", "stats"]) await wipe(collection(db, "schools", school.code, k)).catch(() => {}); await deleteDoc(doc(db, "schools", school.code)); }
+      else if (school) { await deleteDoc(doc(db, "schools", school.code, "stats", me)).catch(() => {}); await updateDoc(doc(db, "schools", school.code), { ["teachers." + me]: deleteField() }).catch(() => {}); }
+      await deleteDoc(doc(db, "parents", me)).catch(() => {});
+      await deleteDoc(doc(db, "users", me));
+      last.clear(); lastKid.clear(); kidLookAt.clear();
+      await deleteUser(auth.currentUser);
+    } finally { dead = false; }
+  },
   sync(classes) {
-    if (!uid) return;
+    if (!uid || dead) return;
     const ids = new Set();
     for (const c of classes) {
       ids.add(c.id);
@@ -255,7 +285,7 @@ const Cloud = {
       last.set(c.id, j);
       setDoc(doc(db, "classes", c.id), { ...strip(c), owner: uid, updatedAt: serverTimestamp() }).catch(e => window.dispatchEvent(new CustomEvent("cloud-error", { detail: e })));
     }
-    for (const id of [...last.keys()]) if (!ids.has(id)) { last.delete(id); deleteDoc(doc(db, "classes", id)).catch(() => {}); }
+    for (const id of [...last.keys()]) if (!ids.has(id)) { last.delete(id); purgeClass(id).finally(() => deleteDoc(doc(db, "classes", id)).catch(() => {})); }
   }
 };
 window.Cloud = Cloud;
