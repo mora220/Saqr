@@ -60,8 +60,8 @@ export default {
     // 1) لازم يكون معلم مسجّل دخول في صقر (مش زائر ولا ولي أمر بكود)
     let user;
     try { user = await verifyFirebase((req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "")); }
-    catch (e) { return out(401, { error: "auth", message: "سجّل دخولك في صقر الأول" }); }
-    if (user.firebase && user.firebase.sign_in_provider === "anonymous") return out(403, { error: "auth", message: "الخدمة للمعلمين بس" });
+    catch (e) { return out(401, { error: "auth", message: "سجّل دخولك في صقر أولاً" }); }
+    if (user.firebase && user.firebase.sign_in_provider === "anonymous") return out(403, { error: "auth", message: "الخدمة للمعلمين فقط" });
 
     if (url.pathname === "/book") return book(req, env, user, out);
 
@@ -75,7 +75,7 @@ export default {
     // 3) حد يومي لكل معلم
     const limit = parseInt(env.DAILY_LIMIT || "40", 10), day = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);   // يوم الرياض
     const qk = `q:${user.sub}:${day}`, used = env.SAQR_AI_KV ? parseInt(await env.SAQR_AI_KV.get(qk) || "0", 10) : 0;
-    if (used >= limit) return out(429, { error: "limit", message: `خلصت طلبات النهارده (${limit}) — ترجع بكرة إن شاء الله`, limit, used });
+    if (used >= limit) return out(429, { error: "limit", message: `انتهت طلبات اليوم (${limit}) — تتجدد غداً إن شاء الله`, limit, used });
 
     // 4) نجهّز الأسئلة
     const task = `المادة: «${subject}» — الصف: «${grade}»${term ? ` — ${term}` : ""}.
@@ -102,10 +102,10 @@ ${notes ? `ملاحظات المعلم (عن الأسئلة فقط): ${notes}` :
       }
       if (data) break;
     }
-    if (!data) { console.log("saqr-ai failed:", last); return out(502, { error: "busy", message: "الخدمة عليها ضغط دلوقتي — جرّب كمان دقيقة", detail: last.slice(0, 300) }); }
+    if (!data) { console.log("saqr-ai failed:", last); return out(502, { error: "busy", message: "الخدمة مزدحمة الآن — حاول بعد دقيقة", detail: last.slice(0, 300) }); }
 
     const units = parseUnits(data);
-    if (!units.length) return out(502, { error: "empty", message: "ماطلعتش أسئلة — اكتب اسم الوحدة أو الدرس زي الكتاب" });
+    if (!units.length) return out(502, { error: "empty", message: "لم تظهر أسئلة — اكتب اسم الوحدة أو الدرس كما في الكتاب" });
     if (env.SAQR_AI_KV) await env.SAQR_AI_KV.put(qk, String(used + 1), { expirationTtl: 3 * 86400 });
     return out(200, { units, used: used + 1, limit });
   }
@@ -124,25 +124,25 @@ const G = "https://generativelanguage.googleapis.com";
 async function book(req, env, user, out) {
   let b; try { b = JSON.parse(decodeURIComponent(req.headers.get("X-Saqr-Book") || "")); } catch (e) { return out(400, { error: "bad-input" }); }
   const size = parseInt(req.headers.get("Content-Length") || "0", 10);
-  if (!size || !req.body) return out(400, { error: "bad-input", message: "اختار ملف الكتاب" });
+  if (!size || !req.body) return out(400, { error: "bad-input", message: "اختر ملف الكتاب" });
   if (size > 50 * 1048576) return out(413, { error: "big", message: "الملف أكبر من 50 MB — قسّمه" });
   const subject = clean(b.subject, 30), grade = clean(b.grade, 30), term = clean(b.term, 20), scope = clean(b.scope, 100), range = clean(b.range, 20).replace(/[^0-9\-– ,]/g, "");
   const n = Math.min(10, Math.max(1, parseInt(b.n, 10) || 5)), mcq = b.mcq !== false;
   const limit = parseInt(env.BOOK_LIMIT || "6", 10), day = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
   const bk = `b:${user.sub}:${day}`, used = env.SAQR_AI_KV ? parseInt(await env.SAQR_AI_KV.get(bk) || "0", 10) : 0;
-  if (used >= limit) return out(429, { error: "limit", message: `خلص عدد الكتب المسموح النهارده (${limit}) — ترجع بكرة إن شاء الله` });
+  if (used >= limit) return out(429, { error: "limit", message: `انتهى عدد الكتب المسموح به اليوم (${limit}) — تتجدد غداً إن شاء الله` });
   // 1) رفع الملف لجوجل (بيتمسح بعد ما الأسئلة تطلع)
   const pdf = await req.arrayBuffer();
-  if (pdf.byteLength < 100 || new TextDecoder().decode(pdf.slice(0, 5)) !== "%PDF-") return out(400, { error: "bad-input", message: "الملف ده مش PDF" });
+  if (pdf.byteLength < 100 || new TextDecoder().decode(pdf.slice(0, 5)) !== "%PDF-") return out(400, { error: "bad-input", message: "هذا الملف ليس PDF" });
   const st = await fetch(`${G}/upload/v1beta/files`, { method: "POST", headers: { "x-goog-api-key": env.GEMINI_KEY, "X-Goog-Upload-Protocol": "resumable", "X-Goog-Upload-Command": "start",
     "X-Goog-Upload-Header-Content-Length": String(pdf.byteLength), "X-Goog-Upload-Header-Content-Type": "application/pdf", "Content-Type": "application/json" }, body: JSON.stringify({ file: { display_name: "saqr-book" } }) });
   const upUrl = st.headers.get("x-goog-upload-url");
-  if (!st.ok || !upUrl) { console.log("book start", st.status, await st.text().catch(() => "")); return out(502, { error: "busy", message: "تعذّر رفع الكتاب — جرّب تاني" }); }
+  if (!st.ok || !upUrl) { console.log("book start", st.status, await st.text().catch(() => "")); return out(502, { error: "busy", message: "تعذّر رفع الكتاب — حاول مرة أخرى" }); }
   const up = await fetch(upUrl, { method: "POST", headers: { "X-Goog-Upload-Command": "upload, finalize", "X-Goog-Upload-Offset": "0" }, body: pdf });
   let f = ((await up.json().catch(() => ({}))) || {}).file;
-  if (!f) return out(502, { error: "busy", message: "تعذّر رفع الكتاب — جرّب تاني" });
+  if (!f) return out(502, { error: "busy", message: "تعذّر رفع الكتاب — حاول مرة أخرى" });
   for (let i = 0; i < 30 && f.state === "PROCESSING"; i++) { await new Promise(z => setTimeout(z, 4000)); f = await (await fetch(`${G}/v1beta/${f.name}`, { headers: { "x-goog-api-key": env.GEMINI_KEY } })).json(); }
-  if (f.state !== "ACTIVE") return out(502, { error: "read", message: "مقدرناش نقرا الملف — اتأكد إنه PDF فيه نص" });
+  if (f.state !== "ACTIVE") return out(502, { error: "read", message: "تعذّرت قراءة الملف — تأكد أنه PDF يحتوي على نص" });
   // 2) الأسئلة
   const task = `الملف المرفق كتاب مدرسي${subject ? ` لمادة «${subject}»` : ""}${grade ? ` — الصف «${grade}»` : ""}${term ? ` — ${term}` : ""}.
 ${scope ? `المطلوب فقط هذا الجزء من الكتاب: «${scope}» — تجاهل باقي الوحدات والدروس.` : ""}
@@ -168,13 +168,13 @@ ${mcq ? "اختيار من متعدد: الإجابة الصحيحة في a وث
     if (data) break;
   }
   fetch(`${G}/v1beta/${f.name}`, { method: "DELETE", headers: { "x-goog-api-key": env.GEMINI_KEY } }).catch(() => {});   // الملف ميتحفظش
-  if (!data) { console.log("book failed:", last); return out(502, { error: "busy", message: "الخدمة عليها ضغط دلوقتي — جرّب كمان دقيقة" }); }
+  if (!data) { console.log("book failed:", last); return out(502, { error: "busy", message: "الخدمة مزدحمة الآن — حاول بعد دقيقة" }); }
   let units = parseUnits(data);
   if (!units.length) { // الرد اتقطع؟ نحاول نقفل الـ JSON
     const txt = (((data.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text || "").join("") || "", k = txt.lastIndexOf("}]}");
     if (k > 0) units = parseUnits({ candidates: [{ content: { parts: [{ text: txt.slice(0, k + 3) + "]}" }] } }] });
   }
-  if (!units.length) return out(502, { error: "empty", message: "مالقيناش دروس — جرّب عدد أسئلة أقل أو حدد وحدة/صفحات" });
+  if (!units.length) return out(502, { error: "empty", message: "لم نجد دروساً — جرّب عدد أسئلة أقل أو حدد وحدة أو صفحات" });
   let title = ""; try { title = clean(JSON.parse((((data.candidates || [])[0] || {}).content || {}).parts.map(p => p.text || "").join("")).title, 60); } catch (e) {}
   if (env.SAQR_AI_KV) await env.SAQR_AI_KV.put(bk, String(used + 1), { expirationTtl: 3 * 86400 });
   return out(200, { title, units, used: used + 1, limit });

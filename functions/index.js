@@ -21,13 +21,13 @@ function buildMessages(b, a) {
   const out = [], name = a.name || "ابنك", pa = a.points || 0, pb = b.points || 0;
   const last = (a.recent || [])[0], sk = last && (last.e ? [last.e, last.nm || ""] : SKILLS[last.k]);
   if (pa > pb) {
-    out.push({ type: "pos", title: `⭐ ${name} خد نقطة!`, body: `${sk ? sk[0] + " " + sk[1] + " " : ""}(+${pa - pb}) — مجموعه ${pa} نقطة` });
-    if (levelIdx(pa) > levelIdx(pb)) out.push({ type: "pos", title: `🎉 ${name} ترقّى!`, body: `بقى «${LEVELS[levelIdx(pa)][1]}» 🦅` });
+    out.push({ type: "pos", title: `⭐ ${name} حصل على نقطة!`, body: `${sk ? sk[0] + " " + sk[1] + " " : ""}(+${pa - pb}) — مجموعه ${pa} نقطة` });
+    if (levelIdx(pa) > levelIdx(pb)) out.push({ type: "pos", title: `🎉 ${name} ترقّى!`, body: `أصبح «${LEVELS[levelIdx(pa)][1]}» 🦅` });
   } else if (pa < pb) {
     out.push({ type: "neg", title: `✋ ملاحظة على ${name}`, body: `${sk ? sk[0] + " " + sk[1] + " " : ""}(−${pb - pa})` });
   }
   if (a.today !== b.today && ["a", "l", "x"].includes(a.today)) {
-    const t = { a: `❌ ${name} غائب النهارده`, l: `⏰ ${name} اتأخر النهارده`, x: `📝 ${name} مستأذن النهارده` }[a.today];
+    const t = { a: `❌ ${name} غائب اليوم`, l: `⏰ ${name} تأخر اليوم`, x: `📝 ${name} مستأذن اليوم` }[a.today];
     out.push({ type: "att", title: t, body: a.className || "" });
   }
   const an = (a.anns || [])[0], bn = (b.anns || [])[0];
@@ -36,7 +36,7 @@ function buildMessages(b, a) {
   }
   const oldHw = new Set((b.hw || []).map(h => h.id));
   (a.hw || []).filter(h => !oldHw.has(h.id)).slice(0, 2).forEach(h => {
-    out.push({ type: "hw", title: `📘 واجب جديد لـ ${name}`, body: `«${h.t}» — ${h.n} سؤال، يتحل من صفحة الطالب في صقر`, tag: `hw-${h.id}` });
+    out.push({ type: "hw", title: `📘 واجب جديد لـ ${name}`, body: `«${h.t}» — ${h.n} سؤال، يُحل من صفحة الطالب في صقر`, tag: `hw-${h.id}` });
   });
   if (a.note && a.noteAt && a.noteAt !== b.noteAt) {
     out.push({ type: "note", title: `📝 رسالة من ${a.teacher ? "أ. " + a.teacher : "المعلم"}`, body: String(a.note).slice(0, 180) });
