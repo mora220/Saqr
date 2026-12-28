@@ -60,9 +60,10 @@ function mergeInto(target, data, dotted) {
     o[last] = applyVal(o[last], v);
   }
 }
-function guard(op, path, before, after) {
+const who = u => (u ? { uid: u.uid, email: u.email, verified: !!u.emailVerified, anon: !!u.isAnonymous, at: u.at || 0 } : null);
+function guard(op, path, before, after, afterDB) {
   const u = getAuth().currentUser;
-  const err = check(op, path, before, after, u ? { uid: u.uid } : null, p => DB[p]);
+  const err = check(op, path, before, after, who(u), p => DB[p], p => (afterDB || DB)[p]);
   if (err) { const e = new Error("Missing or insufficient permissions. (" + op + " " + path + ": " + err + ")"); e.code = "permission-denied"; console.warn("[mock rules]", e.message); throw e; }
 }
 const snapDoc = (path) => ({ id: path.split("/").pop(), ref: { type: "doc", path }, exists: () => DB[path] !== undefined, data: () => (DB[path] === undefined ? undefined : clone(DB[path])), metadata: { hasPendingWrites: false, fromCache: false } });
@@ -84,11 +85,21 @@ export async function updateDoc(ref, data) {
   DB[ref.path] = next; dirty.add(ref.path); persist();
 }
 export async function deleteDoc(ref) { const before = DB[ref.path]; if (before === undefined) return; guard("delete", ref.path, before, null); delete DB[ref.path]; dirty.add(ref.path); persist(); }
+// atomic like the real one: every write is checked against the state before the batch (get) and after it (getAfter)
 export function writeBatch() {
   const ops = [];
-  return { set: (r, d, o) => ops.push(() => setDoc(r, d, o)), update: (r, d) => ops.push(() => updateDoc(r, d)), delete: r => ops.push(() => deleteDoc(r)),
-    commit: async () => { for (const f of ops) await f(); } };
+  return { set: (r, d, o) => ops.push([r.path, d, o && o.merge ? "merge" : "set"]), update: (r, d) => ops.push([r.path, d, "update"]), delete: r => ops.push([r.path, null, "delete"]),
+    commit: async () => {
+      const N = { ...DB }, seen = new Set();
+      for (const [p, d, k] of ops) { seen.add(p);
+        if (k === "delete") { delete N[p]; continue; }
+        const next = k !== "set" && N[p] ? clone(N[p]) : {}; mergeInto(next, d, k === "update"); N[p] = next; }
+      for (const p of seen) guard(N[p] === undefined ? "delete" : DB[p] === undefined ? "create" : "update", p, DB[p], N[p], N);
+      for (const p of seen) { if (N[p] === undefined) delete DB[p]; else DB[p] = N[p]; dirty.add(p); }
+      persist();
+    } };
 }
+export const disableNetwork = async () => {}, enableNetwork = async () => {};
 
 function runQuery(q) {
   const depth = q.path.split("/").length + 1;
@@ -126,6 +137,6 @@ export function onSnapshot(ref, a, b, c) {
 function checkList(q) {
   // list rules are checked against every matching document (strict version of Firestore's "query must be provable")
   const u = getAuth().currentUser;
-  for (const p of runQuery(q)) { const e = check("list", p, DB[p], null, u ? { uid: u.uid } : null, x => DB[x]); if (e) { const er = new Error("Missing or insufficient permissions. (list " + p + ": " + e + ")"); er.code = "permission-denied"; console.warn("[mock rules]", er.message); throw er; } }
+  for (const p of runQuery(q)) { const e = check("list", p, DB[p], null, who(u), x => DB[x], x => DB[x]); if (e) { const er = new Error("Missing or insufficient permissions. (list " + p + ": " + e + ")"); er.code = "permission-denied"; console.warn("[mock rules]", er.message); throw er; } }
 }
 function fire() { for (const L of [...listeners]) setTimeout(() => L.run(), 0); }

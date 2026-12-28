@@ -709,6 +709,12 @@ body.board .wscene{min-height:72vh}
 .schme{display:flex;gap:10px;align-items:center;background:#e8faf1;border-radius:16px;padding:10px 12px}.schme .grow{flex:1}.schme small{display:block;color:var(--muted);font-weight:600}
 .schcode{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#1b2a4a,#27407a);color:#fff;border-radius:18px;padding:10px 14px}
 .schcode .grow{flex:1}.schcode small{opacity:.8;display:block;font-weight:600}.schcode b{font-size:1.7rem;letter-spacing:5px;color:#ffc93c;display:block;text-align:right}
+.schcode{flex-wrap:wrap}.schcode b.off{font-size:1.05rem;letter-spacing:0;color:#ffb3b3}
+.schbtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.schbtns .btn{flex:1;min-width:110px;font-size:.92rem}
+.schreq{background:#fff8e3;border:2px solid #ffd96b;border-radius:18px;padding:12px 14px;margin-top:12px}.schreq h3{margin:0 0 6px}
+.schreq .li{background:#fff;flex-wrap:wrap}.schreq small[dir=ltr]{text-align:right;word-break:break-all}
+.schsafe{background:#eef6ff;border-radius:16px;padding:10px 12px;margin-top:10px;font-weight:600;font-size:.92rem;line-height:1.7}
+.schcard{background:#f6f8fd;border-radius:18px;padding:14px;text-align:center;margin:10px 0}.schcard b{display:block;font-size:1.25rem}.schcard small{display:block;color:var(--muted);font-weight:700;word-break:break-all}
 .schk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .schk>div{background:linear-gradient(135deg,#f6f3ff,#eef6ff);border-radius:16px;padding:10px 6px;text-align:center}
 .schk span{font-size:1.3rem;display:block}.schk b{display:block;font-size:1.45rem;line-height:1.2}.schk small{color:var(--muted);font-weight:700;font-size:.75rem}
@@ -1218,6 +1224,7 @@ body.board .klqt,body.board .rlq .qtext{font-size:2.6rem}
     <div id="loginBtns"><p class="tlabel">👨‍🏫 دخول المعلم</p><button class="gbtn" id="gBtn"><svg viewBox="0 0 48 48" width="24" height="24"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>الدخول بحساب جوجل</button>
       <div class="lalt"><button class="obtn" id="emailBtn">✉️ الدخول بالإيميل</button></div>
       <p class="tlabel" style="margin-top:16px">أو</p><div class="lalt"><button class="kbtn" id="kidBtn" style="margin-top:0">🎒 أنا طالب</button><button class="kbtn" id="parBtn" style="margin-top:0;background:linear-gradient(135deg,#7ee0b0,#22b573)">👨‍👩‍👦 أنا ولي أمر</button></div>
+      <div class="lalt"><button class="obtn" id="admBtn">🏫 أنا مدير المدرسة</button></div>
       <button class="lguest" id="guestBtn">جرّب بدون حساب (على هذا الجهاز فقط)</button>
       <a class="lguest" href="about.html" style="display:block;opacity:.65;font-size:.92rem;margin-top:0">تعرّف على صقر ←</a></div>
     <form id="emailForm" class="lform" hidden>
@@ -1228,6 +1235,14 @@ body.board .klqt,body.board .rlq .qtext{font-size:2.6rem}
       <button class="gbtn" type="submit" id="eGo">دخول</button>
       <div class="lrow"><button type="button" class="lguest" id="eForgot">نسيت كلمة المرور؟</button><button type="button" class="lguest lback">↩ رجوع</button></div>
     </form>
+    <div id="admForm" class="lform" hidden>
+      <p class="tlabel" style="margin:0">🏫 دخول مدير المدرسة</p>
+      <p style="margin:0;opacity:.9">أول مرة؟ ادخل بحسابك وأنشئ مدرستك. بعد كده لوحة المدرسة بتفتحلك على طول.</p>
+      <button class="gbtn" type="button" id="admG">الدخول بحساب جوجل</button>
+      <button class="obtn" type="button" id="admE">✉️ الدخول بالإيميل</button>
+      <p style="margin:0;opacity:.75;font-size:.9rem">🔒 ادخل بحسابك الشخصي ومتشاركش كلمة المرور مع حد — محدش بينضم للمدرسة غير بموافقتك.</p>
+      <div class="lrow"><button type="button" class="lguest lback">↩ رجوع</button></div>
+    </div>
     <form id="kidForm" class="lform" hidden>
       <p style="margin:0;opacity:.9">اكتب الكود اللي إداهولك المعلم</p>
       <input class="lin" id="kCode" maxlength="6" placeholder="ABC123" dir="ltr" autocomplete="off" autocapitalize="characters" style="letter-spacing:6px;text-align:center;font-size:1.5rem;text-transform:uppercase">
@@ -2548,7 +2563,7 @@ function openSettings(){
       ${row("ann","megaphone","#ff5d5d","إعلانات أولياء الأمور",`${(cls().anns||[]).length} إعلان في الفصل ده`)}
     </div>
     <div class="sgh">المدرسة</div><div class="sgrp">
-      ${row("school","school","#1b2a4a","المدرسة",SCHOOL?(isPrincipal()?`لوحة المدير · ${esc(SCHOOL.name)}`:esc(SCHOOL.name)):"لوحة المدير، أو انضم لمدرستك بالكود")}
+      ${row("school","school","#1b2a4a","المدرسة",SCHOOL?(isPrincipal()?`لوحة المدير · ${esc(SCHOOL.name)}${pendReqs().length?` · 🔔 ${pendReqs().length} طلب انضمام`:""}`:esc(SCHOOL.name)):SREQ?"⏳ طلبك مستني موافقة المدير":"لوحة المدير، أو انضم لمدرستك بالكود")}
     </div>
     <div class="sgh">الحصة</div><div class="sgrp">
       ${row("install","download","#1b2a4a","ثبّت صقر كتطبيق",isStandalone()?"✅ متثبّت — انت فاتحه كتطبيق":"على الكمبيوتر (ويندوز وماك) والموبايل — يفتح بضغطة من سطح المكتب")}
@@ -4768,12 +4783,36 @@ function openParentReport(){ const k=PKIDS[PVIEW]; if(!k) return;
 addEventListener("resize",()=>fitPreviews());
 
 /* ---------- school / principal dashboard ---------- */
-let SCHOOL_CODE=null, SCHOOL=null, STATS=[], unStats=null;
+// schools/{رقم عشوائي}: المدير صاحبها. المعلم بيبعت طلب بكود دعوة مؤقت، والمدير بيوافق (firestore.rules هي اللي بتفرض ده)
+let SCHOOL_CODE=null, SCHOOL=null, STATS=[], unStats=null, REQS=[], reqSid=null, SREQ=null, SREQ_ST=null;
+let ADMIN_GO=false, WAS_ADMIN=false, HOME_SCH=false, HOME_OPENED=false, JOIN_CODE=null, ANN_DRAFT="";
+const INV_DAYS=7;
 const isPrincipal=()=>!!(SCHOOL && USER && SCHOOL.owner===USER.uid);
-function setSchoolCode(code){ if(code===SCHOOL_CODE) return; SCHOOL_CODE=code||null; SCHOOL=null;
-  Cloud.watchSchool(SCHOOL_CODE, sc=>{ const was=SCHOOL; SCHOOL=sc;
-    if(sc && USER && !(USER.uid in (sc.teachers||{}))){ if(was) toast("🏫 اتشلت من المدرسة"); Cloud.leaveSchool(sc.code).catch(()=>{}); SCHOOL=null; }
+const pendReqs=()=>isPrincipal()?REQS.filter(r=>r.st==="w").sort((a,b)=>a.at-b.at):[];
+const myName=()=>((USER&&(USER.displayName||(USER.email||"").split("@")[0]))||"معلم").slice(0,60);
+const genInv=()=>(genCode()+genCode()).slice(0,8), showInv=c=>c.slice(0,4)+"-"+c.slice(4);
+const invOn=sc=>!!(sc.inv && sc.invExp>Date.now());
+function resetSchool(){ SCHOOL_CODE=null; SCHOOL=null; STATS=[]; REQS=[]; reqSid=null; SREQ=null; SREQ_ST=null; lastStats=""; HOME_OPENED=false; WAS_ADMIN=false; ANN_DRAFT=""; if(unStats) unStats(); unStats=null; }
+const schoolErr=e=>e.code==="permission-denied"?"مش مسموح — جرّب تحدّث الصفحة، ولو استمرت كلّم المطور":e.code==="unavailable"?"مفيش اتصال بالإنترنت":authMsg(e);
+function setSchoolCode(code){ if((code||null)===SCHOOL_CODE) return; SCHOOL_CODE=code||null; SCHOOL=null;
+  Cloud.watchSchool(SCHOOL_CODE, (sc,gone)=>{ const was=SCHOOL, wasBoss=isPrincipal(); SCHOOL=sc;
+    if(gone || (sc && USER && !(USER.uid in (sc.teachers||{})) && sc.owner!==USER.uid)){ if(was) toast("🏫 مابقتش عضو في المدرسة"); SCHOOL=null; SCHOOL_CODE=null; Cloud.watchSchool(null); Cloud.forgetSchool().catch(()=>{}); }
+    watchReqs();
+    if(was && !wasBoss && isPrincipal()) toast("🏫 بقيت مدير «"+SCHOOL.name+"»");
     if(MODE==="cloud" && kidsReady) Cloud.syncKids(kidPayloads()); syncSchoolStats();
+    if($("#sheet .schv")) openSchool();
+    else if(HOME_SCH && !HOME_OPENED && isPrincipal() && !$("#ov").classList.contains("show")) openSchool();
+    if(SCHOOL) HOME_OPENED=true; }); }
+// المدير: طلبات الانضمام
+function watchReqs(){ const sid=isPrincipal()?SCHOOL.code:null; if(sid===reqSid) return; reqSid=sid; REQS=[];
+  Cloud.listenReqs(sid,l=>{ const old=new Set(pendReqs().map(r=>r.uid)); REQS=l; const nw=pendReqs().filter(r=>!old.has(r.uid));
+    if(nw.length && !$("#sheet .schv")){ SFX.msg(); toast(nw.length===1?`🏫 ${nw[0].name} طالب ينضم للمدرسة`:`🏫 ${nw.length} طلبات انضمام للمدرسة`); }
+    drawReqs(); }); }
+// المعلم: متابعة طلبه
+function setSchoolReq(sid){ if(sid===SREQ) return; SREQ=sid; SREQ_ST=sid?"w":null;
+  Cloud.watchReq(sid,async st=>{ if(SREQ!==sid) return; SREQ_ST=st;
+    if(st==="ok"){ Cloud.watchReq(null); SREQ=null; try{ await Cloud.finishJoin(sid); SFX.level(); toast("🏫 المدير وافق — بقيت عضو في المدرسة"); }catch(e){} return; }
+    if(st===null){ Cloud.watchReq(null); SREQ=null; Cloud.cancelReq(sid).catch(()=>{}); }
     if($("#sheet .schv")) openSchool(); }); }
 function teacherStats(){ const wk=weekStart(new Date()), end=new Date(Date.now()+DAY), today=new Date().toDateString();
   return {name:(USER&&(USER.displayName||USER.email))||"معلم", classes:S.classes.map(c=>{ const T=statsFor(c,wk,end).tot, hwW=(c.hw||[]).filter(h=>h.at>=+wk);
@@ -4789,6 +4828,7 @@ function openSchool(){
   if(MODE!=="cloud"){ openSheet(`<h2>🏫 المدرسة</h2><div class="mempty">${emo("🏫")}<b>لوحة المدرسة للمدير</b><p class="hint">سجّل دخولك عشان تنشئ مدرستك أو تنضم لمدرستك بكود المدير.</p><button class="btn pri" id="scIn">تسجيل الدخول</button></div>`);
     $("#scIn").onclick=()=>{ closeSheet(); showLogin(); }; return; }
   if(SCHOOL_CODE && !SCHOOL){ openSheet(`<div class="schv"><h2>🏫 المدرسة</h2><p class="hint" style="text-align:center;padding:30px">لحظة…</p></div>`); return; }
+  if(!SCHOOL && SREQ) return openSchoolWait();
   if(!SCHOOL) return openSchoolJoin();
   if(isPrincipal()) return openSchoolDash();
   const anns=SCHOOL.anns||[];
@@ -4796,29 +4836,76 @@ function openSchool(){
     <div class="schme"><span class="big-e">${emo("✅")}</span><div class="grow"><b>إنت عضو في المدرسة</b><small>المدير بيشوف ملخص بالأرقام لفصولك (النقاط والحضور والواجبات، وأسماء أول ٣ في صدارة الأسبوع)</small></div></div>
     ${anns.length?`<div class="rsec"><h3>📢 إعلانات المدرسة</h3>${anns.map(a=>`<div class="ann"><p>${esc(a.t)}</p><small>${esc(msgWhen(a.at))}</small></div>`).join("")}<p class="hint">إعلانات المدرسة بتوصل لأولياء أمور طلابك كمان</p></div>`:""}
     <div class="row" style="margin-top:14px"><button class="btn red" id="scLeave">مغادرة المدرسة</button></div></div>`, ()=>setTab("home"));
-  $("#scLeave").onclick=()=>ask(`تغادر «${SCHOOL.name}»؟`,async()=>{ try{ await Cloud.leaveSchool(SCHOOL.code); }catch(e){} SCHOOL_CODE=null; SCHOOL=null; Cloud.watchSchool(null); closeSheet(); toast("خرجت من المدرسة"); });
+  $("#scLeave").onclick=()=>ask(`تغادر «${SCHOOL.name}»؟`,async()=>{ try{ await Cloud.leaveSchool(SCHOOL.code); }catch(e){} resetSchool(); Cloud.watchSchool(null); closeSheet(); toast("خرجت من المدرسة"); });
 }
-function openSchoolJoin(){
-  openSheet(`<div class="schv"><h2>🏫 المدرسة</h2><p class="hint">اربط فصولك بمدرستك عشان المدير يتابع الأداء ويبعت إعلانات لكل أولياء الأمور.</p>
-    <div class="schopt"><b>👩‍🏫 أنا معلم — عندي كود المدرسة</b><div class="row" style="gap:6px;margin-top:6px"><input class="field" id="scCode" maxlength="6" dir="ltr" placeholder="ABC123" style="flex:1;letter-spacing:4px;text-align:center;text-transform:uppercase;font-size:1.2rem"><button class="btn pri" id="scJoin">انضمام</button></div></div>
-    <div class="schopt"><b>🧑‍💼 أنا المدير — إنشاء مدرسة جديدة</b><div class="row" style="gap:6px;margin-top:6px"><input class="field" id="scName" maxlength="50" placeholder="اسم المدرسة" style="flex:1"><button class="btn vio" id="scNew">إنشاء</button></div>
-      <small class="hint">هتاخد كود تبعته للمعلمين، وتشوف لوحة المدرسة كلها</small></div>
-    <p class="hint" id="scMsg"></p></div>`, ()=>setTab("home"));
-  $("#scJoin").onclick=async()=>{ const code=normCode($("#scCode").value); if(code.length!==6){ $("#scMsg").textContent="الكود 6 حروف وأرقام"; return; }
+function openSchoolWait(){ const no=SREQ_ST==="no", sid=SREQ;
+  openSheet(`<div class="schv"><h2>🏫 المدرسة</h2><div class="mempty">${emo(no?"✋":"⏳")}<b>${no?"المدير ما وافقش على الطلب":"طلبك وصل للمدير"}</b>
+    <p class="hint">${no?"لو ده بالغلط، كلّم المدير يسمحلك تبعت طلب جديد من لوحة المدرسة.":"أول ما يوافق هتنضم لوحدك، ومش محتاج تعمل حاجة. لحد ساعتها المدير مش شايف أي حاجة من فصولك."}</p>
+    <button class="btn ${no?"pri":"red"}" id="swX">${no?"تمام":"إلغاء الطلب"}</button></div></div>`,()=>setTab("home"));
+  $("#swX").onclick=async()=>{ Cloud.watchReq(null); SREQ=null; SREQ_ST=null; closeSheet(); try{ await Cloud.cancelReq(sid); }catch(e){} }; }
+// حساب بالإيميل لازم يتأكد قبل ما ينشئ مدرسة أو ينضم (حسابات جوجل متأكدة لوحدها)
+function needVerify(next){ if(Cloud.isVerified()) return false;
+  openSheet(`<div><h2>📩 أكّد إيميلك الأول</h2><p class="hint" style="font-size:1rem">عشان محدش يدخل المدرسة بإيميل مش بتاعه، لازم نتأكد إن الإيميل ده ليك:</p>
+    <div class="schcard"><b dir="ltr" style="font-size:1.05rem;word-break:break-all">${esc(USER.email||"")}</b></div>
+    <div class="row"><button class="btn pri" id="nvS">ابعتلي رابط التأكيد</button><button class="btn" id="nvC">أكّدته خلاص ✔</button></div><p class="hint" id="nvM"></p></div>`,()=>setTab("home"));
+  $("#nvS").onclick=async()=>{ const b=$("#nvS"); b.disabled=true; try{ await Cloud.sendVerify(); $("#nvM").textContent="📩 بعتنالك الرابط — افتحه من إيميلك (وبص في الرسائل غير المرغوبة) وارجع دوس «أكّدته خلاص»"; }catch(e){ $("#nvM").textContent=authMsg(e); b.disabled=false; } };
+  $("#nvC").onclick=async()=>{ const b=$("#nvC"); b.disabled=true; try{ if(await Cloud.checkVerified()){ SFX.pos(); toast("✅ إيميلك اتأكد"); return next(); } $("#nvM").textContent="لسه ماتأكدش — افتح الرابط اللي في الإيميل الأول"; }catch(e){ $("#nvM").textContent=authMsg(e); } b.disabled=false; };
+  return true; }
+// تأكيد الهوية قبل العمليات الحساسة (القواعد بترفض لو آخر دخول من أكتر من 10 دقايق)
+function confirmMe(title,note,go){ const g=Cloud.usesGoogle();
+  openSheet(`<div><h2>🔐 ${title}</h2><p class="hint" style="font-size:1rem">${note}</p>
+    ${g?"":`<input class="field" id="cmP" type="password" dir="ltr" placeholder="كلمة المرور" autocomplete="current-password">`}
+    <div class="row" style="margin-top:12px"><button class="btn pri" id="cmG">${g?"أكّد بحساب جوجل":"تأكيد"}</button><button class="btn" id="cmX">إلغاء</button></div><p class="hint" id="cmM"></p></div>`,()=>setTab("home"));
+  $("#cmX").onclick=()=>openSchool();
+  $("#cmG").onclick=()=>{ const v=g?undefined:$("#cmP").value; if(!g&&!v){ $("#cmM").textContent="اكتب كلمة المرور"; return; }
+    $("#cmG").disabled=true; let pr; try{ pr=Cloud.reauth(v); }catch(e){ pr=Promise.reject(e); }
+    pr.then(go).catch(e=>{ const m=$("#cmM"); if(m){ m.textContent=e.code==="auth/invalid-credential"||e.code==="auth/wrong-password"?"كلمة المرور غلط":schoolErr(e); $("#cmG").disabled=false; } }); }; }
+function openSchoolJoin(pre){
+  const T=`<div class="schopt"><b>👩‍🏫 أنا معلم — عندي كود المدرسة</b><div class="row" style="gap:6px;margin-top:6px"><input class="field" id="scCode" maxlength="9" dir="ltr" placeholder="ABCD-1234" autocomplete="off" style="flex:1;letter-spacing:3px;text-align:center;text-transform:uppercase;font-size:1.2rem"><button class="btn pri" id="scJoin">التالي</button></div></div>`,
+    M=`<div class="schopt"><b>🧑‍💼 أنا المدير — إنشاء مدرسة جديدة</b><div class="row" style="gap:6px;margin-top:6px"><input class="field" id="scName" maxlength="50" placeholder="اسم المدرسة" style="flex:1"><button class="btn vio" id="scNew">إنشاء</button></div>
+      <small class="hint">هتاخد كود دعوة مؤقت للمعلمين، ومحدش بينضم غير بموافقتك</small></div>`;
+  openSheet(`<div class="schv"><h2>🏫 المدرسة</h2><p class="hint">اربط فصولك بمدرستك عشان المدير يتابع الأداء ويبعت إعلانات لكل أولياء الأمور.</p>${WAS_ADMIN?M+T:T+M}<p class="hint" id="scMsg"></p></div>`, ()=>setTab("home"));
+  const msg=t=>{ const m=$("#scMsg"); if(m) m.textContent=t; };
+  const look=async()=>{ const code=normCode($("#scCode").value); if(code.length!==8){ msg(code.length===6?"ده كود قديم — اطلب من المدير كود جديد (8 حروف وأرقام)":"الكود 8 حروف وأرقام"); return; }
+    if(needVerify(()=>openSchoolJoin(code))) return;
     $("#scJoin").disabled=true;
-    try{ const sc=await Cloud.findSchool(code); if(!sc){ $("#scMsg").textContent="الكود ده مش موجود — اتأكد منه مع المدير"; return; }
-      await Cloud.joinSchool(code,USER.displayName||USER.email||"معلم"); setSchoolCode(code); SFX.level(); confetti(innerWidth/2,innerHeight/3,100); toast(`🏫 انضميت لـ «${sc.name}»`); closeSheet(); }
-    catch(e){ $("#scMsg").textContent="تعذّر الانضمام: "+(e.code||e.message); } finally{ const b=$("#scJoin"); if(b) b.disabled=false; } };
-  $("#scNew").onclick=async()=>{ const name=$("#scName").value.trim(); if(!name){ $("#scMsg").textContent="اكتب اسم المدرسة"; return; }
+    try{ const v=await Cloud.findInvite(code); if(!v) return msg("الكود ده مش موجود أو المدير غيّره — اطلب منه الكود الجديد"); if(v.exp<Date.now()) return msg("الكود ده انتهى — اطلب من المدير كود جديد"); confirmJoin(code,v); }
+    catch(e){ msg(schoolErr(e)); } finally{ const b=$("#scJoin"); if(b) b.disabled=false; } };
+  $("#scJoin").onclick=look; if(pre){ $("#scCode").value=showInv(pre); look(); }
+  const mk=async name=>{ if(!name){ msg("اكتب اسم المدرسة"); return; }
+    if(needVerify(()=>{ openSchoolJoin(); $("#scName").value=name; mk(name); })) return;
     $("#scNew").disabled=true;
-    try{ let code=genCode(); for(let i=0;i<4 && await Cloud.findSchool(code);i++) code=genCode();
-      await Cloud.createSchool(code,name.slice(0,50),USER.displayName||USER.email||"المدير"); setSchoolCode(code); SFX.level(); confetti(innerWidth/2,innerHeight/3,140); toast("🏫 اتعملت المدرسة — ابعت الكود للمعلمين"); }
-    catch(e){ $("#scMsg").textContent="تعذّر الإنشاء: "+(e.code||e.message); const b=$("#scNew"); if(b) b.disabled=false; } };
+    try{ const sid=await Cloud.createSchool(name.slice(0,50),myName(),genInv(),Date.now()+INV_DAYS*DAY); if(WAS_ADMIN) Cloud.saveMe({home:"school"}).catch(()=>{}); HOME_OPENED=true; setSchoolCode(sid); SFX.level(); confetti(innerWidth/2,innerHeight/3,140); toast("🏫 اتعملت المدرسة — ابعت الدعوة للمعلمين"); }
+    catch(e){ msg("تعذّر الإنشاء: "+schoolErr(e)); const b=$("#scNew"); if(b) b.disabled=false; } };
+  $("#scNew").onclick=()=>mk($("#scName").value.trim());
 }
-function openSchoolDash(){ const sc=SCHOOL, code=sc.code;
+function confirmJoin(code,v){
+  openSheet(`<div><h2>🏫 دي مدرستك؟</h2><div class="schcard">${emo("🏫")}<b>${esc(v.name)}</b><small>المدير: ${esc(v.pname)}</small><small dir="ltr">${esc(v.pmail)}</small></div>
+    <p class="hint" style="font-size:.98rem">لو بيانات المدير صح ابعت الطلب. بعد ما يوافق هيشوف <b>ملخص أرقام</b> فصولك (النقاط والحضور والواجبات) والأسماء الأولى لأول ٣ في صدارة الأسبوع — مش هيشوف رسايلك ولا جوالات أولياء الأمور ولا يقدر يعدّل في فصولك.</p>
+    <b>اسمك اللي هيظهر للمدير</b><input class="field" id="cjN" maxlength="60" value="${esc(myName())}" style="margin-top:6px">
+    <div class="row" style="margin-top:12px"><button class="btn pri" id="cjY">إرسال الطلب</button><button class="btn" id="cjX">مش مدرستي</button></div><p class="hint" id="cjM"></p></div>`,()=>setTab("home"));
+  $("#cjX").onclick=()=>openSchoolJoin();
+  $("#cjY").onclick=async()=>{ const nm=$("#cjN").value.trim(); if(!nm){ $("#cjM").textContent="اكتب اسمك"; return; } $("#cjY").disabled=true;
+    try{ await Cloud.requestJoin(v.school,code,nm); SFX.pos(); setSchoolReq(v.school); openSchool(); }
+    catch(e){ const m=$("#cjM"); if(m){ m.textContent=e.code==="rejected"?"المدير رفض طلبك قبل كده — كلّمه يسمحلك تبعت طلب جديد":e.code==="permission-denied"?"الكود اتغيّر أو انتهى — اطلب من المدير الكود الجديد":schoolErr(e); $("#cjY").disabled=false; } } };
+}
+function drawReqs(){ const el=$("#scR"); if(!el||!isPrincipal()) return; const sid=SCHOOL.code, w=pendReqs(), no=REQS.filter(r=>r.st==="no");
+  el.innerHTML=(w.length?`<div class="schreq"><h3>🔔 طلبات انضمام (${w.length})</h3><p class="hint" style="margin:0 0 6px">راجع الاسم والإيميل، ووافق بس على اللي تعرفه.</p><div class="list">${w.map(r=>`<div class="li"><span class="tav">${esc(String(r.name).trim()[0]||"؟")}</span><div class="grow"><b>${esc(r.name)}</b><small dir="ltr">✔ ${esc(r.email)}</small></div><button class="btn pri" data-ry="${esc(r.uid)}">موافقة</button><button class="btn red" data-rn="${esc(r.uid)}">رفض</button></div>`).join("")}</div></div>`:"")
+    +(no.length?`<details class="schopt"><summary><b>مرفوضين (${no.length})</b></summary><div class="list" style="margin-top:8px">${no.map(r=>`<div class="li"><div class="grow"><b>${esc(r.name)}</b><small dir="ltr" style="word-break:break-all">${esc(r.email)}</small></div><button class="btn" data-rd="${esc(r.uid)}">السماح بطلب جديد</button></div>`).join("")}</div></details>`:"");
+  const act=(sel,k,f,ok)=>el.querySelectorAll(sel).forEach(b=>b.onclick=async()=>{ b.disabled=true; try{ await f(b.dataset[k]); toast(ok); }catch(e){ b.disabled=false; toast("تعذّر: "+schoolErr(e)); } });
+  act("[data-ry]","ry",t=>Cloud.acceptReq(sid,REQS.find(r=>r.uid===t)),"✅ انضم للمدرسة"); act("[data-rd]","rd",t=>Cloud.dropReq(sid,t),"يقدر يبعت طلب جديد");
+  el.querySelectorAll("[data-rn]").forEach(b=>b.onclick=()=>ask("رفض الطلب؟ مش هيقدر يبعت طلب تاني غير لما تسمحله.",()=>Cloud.rejectReq(sid,b.dataset.rn).catch(()=>toast("تعذّر الرفض")))); }
+function openTransfer(){ const sc=SCHOOL, l=Object.keys(sc.teachers||{}).filter(t=>t!==sc.owner);
+  openSheet(`<div><h2>🔑 نقل إدارة المدرسة</h2><p class="hint" style="font-size:1rem">لما المدير يتغيّر، انقل الإدارة لحساب المدير الجديد بدل ما تديله كلمة مرورك. إنت هتفضل عضو في المدرسة كمعلم.</p>
+    ${l.length?`<div class="list">${l.map(t=>`<div class="li"><span class="tav">${esc(String(sc.teachers[t]||"؟").trim()[0]||"؟")}</span><div class="grow"><b>${esc(sc.teachers[t]||"معلم")}</b></div><button class="btn vio" data-tr="${esc(t)}">اختيار</button></div>`).join("")}</div>`:`<div class="mempty"><b>لازم المدير الجديد ينضم للمدرسة الأول</b><p class="hint">ابعتله الدعوة ووافق على طلبه، وبعدين ارجع هنا.</p></div>`}
+    <button class="btn" id="trX" style="margin-top:12px">رجوع</button></div>`,()=>setTab("home"));
+  $("#trX").onclick=()=>openSchool();
+  document.querySelectorAll("[data-tr]").forEach(b=>b.onclick=()=>{ const t=b.dataset.tr, nm=sc.teachers[t]||"المعلم"; if(needVerify(openTransfer)) return;
+    confirmMe("تأكيد نقل الإدارة",`هتنقل إدارة «${esc(sc.name)}» لـ <b>${esc(nm)}</b>، ومش هتقدر ترجعها غير لو هو نقلها ليك. أكّد إنك المدير:`,async()=>{ await Cloud.transferSchool(sc,t); Cloud.saveMe({home:""}).catch(()=>{}); SFX.level(); toast("🔑 الإدارة اتنقلت لـ "+nm); openSchool(); }); }); }
+function openSchoolDash(){ const sc=SCHOOL, code=sc.code, on=invOn(sc);
   const draw=()=>{ const el=$("#scD"); if(!el) return;
     const tids=Object.keys(sc.teachers||{}), byT={}; STATS.forEach(x=>byT[x.uid]=x);
-    const classes=[]; STATS.filter(x=>tids.includes(x.uid)).forEach(x=>(x.classes||[]).forEach(c=>classes.push({...c,teacher:x.name,tid:x.uid})));
+    const classes=[]; STATS.filter(x=>tids.includes(x.uid)).forEach(x=>(x.classes||[]).forEach(c=>classes.push({...c,teacher:sc.teachers[x.uid]||x.name,tid:x.uid})));
     const sum=k=>classes.reduce((a,c)=>a+(c[k]||0),0), n=sum("n"), pos=sum("pos"), neg=sum("neg");
     const rated=classes.filter(c=>c.rate!=null), rate=rated.length?Math.round(rated.reduce((a,c)=>a+c.rate,0)/rated.length):null;
     const hwS=sum("hwSlots"), hwD=sum("hwDone");
@@ -4830,25 +4917,34 @@ function openSchoolDash(){ const sc=SCHOOL, code=sc.code;
       ${rank.length&&rank[0].pos?`<div class="rsec"><h3>🏆 أكتر الفصول تميّزاً الأسبوع ده</h3>${podiumHTML(rank.slice(0,3).map(c=>({n:c.name,p:c.pos,av:`<div class="clsav">${emo("🏫")}</div>`})),false)}
         <div class="list">${rank.map((c,i)=>`<div class="li"><span class="rk">${i+1}</span><div class="grow"><b>${esc(c.name)}</b><small>أ. ${esc(c.teacher)} · ${c.n} طالب${c.top&&c.top.length?" · 🏅 "+c.top.map(esc).join("، "):""}</small></div><span class="chip p">${(c.score).toFixed(1)} ⭐/طالب</span></div>`).join("")}</div></div>`
         :`<div class="mempty">${emo("📊")}<b>الأرقام هتظهر هنا</b><p class="hint">أول ما المعلمين ينضموا ويستخدموا صقر في فصولهم</p></div>`}
-      <div class="rsec"><h3>👩‍🏫 المعلمين</h3><div class="list">${tids.map(t=>{ const x=byT[t], nm=(x&&x.name)||sc.teachers[t]||"معلم", old=x&&Date.now()-x.at>7*DAY;
+      <div class="rsec"><h3>👩‍🏫 المعلمين</h3><div class="list">${tids.map(t=>{ const x=byT[t], nm=sc.teachers[t]||(x&&x.name)||"معلم", old=x&&Date.now()-x.at>7*DAY;
         const cs=(x&&x.classes)||[]; return `<div class="li"><span class="tav">${esc(String(nm).trim()[0]||"؟")}</span><div class="grow"><b>${esc(nm)}${t===sc.owner?` <span class="chip p">المدير</span>`:""}</b>
           <small>${x?`${cs.length} فصل · ${cs.reduce((a,c)=>a+c.n,0)} طالب · ⭐ ${cs.reduce((a,c)=>a+c.pos,0)} الأسبوع · ${old?"⚠️ ":""}آخر نشاط ${esc(msgWhen(x.at))}`:"لسه مافتحش صقر بعد الانضمام"}</small></div>
           ${t!==sc.owner?`<button class="btn red" data-rt="${esc(t)}">إزالة</button>`:""}</div>`; }).join("")}</div></div>
-      <div class="rsec"><h3>📢 إعلان لكل أولياء الأمور في المدرسة</h3><textarea class="field" id="scAnn" maxlength="300" style="min-height:80px" placeholder="مثلاً: الأحد إجازة رسمية — كل عام وأنتم بخير"></textarea>
+      <div class="rsec"><h3>📢 إعلان لكل أولياء الأمور في المدرسة</h3><textarea class="field" id="scAnn" maxlength="300" style="min-height:80px" placeholder="مثلاً: الأحد إجازة رسمية — كل عام وأنتم بخير">${esc(ANN_DRAFT)}</textarea>
         <div class="row" style="margin-top:8px"><button class="btn pri" id="scAnnGo">📢 إرسال للمدرسة</button></div>
         ${(sc.anns||[]).map((a,i)=>`<div class="ann" style="margin-top:8px"><p>${esc(a.t)}</p><small>${esc(msgWhen(a.at))}</small> <button class="btn red" data-da="${i}" style="padding:4px 10px;float:left">حذف</button></div>`).join("")}</div>`;
-    el.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>ask("إزالة المعلم من المدرسة؟",async()=>{ try{ await Cloud.removeTeacher(code,b.dataset.rt); toast("تم"); }catch(e){ toast("تعذّر الإزالة"); } }));
+    el.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>ask("إزالة المعلم من المدرسة؟ هيختفي من لوحتك فوراً، ومش هيقدر يرجع غير بطلب جديد توافق عليه.",async()=>{ try{ await Cloud.removeTeacher(code,b.dataset.rt); toast("تم"); }catch(e){ toast("تعذّر الإزالة"); } }));
+    $("#scAnn").oninput=e=>ANN_DRAFT=e.target.value;
     $("#scAnnGo").onclick=async()=>{ const t=$("#scAnn").value.trim(); if(!t){ toast("اكتب الإعلان الأول"); return; }
-      const anns=[{t:t.slice(0,300),at:Date.now()},...(sc.anns||[])].slice(0,10); try{ await Cloud.updateSchool(code,{anns}); SFX.level(); toast("📢 اتبعت لكل فصول المدرسة"); }catch(e){ toast("تعذّر الإرسال"); } };
+      const anns=[{t:t.slice(0,300),at:Date.now()},...(sc.anns||[])].slice(0,10); try{ ANN_DRAFT=""; await Cloud.updateSchool(code,{anns}); SFX.level(); toast("📢 اتبعت لكل فصول المدرسة"); }catch(e){ toast("تعذّر الإرسال"); } };
     el.querySelectorAll("[data-da]").forEach(b=>b.onclick=()=>ask("حذف الإعلان؟",()=>{ const anns=(sc.anns||[]).filter((x,i)=>i!==+b.dataset.da); Cloud.updateSchool(code,{anns}).catch(()=>toast("تعذّر الحذف")); }));
   };
   openSheet(`<div class="schv"><h2>🏫 ${esc(sc.name)}</h2>
-    <div class="schcode"><div class="grow"><small>كود المدرسة للمعلمين</small><b dir="ltr">${esc(code)}</b></div><button class="btn pri" id="scInv">📋 دعوة المعلمين</button></div>
-    <div id="scD"><p class="hint">…</p></div></div>`, ()=>{ if(unStats) unStats(); unStats=null; setTab("home"); });
+    <div class="schcode"><div class="grow"><small>${on?`كود الدعوة — شغّال لحد ${esc(new Date(sc.invExp).toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"}))}`:"كود الدعوة"}</small>${on?`<b dir="ltr">${esc(showInv(sc.inv))}</b>`:`<b class="off">${sc.inv?"انتهى":"الانضمام مقفول"} 🔒</b>`}</div>${on?`<button class="btn pri" id="scInv">📋 دعوة المعلمين</button>`:""}</div>
+    <div class="schbtns"><button class="btn ${on?"":"pri"}" id="scRe">🔄 كود جديد</button>${on?`<button class="btn" id="scOff">🔒 قفل الانضمام</button>`:""}<button class="btn" id="scTr">🔑 نقل الإدارة</button></div>
+    <div id="scR"></div><div id="scD"><p class="hint">…</p></div>
+    <div class="tg" style="margin-top:14px">افتحلي لوحة المدرسة أول ما أدخل<button class="sw2 ${HOME_SCH?"on":""}" id="scHome" aria-label="افتح لوحة المدرسة أول ما أدخل"></button></div>
+    <div class="schsafe">🔒 محدش بينضم غير بموافقتك، والمعلمين مايشوفوش أرقام بعض. متشاركش حسابك مع حد — ولو حسابك جوجل فعّل «التحقق بخطوتين» من إعدادات جوجل.</div></div>`, ()=>{ if(unStats) unStats(); unStats=null; setTab("home"); });
   sheetStill();
-  $("#scInv").onclick=()=>copyText(`🏫 انضم لمدرسة «${sc.name}» على صقر\n1) ادخل ${location.origin+location.pathname} بحسابك\n2) الإعدادات ← المدرسة ← اكتب الكود: ${code}`,"📋 اتنسخت الدعوة — ابعتها للمعلمين");
+  const invite=async(c,exp,ok)=>{ if(c && needVerify(()=>openSchool())) return; try{ await Cloud.setInvite(sc,myName(),c,exp); toast(ok); }catch(e){ toast("تعذّر: "+schoolErr(e)); } };
+  if($("#scInv")) $("#scInv").onclick=()=>copyText(`🏫 انضم لمدرسة «${sc.name}» على صقر\n1) افتح الرابط وادخل بحسابك: ${location.origin+location.pathname}?s=${sc.inv}\n2) لو طلب الكود اكتب: ${showInv(sc.inv)}\n3) ابعت الطلب، والمدير هيوافق عليه`,"📋 اتنسخت الدعوة — ابعتها للمعلمين");
+  $("#scRe").onclick=()=>{ const go=()=>invite(genInv(),Date.now()+INV_DAYS*DAY,"🔄 كود جديد لمدة "+INV_DAYS+" أيام"); on?ask("الكود الحالي هيقف فوراً. تعمل كود جديد؟",go):go(); };
+  if($("#scOff")) $("#scOff").onclick=()=>ask("قفل الانضمام؟ المعلمين الحاليين مش هيتأثروا.",()=>invite("",0,"🔒 الانضمام اتقفل"));
+  $("#scTr").onclick=openTransfer;
+  $("#scHome").onclick=()=>{ HOME_SCH=!HOME_SCH; $("#scHome").classList.toggle("on",HOME_SCH); Cloud.saveMe({home:HOME_SCH?"school":""}).catch(()=>toast("تعذّر الحفظ")); };
   if(unStats) unStats(); unStats=Cloud.listenStats(code,l=>{ STATS=l; draw(); });
-  syncSchoolStats(); draw();
+  syncSchoolStats(); draw(); drawReqs();
 }
 
 /* ---------- messages: teacher ↔ parents (one thread per student) ---------- */
@@ -4973,7 +5069,7 @@ function showLogin(msg){ $("#login").classList.add("show"); $("#loginMsg").textC
   $("#loginFal").innerHTML=falconSVG({level:2,body:"#f2b01e",mood:"happy"}); $("#loginFal .fal").classList.add("flap");
   gsap.fromTo("#loginFal",{y:30},{y:-10,duration:1.4,yoyo:true,repeat:-1,ease:"sine.inOut"}); }
 function hideLogin(){ $("#login").classList.remove("show"); }
-function showPane(id){ ["loginBtns","emailForm","parForm","kidForm"].forEach(k=>$("#"+k).hidden = k!==id); }
+function showPane(id){ ["loginBtns","emailForm","parForm","kidForm","admForm"].forEach(k=>$("#"+k).hidden = k!==id); }
 function busy(t){ $("#loginBusy").hidden=false; $("#loginBusy").textContent=t; showPane(null); }
 const AUTH_ERR = {
   "auth/invalid-email":"الإيميل مكتوب غلط","auth/missing-password":"اكتب كلمة المرور","auth/weak-password":"كلمة المرور لازم 6 أحرف على الأقل",
@@ -4981,6 +5077,7 @@ const AUTH_ERR = {
   "auth/wrong-password":"كلمة المرور غلط","auth/user-not-found":"مفيش حساب بالإيميل ده — اختار «حساب جديد»","auth/too-many-requests":"محاولات كتير — استنى شوية وجرب تاني",
   "auth/invalid-phone-number":"رقم الجوال غلط","auth/invalid-verification-code":"الكود غلط","auth/code-expired":"الكود انتهى — ابعت كود جديد",
   "auth/billing-not-enabled":"الدخول بالجوال محتاج تفعيل خطة Blaze في Firebase","auth/operation-not-allowed":"طريقة الدخول دي مش مفعّلة في Firebase (أو منطقة السعودية مش مسموحة لرسائل SMS)",
+  "auth/user-mismatch":"ده حساب مختلف — أكّد بنفس الحساب اللي داخل بيه","auth/popup-closed-by-user":"نافذة جوجل اتقفلت قبل ما تأكّد","auth/popup-blocked":"المتصفح منع نافذة جوجل — اسمح بالنوافذ المنبثقة",
   "auth/network-request-failed":"مفيش اتصال بالإنترنت","auth/unauthorized-domain":"الموقع ده مش مضاف في Authorized domains في Firebase","auth/internal-error":"حصل خطأ في جوجل — جرّب تاني أو ادخل بالإيميل"
 };
 const authMsg = e => AUTH_ERR[e.code] || ("حصل خطأ: "+(e.code||e.message));
@@ -5089,7 +5186,8 @@ async function routeUser(u){
   if(USER && USER.uid===u.uid) return;
   busy("جاري الدخول…");
   let role=null; try{ role=await Cloud.getRole(); }catch(e){}
-  if(!role){ role = WANT || (MODE==="parent"?"parent":"teacher"); try{ await Cloud.setRole(role, u.displayName||u.email||""); }catch(e){} }
+  ADMIN_GO = WANT==="principal"; if(ADMIN_GO){ WANT=null; if(role==="parent") setTimeout(()=>toast("الحساب ده مسجّل كولي أمر — ادخل كمدير بحساب تاني"),900); }
+  if(!role){ role = ADMIN_GO ? "teacher" : WANT || (MODE==="parent"?"parent":"teacher"); try{ await Cloud.setRole(role, u.displayName||u.email||""); }catch(e){} }
   WANT=null; $("#login").classList.remove("as-parent");
   role==="parent" ? startParent(u) : startCloud(u);
 }
@@ -5203,7 +5301,9 @@ function startCloud(user){
       Cloud.listenNewSubs(processSubs); pracSync();
       Cloud.listenThreads(l=>{ const before=liveThreads().filter(tUnread).length; THREADS=l; drawMsgBadge();
         if(liveThreads().filter(tUnread).length>before && !CHAT) SFX.msg(); });
-      Cloud.listenMe((d,local)=>{ if(local) return; if(d.live) plkOnLive(d.live); if(d.tt&&JSON.stringify(d.tt)!==JSON.stringify(S.tt)){ S.tt=d.tt; try{ localStorage.setItem("saqr.tt",JSON.stringify(d.tt)); }catch(e){} ttTick(); } if(d.remote!==undefined&&!!d.remote!==!!S.remote){ S.remote=!!d.remote; lsSet(PREF_KEY, JSON.stringify({cur:S.cur, sound:S.sound, remote:S.remote})); document.body.classList.toggle("remote",S.remote); } setSchoolCode(d.school||null); S.banks=d.banks||[]; if(d.geminiKey!==undefined){ S.geminiKey=d.geminiKey; if(d.geminiKey) lsSet(AI_KEY,d.geminiKey); } migrateQs(); });
+      Cloud.listenMe((d,local)=>{ if(local) return; if(d.live) plkOnLive(d.live); if(d.tt&&JSON.stringify(d.tt)!==JSON.stringify(S.tt)){ S.tt=d.tt; try{ localStorage.setItem("saqr.tt",JSON.stringify(d.tt)); }catch(e){} ttTick(); } if(d.remote!==undefined&&!!d.remote!==!!S.remote){ S.remote=!!d.remote; lsSet(PREF_KEY, JSON.stringify({cur:S.cur, sound:S.sound, remote:S.remote})); document.body.classList.toggle("remote",S.remote); } HOME_SCH=d.home==="school"; setSchoolCode(d.school||null); setSchoolReq(d.school?null:d.schoolReq||null);
+        if(ADMIN_GO){ ADMIN_GO=false; HOME_OPENED=true; WAS_ADMIN=true; openSchool(); } else if(JOIN_CODE && !d.school && !d.schoolReq){ const jc=JOIN_CODE; JOIN_CODE=null; openSchoolJoin(jc); }
+        S.banks=d.banks||[]; if(d.geminiKey!==undefined){ S.geminiKey=d.geminiKey; if(d.geminiKey) lsSet(AI_KEY,d.geminiKey); } migrateQs(); });
       Cloud.listenKids(kl=>{ kidsReady=true; let changed=false; const oldMeta=KIDMETA; KIDMETA={}; kl.forEach(k=>KIDMETA[k.code]=k);
         kl.forEach(k=>{ const o=oldMeta[k.code]; if(k.req && (!o || !o.req || o.req.at!==k.req.at) && Object.keys(oldMeta).length){ SFX.msg(); toast(`🙋 ${k.name} طالب «${k.req.t}» من المتجر`); changed=true; }
           if(!k.req && o && o.req) changed=true; });
@@ -5227,7 +5327,7 @@ function openAcct(){
     openSheet(`<h2>👤 حسابك</h2><div class="li"><div class="grow"><b>${esc(USER.displayName||"معلم صقر")}</b><small dir="ltr">${esc(USER.email||"")}</small></div><span class="chip p">☁️ متزامن</span></div>
       <p class="hint">فصولك محفوظة في السحابة، وتقدر تفتحها من أي جهاز بنفس الحساب. وبتشتغل كمان من غير نت وتتزامن لما يرجع.</p>
       <button class="btn red" id="aOut">تسجيل الخروج</button>`);
-    $("#aOut").onclick=async()=>{ closeSheet(); toastHide(); const bo=$("#bpOv"); if(bo) bo.remove(); await Cloud.signOut(); USER=null; MODE=null; THREADS=[]; drawMsgBadge(); SCHOOL_CODE=null; SCHOOL=null; lastStats=""; lsSet(MODE_KEY,null); S.classes=[]; showLogin(); };
+    $("#aOut").onclick=async()=>{ closeSheet(); toastHide(); const bo=$("#bpOv"); if(bo) bo.remove(); await Cloud.signOut(); USER=null; MODE=null; THREADS=[]; drawMsgBadge(); resetSchool(); lsSet(MODE_KEY,null); S.classes=[]; showLogin(); };
   } else {
     openSheet(`<h2>👤 وضع التجربة</h2><p class="hint">البيانات محفوظة على هذا الجهاز بس. سجّل دخول عشان تتحفظ في السحابة وتفتحها من أي جهاز — وهننقل فصولك الحالية معاك (ما عدا الفصل التجريبي).</p>
       <button class="btn pri" id="aIn">تسجيل الدخول</button>`);
@@ -5253,19 +5353,23 @@ function doSignIn(){
       showLogin(m); });
 }
 
-$("#gBtn").onclick=()=>{ ac(); doSignIn(); };
+$("#gBtn").onclick=()=>{ ac(); WANT=null; doSignIn(); };
+$("#admBtn").onclick=()=>{ ac(); lmsg(""); showPane("admForm"); };
+$("#admG").onclick=()=>{ ac(); WANT="principal"; doSignIn(); };
+$("#admE").onclick=()=>{ WANT="principal"; lmsg(""); showPane("emailForm"); setTimeout(()=>$("#eEm").focus(),50); };
 // ---- email ----
 let eMode="in";
-$("#emailBtn").onclick=()=>{ lmsg(""); showPane("emailForm"); setTimeout(()=>$("#eEm").focus(),50); };
+$("#emailBtn").onclick=()=>{ WANT=null; lmsg(""); showPane("emailForm"); setTimeout(()=>$("#eEm").focus(),50); };
 document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{ eMode=b.dataset.m; document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));
   $("#eNm").hidden=eMode!=="up"; $("#eGo").textContent=eMode==="up"?"إنشاء الحساب":"دخول"; $("#ePw").autocomplete=eMode==="up"?"new-password":"current-password"; lmsg(""); });
 $("#emailForm").onsubmit=async e=>{ e.preventDefault(); ac(); const em=$("#eEm").value.trim(), pw=$("#ePw").value, nm=$("#eNm").value.trim();
+  if(WANT==="principal"&&eMode==="up"&&pw.length<10){ lmsg("حساب المدير محتاج كلمة مرور أقوى — 10 أحرف على الأقل"); return; }
   $("#eGo").disabled=true; lmsg("");
   try{ const C=await cloudReady; eMode==="up" ? await C.emailUp(nm,em,pw) : await C.emailIn(em,pw); busy("جاري الدخول…"); }
   catch(err){ lmsg(authMsg(err)); } finally{ $("#eGo").disabled=false; } };
 $("#eForgot").onclick=async()=>{ const em=$("#eEm").value.trim(); if(!em){ lmsg("اكتب إيميلك الأول"); return; }
   try{ const C=await cloudReady; await C.resetPass(em); lmsg("📩 بعتنالك رابط تغيير كلمة المرور على الإيميل",true); }catch(err){ lmsg(authMsg(err)); } };
-document.querySelectorAll(".lback").forEach(b=>b.onclick=()=>{ lmsg(""); showPane("loginBtns"); });
+document.querySelectorAll(".lback").forEach(b=>b.onclick=()=>{ WANT=null; lmsg(""); showPane("loginBtns"); });
 $("#guestBtn").onclick=()=>{ ac(); startGuest(); };
 $("#acctBtn").onclick=openAcct;
 const _close=closeSheet; closeSheet=function(){ _close(); if(S._pending){ S.classes=S._pending; delete S._pending; fixCur(); render(); } };
@@ -5400,6 +5504,7 @@ function pwaPill(){ if((!PWA.ev&&!(isIOS&&!isStandalone()))||$("#pwaPill")||isSt
 
 // ---- start ----
 const urlKid=new URLSearchParams(location.search).get("k");
+JOIN_CODE=normCode(new URLSearchParams(location.search).get("s")).slice(0,8)||null; if(JOIN_CODE) history.replaceState(null,"",location.pathname);
 if(urlKid || (!MODE && lsGet("saqr.kid"))){ showLogin(); startKid(urlKid||lsGet("saqr.kid")); MODE=null; }
 else
 if(MODE==="parent-local"){ showLogin(); busy("جاري الفتح…"); cloudReady.then(()=>startParentLocal(null)).catch(()=>showLogin("تعذّر تحميل الخدمة. تأكد من الإنترنت.")); }

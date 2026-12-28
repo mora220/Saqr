@@ -2,7 +2,7 @@
 const keysChanged = (a, b) => { const s = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]); return [...s].filter(k => JSON.stringify((a || {})[k]) !== JSON.stringify((b || {})[k])); };
 const onlyKeys = (a, b, allowed) => keysChanged(a, b).every(k => allowed.includes(k));
 
-export function check(op, path, before, after, auth, get) {
+export function check(op, path, before, after, auth, get, getAfter) {
   const p = path.split("/"), uid = auth && auth.uid, read = op === "get" || op === "list";
   const kid = code => get("kids/" + code);
   const isKidOwner = code => !!uid && !!kid(code) && kid(code).owner === uid;
@@ -131,15 +131,34 @@ export function check(op, path, before, after, auth, get) {
     if (op === "delete") return uid && before.owner === uid ? "" : deny();
     return deny();
   }
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o || {}, k), keysIn = (o, l) => Object.keys(o).every(k => l.includes(k));
+  const verified = !!(auth && auth.verified), fresh = !!(auth && auth.at > Date.now() - 600e3), boss = sid => !!uid && (get("schools/" + sid) || {}).owner === uid;
   if (p[0] === "schools" && p.length === 2) {
-    if (op === "get") return uid ? "" : deny();
-    if (op === "create") return uid && after.owner === uid ? "" : deny();
+    if (op === "get") return uid && before && (before.owner === uid || has(before.teachers, uid)) ? "" : deny("not a member");
+    if (op === "create") return verified && keysIn(after, ["owner", "name", "at", "teachers", "anns", "inv", "invExp"]) && after.owner === uid && after.name && after.name.length <= 50 && keysIn(after.teachers, [uid]) ? "" : deny("school create");
     if (op === "update") {
       if (uid && before.owner === uid && after.owner === uid) return "";
-      if (uid && onlyKeys(before, after, ["teachers"]) && onlyKeys(before.teachers, after.teachers, [uid])) return "";
+      if (uid && before.owner === uid && verified && fresh && onlyKeys(before, after, ["owner", "inv", "invExp"]) && has(before.teachers, after.owner) && after.inv === "") return "";
+      if (uid && onlyKeys(before, after, ["teachers"]) && onlyKeys(before.teachers, after.teachers, [uid]) && !has(after.teachers, uid)) return "";
       return deny("school update");
     }
-    if (op === "delete") return uid && before.owner === uid ? "" : deny();
+    if (op === "delete") return uid && before.owner === uid && fresh ? "" : deny();
+    return deny();
+  }
+  if (p[0] === "schools" && p[2] === "reqs" && p.length === 4) {
+    const sc = get("schools/" + p[1]) || {};
+    if (read) return uid && (uid === p[3] || boss(p[1])) ? "" : deny("reqs read");
+    if (op === "create") return verified && uid === p[3] && keysIn(after, ["name", "email", "inv", "at", "st"]) && after.st === "w" && after.email === auth.email && after.name && after.name.length <= 60
+      && after.inv.length === 8 && after.inv === sc.inv && sc.invExp > Date.now() && !has(sc.teachers, uid) ? "" : deny("req create");
+    if (op === "update") return boss(p[1]) && onlyKeys(before, after, ["st"]) && ["ok", "no"].includes(after.st) ? "" : deny("req update");
+    if (op === "delete") return boss(p[1]) || (uid && uid === p[3] && before.st !== "no") ? "" : deny("req delete");
+  }
+  if (p[0] === "invites" && p.length === 2) {
+    if (op === "get") return uid && !auth.anon ? "" : deny("invite get");
+    if (op === "create") { const s = getAfter("schools/" + after.school) || {};
+      return verified && p[1].length === 8 && keysIn(after, ["school", "name", "pname", "pmail", "exp"]) && after.pmail === auth.email && after.pname.length <= 60 && after.exp <= Date.now() + 31 * 864e5
+        && s.owner === uid && s.name === after.name && s.inv === p[1] && s.invExp === after.exp ? "" : deny("invite create"); }
+    if (op === "delete") return boss(before.school) ? "" : deny();
     return deny();
   }
   if (p[0] === "schools" && p[2] === "stats" && p.length === 4) {
