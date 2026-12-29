@@ -2565,7 +2565,7 @@ function openBoardPlus(){ if(MODE!=="cloud"||!USER||!window.Cloud){ toast("سج�
   let o=$("#bpOv"); if(o){ o.hidden=false; gsap.fromTo(o,{opacity:0,y:30},{opacity:1,y:0,duration:.3}); return; }
   o=document.createElement("div"); o.id="bpOv";
   o.innerHTML=`<div class="bph"><button class="btn" id="bpBack">↩ العودة إلى صقر</button><b>${icon("wboard")} BoardPlus</b><span class="spacer"></span><small>الحصة مستمرة — تعود إليها من الأدوات</small><button class="btn red" id="bpEnd">إغلاق السبورة</button></div>
-    <iframe id="bpFrame" src="${BP_URL}?embed=saqr&lang=ar" allow="camera; microphone; fullscreen; display-capture; clipboard-read; clipboard-write; autoplay; screen-wake-lock" allowfullscreen></iframe>
+    <iframe id="bpFrame" src="${BP_URL}saqr?embed=saqr&lang=ar" allow="camera; microphone; fullscreen; display-capture; clipboard-read; clipboard-write; autoplay; screen-wake-lock" allowfullscreen></iframe>
     <div class="bpload" id="bpLoad">${falconSVG({level:2,mood:"happy"})}<b>جاري فتح السبورة بحسابك…</b></div>`;
   document.body.appendChild(o); const fl=o.querySelector(".bpload .fal"); if(fl) fl.classList.add("flap");
   $("#bpFrame").onload=()=>{ bpSendToken(); setTimeout(()=>{ const l=$("#bpLoad"); if(l) gsap.to(l,{opacity:0,duration:.4,onComplete:()=>l.remove()}); },900); };
