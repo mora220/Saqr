@@ -1,13 +1,12 @@
 import base64, pathlib
 src = pathlib.Path("src/app.html").read_text(encoding="utf-8")
-fdir = pathlib.Path("node_modules/@fontsource/baloo-bhaijaan-2/files")
+fdir = pathlib.Path("node_modules/@fontsource-variable/rubik/files")
 css = ""
-for w in (500,700,800):
-    for sub, rng in (("arabic","U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC"),("latin","U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2212")):
-        b = base64.b64encode((fdir/f"baloo-bhaijaan-2-{sub}-{w}-normal.woff2").read_bytes()).decode()
-        css += f"@font-face{{font-family:'Baloo Bhaijaan 2';font-style:normal;font-display:swap;font-weight:{w};src:url(data:font/woff2;base64,{b}) format('woff2');unicode-range:{rng};}}\n"
+for sub, rng in (("arabic","U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC"),("latin","U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2212")):
+    d = base64.b64encode((fdir/f"rubik-{sub}-wght-normal.woff2").read_bytes()).decode()
+    css += f"@font-face{{font-family:'Rubik';font-style:normal;font-display:swap;font-weight:300 900;src:url(data:font/woff2;base64,{d}) format('woff2');unicode-range:{rng};}}\n"
 gsap = pathlib.Path("node_modules/gsap/dist/gsap.min.js").read_text(encoding="utf-8")
-out = src.replace("/*FONTS*/", css).replace("<script>/*GSAP*/</script>", "<script>"+gsap+"</script>")
+out = src.replace("/*FONTS*/", css).replace("/*SKIN*/", pathlib.Path("src/skin.css").read_text(encoding="utf-8")).replace("/*ICONS*/", pathlib.Path("src/icons.js").read_text(encoding="utf-8")).replace("<script>/*GSAP*/</script>", "<script>"+gsap+"</script>")
 pathlib.Path("dist").mkdir(exist_ok=True)
 pathlib.Path("dist/index.html").write_text(out, encoding="utf-8")
 print(len(out)//1024, "KB")
@@ -43,10 +42,18 @@ shutil.copy("src/vendor/xlsx/xlsx.full.min.js", "dist/xlsx.js")
 shutil.copy("src/vendor/xlsx/LICENSE", "dist/xlsx-LICENSE.txt")
 
 # صفحة التعريف + الدومين
-ab = pathlib.Path("src/about.html").read_text(encoding="utf-8").replace("/*FONTS*/", css)
+_sk = pathlib.Path("src/skin.css").read_text(encoding="utf-8"); _skc = _sk[_sk.index("/*SKY<*/"):_sk.index("/*>SKY*/")]
+_skj = src[src.index("const SKY={"):src.index('let SKYP="";')]
+ab = pathlib.Path("src/about.html").read_text(encoding="utf-8").replace("/*FONTS*/", css).replace("/*SKYCSS*/", _skc).replace("/*SKYJS*/", _skj)
 pathlib.Path("dist/about.html").write_text(ab, encoding="utf-8")
 pathlib.Path("dist/landing").mkdir(exist_ok=True)
 for f in pathlib.Path("src/landing").glob("*"): shutil.copy(f, "dist/landing/"+f.name)
 shutil.copy("src/CNAME", "dist/CNAME")
 pv = pathlib.Path("src/privacy.html").read_text(encoding="utf-8").replace("/*FONTS*/", css)
 pathlib.Path("dist/privacy.html").write_text(pv, encoding="utf-8")
+
+# الصقر المجسّم: محرّك العرض (three.js) + المجسّم المنحوت + الصور الجاهزة
+subprocess.run(["npx","esbuild","src/falcon/f3d.js","--bundle","--minify","--format=iife","--target=es2020","--loader:.json=json","--legal-comments=none","--banner:js=/* three.js (MIT) (c) three.js authors */","--outfile=dist/f3.js","--log-level=warning"],check=True)
+shutil.copy("src/falcon/falcon.bin","dist/falcon.bin")
+pathlib.Path("dist/f3").mkdir(exist_ok=True)
+for f in pathlib.Path("src/f3").glob("*.webp"): shutil.copy(f,"dist/f3/"+f.name)

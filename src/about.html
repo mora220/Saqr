@@ -3,251 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>صقر — إدارة الفصل بطريقة يحبها الطلاب</title>
+<title>صقر: لكل طالب صقر يكبر معه</title>
 <meta name="description" content="صقر منصة مجانية لإدارة الفصل لكل المواد: نقاط وصقور للطلاب، تحضير، ألعاب جماعية، واجبات، كشف درجات، وتواصل مع أولياء الأمور.">
 <link rel="canonical" href="https://saqr.mawhibax.com/about.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_SA">
 <meta property="og:site_name" content="صقر">
-<meta property="og:title" content="صقر — إدارة الفصل بطريقة يحبها الطلاب">
+<meta property="og:title" content="صقر: لكل طالب صقر يكبر معه">
 <meta property="og:description" content="نقاط وصقور، تحضير، ألعاب جماعية، واجبات وكشف درجات — مجاناً لكل المعلمين ولكل المواد.">
 <meta property="og:url" content="https://saqr.mawhibax.com/about.html">
 <meta property="og:image" content="https://saqr.mawhibax.com/landing/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1b2a4a">
+<meta name="theme-color" content="#3fb0ea">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 /*FONTS*/
-:root{--n1:#1b2a4a;--n2:#27407a;--sun:#ffc93c;--gold:#f5b301;--or:#ff8a3d;--ink:#1f2a44;--mu:#6b7590;--bg:#eef3fb;--g:#22a35a}
+:root{--ink:#1b2547;--mu:#56617f;--sun:#ffc21a;--sun-d:#d99100;--blue:#1f66d1;--sand:#f9e3bd;--sky:#eaf4fb;--line:#d3e0ec}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-img,video{display:block;max-width:100%;height:auto}
-.wrap{max-width:1140px;margin:auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;border-radius:16px;padding:13px 24px;font-size:1.05rem;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px)}
-.b1{background:linear-gradient(180deg,#ffd45c,var(--gold));color:#3a2a00;box-shadow:0 6px 0 #c98f00,0 12px 24px rgba(245,179,1,.35)}
-.b2{background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.25)}
-/* top */
-.nav{position:sticky;top:0;z-index:20;background:rgba(27,42,74,.92);backdrop-filter:blur(10px)}
-.nav .wrap{display:flex;align-items:center;gap:14px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:1.4rem}
-.logo img{width:40px;height:40px;border-radius:12px}
-.nav nav{display:flex;gap:22px;margin-inline-start:auto;color:#c9d4ee;font-weight:700}
-.nav nav a:hover{color:#fff}
-.nav .btn{padding:8px 18px;font-size:.95rem;box-shadow:0 4px 0 #c98f00}
-@media(max-width:760px){.nav nav{display:none}.nav .btn{margin-inline-start:auto}}
-/* hero */
-.hero{background:radial-gradient(1000px 500px at 80% -10%,#3a5aa8 0,transparent 60%),linear-gradient(180deg,var(--n1),var(--n2));color:#fff;padding:56px 0 0;overflow:hidden;position:relative}
-.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.25;font-weight:800}
-.hero h1 b{color:var(--sun)}
-.hero p{color:#c9d4ee;font-size:1.15rem;margin:16px 0 26px;max-width:520px}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero small{display:block;color:#9fb0d6;margin-top:14px;font-size:.92rem}
-.shots{position:relative;padding-bottom:30px}
-.shots .lap{border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.4);border:6px solid #0f1a31}
-.shots .ph{position:absolute;width:21%;left:-3%;bottom:0;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:26px;border:6px solid #0f1a31;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-.hero .wave{display:block;width:100%;height:70px;margin-top:-20px}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{text-align:center}.hero p{margin-inline:auto}.hero .cta{justify-content:center}.shots{margin:0 4%}}
-/* strip */
-.subj{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px auto 0;max-width:820px}
-.subj span{background:#fff;border-radius:999px;padding:6px 16px;font-weight:700;box-shadow:0 3px 10px rgba(31,42,68,.07)}
-section{padding:70px 0}
-.h2{text-align:center;margin-bottom:38px}
-.h2 h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.3}
-.h2 p{color:var(--mu);font-size:1.08rem;margin-top:6px}
-/* video */
-.vid{max-width:900px;margin:auto;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(31,42,68,.22);border:6px solid #fff;background:#000}
-.vid video{width:100%;aspect-ratio:16/9}
-/* features */
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center;margin-bottom:70px}
-.feat:nth-child(even) .ft{order:2}
-.feat img{border-radius:18px;box-shadow:0 18px 40px rgba(31,42,68,.18);border:5px solid #fff}
-.ft .tag{display:inline-block;font-weight:800;font-size:.9rem;border-radius:10px;padding:2px 12px;margin-bottom:8px}
-.ft h3{font-size:1.65rem;line-height:1.35;margin-bottom:8px}
-.ft p{color:var(--mu);font-size:1.06rem}
-.ft ul{list-style:none;margin-top:12px}
-.ft li{padding:4px 0;font-weight:600}
-.ft li::before{content:"✓";color:var(--g);font-weight:800;margin-inline-end:8px}
-@media(max-width:860px){.feat{grid-template-columns:1fr;gap:20px}.feat:nth-child(even) .ft{order:0}}
-/* grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,42%),1fr));gap:14px}
-.card{background:#fff;border-radius:20px;padding:20px;box-shadow:0 6px 18px rgba(31,42,68,.07);transition:transform .15s}
-.card:hover{transform:translateY(-3px)}
-.card i{font-style:normal;font-size:1.9rem;display:block}
-.card h4{font-size:1.12rem;margin:4px 0 2px}
-.card p{color:var(--mu);font-size:.96rem}
-/* phones */
-.kids{background:linear-gradient(180deg,#fff7e3,#ffefc7)}
-.phones{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
-.phones figure{width:min(200px,44%);text-align:center;font-weight:700}
-.phones img{aspect-ratio:9/16;object-fit:cover;object-position:top;width:100%;border-radius:26px;border:6px solid #1b2a4a;box-shadow:0 16px 34px rgba(31,42,68,.25);margin-bottom:10px}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
-.step{background:#fff;border-radius:22px;padding:26px 22px;position:relative;box-shadow:0 6px 18px rgba(31,42,68,.07)}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;right:22px;width:38px;height:38px;border-radius:12px;background:var(--gold);color:#3a2a00;font-weight:800;display:grid;place-items:center;font-size:1.2rem}
-.step h4{font-size:1.18rem;margin:6px 0 4px}
-.step p{color:var(--mu)}
-@media(max-width:760px){.steps{grid-template-columns:1fr;gap:28px}}
-/* faq */
-.faq{max-width:800px;margin:auto}
-.faq details{background:#fff;border-radius:16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(31,42,68,.06)}
-.faq summary{cursor:pointer;font-weight:800;padding:16px 20px;list-style:none;display:flex;justify-content:space-between;gap:10px}
-.faq summary::after{content:"+";color:var(--gold);font-size:1.4rem;line-height:1}
-.faq details[open] summary::after{content:"−"}
-.faq details p{padding:0 20px 16px;color:var(--mu)}
-/* end */
-.end{background:linear-gradient(180deg,var(--n2),var(--n1));color:#fff;text-align:center;border-radius:28px;padding:50px 24px;margin:0 20px}
-.end h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
-.end p{color:#c9d4ee;margin:8px 0 24px}
-footer{text-align:center;color:var(--mu);padding:34px 20px 40px;font-size:.95rem}
-footer a{color:var(--ink);font-weight:700}
-.wa{display:inline-flex;align-items:center;gap:6px;background:#25d366;color:#fff!important;border-radius:12px;padding:6px 14px;margin:8px 0}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+body{font-family:"Rubik",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.7;font-weight:450;overflow-x:hidden}
+a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.w{max-width:1180px;margin:auto;padding:0 22px}
+h1{font-size:clamp(2.7rem,6.4vw,5.1rem);font-weight:900;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(1.9rem,3.8vw,3rem);font-weight:850;line-height:1.25;text-wrap:balance}
+h3{font-size:1.15rem;font-weight:750;line-height:1.35}
+.p{font-size:1.14rem;color:var(--mu);max-width:56ch}
+.btn{display:inline-block;font-weight:750;font-size:1.12rem;border-radius:16px;padding:13px 28px;background:var(--sun);color:var(--ink);box-shadow:0 5px 0 var(--sun-d)}
+.btn:active{transform:translateY(5px);box-shadow:none}.btn.w2{background:#fff;box-shadow:0 5px 0 rgba(18,38,77,.2)}
+/*SKYCSS*/
+.hero{position:relative;overflow:hidden;min-height:min(860px,100svh);display:flex;flex-direction:column;--dn:52%}
+.hero>*:not(.sky){position:relative;z-index:1}
+nav.w{display:flex;align-items:center;gap:26px;padding:16px 22px;font-weight:650;width:100%}
+.lg{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.7rem;margin-inline-end:auto}.lg img{width:50px;height:50px}
+nav .btn{font-size:1rem;padding:8px 20px;box-shadow:0 4px 0 var(--sun-d)}
+.hero .skc:not(:last-of-type),.end .skc{display:none}.hero .skc.c1{display:block;left:46%!important}
+.hg{flex:1;display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:end;width:100%}
+.ht{align-self:center;padding:10px 0 60px}.ht p{font-size:1.25rem;font-weight:500;max-width:34ch;margin:18px 0 28px;color:#12264d}.cta{display:flex;gap:14px;flex-wrap:wrap}
+.mk{position:relative;display:flex;flex-direction:column;align-items:center}
+.bird{position:relative;width:min(46vh,400px);aspect-ratio:1;z-index:2;cursor:grab;margin-bottom:-58px}.bird img{width:100%;height:100%}.bird canvas{position:absolute;inset:-25%;width:150%;height:150%;opacity:0;pointer-events:none}.bird canvas.on{opacity:1}.bird:has(canvas.on) img{visibility:hidden}
+.pch{width:min(28vh,250px);z-index:1;margin-bottom:-90px}
+.pick{position:relative;z-index:3;background:#fff;border-radius:22px 22px 0 0;padding:14px 18px 16px;width:min(100%,460px)}
+.pick b{font-weight:750;font-size:1rem;display:block;text-align:center;margin-bottom:8px}
+.sw{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.sw button{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 -4px 0 rgba(0,0,0,.16)}.sw button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:3px}
+.ac{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}.ac button{font:650 .95rem Rubik,sans-serif;color:var(--ink);background:var(--sky);border:0;border-radius:11px;padding:7px 13px;cursor:pointer}.ac button[aria-pressed=true]{background:var(--ink);color:#fff}
+section{padding:clamp(56px,8vw,104px) 0}
+.grow{background:var(--sand)}
+.lv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px;align-items:end}
+.lv div{text-align:center}.lv img{margin:0 auto}.lv div:nth-child(1) img{width:58%}.lv div:nth-child(2) img{width:74%}.lv div:nth-child(3) img{width:86%}.lv div:nth-child(4) img{width:100%}.lv span{color:#7a5a24;font-weight:600}
+.shot{border:10px solid var(--ink);border-radius:26px;background:var(--ink);overflow:hidden}.shot img{border-radius:16px;width:100%}
+.two{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(24px,5vw,64px);align-items:center}.two.r{grid-template-columns:1.5fr 1fr}
+h2+.p{margin-top:12px!important}
+.games{background:var(--sky)}
+.gg{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:30px}
+.g{border-radius:22px;overflow:hidden;position:relative;padding:10px 6px 0}.g img{width:100%}.g div{padding:0 12px 16px}.g p{font-size:.92rem;line-height:1.55;color:#33405f}
+.qr{background:#12a5a0;color:#fff}.qr .p{color:#e2fbf8}
+.tl{display:grid;grid-template-columns:repeat(8,1fr);gap:26px 10px;margin-top:34px;text-align:center;font-weight:650;font-size:.98rem}.tl img{width:84px;margin:0 auto 4px}
+.ppl{background:#1f66d1;color:#fff}.ppl .p{color:#dbe8fc}
+.ph{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px;text-align:center;font-weight:650}.ph img{border:7px solid var(--ink);border-radius:30px;margin-bottom:10px;width:100%}
+video{width:100%;border-radius:26px;border:10px solid var(--ink);background:var(--ink);margin-top:28px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;counter-reset:s}.st div{counter-increment:s;padding-top:12px;border-top:6px solid var(--sun)}.st div::before{content:counter(s,arabic-indic);font-size:2.4rem;font-weight:900;line-height:1.1;display:block}
+.fq{max-width:820px}details{border-bottom:2px solid var(--line);padding:16px 0}summary{font-weight:750;font-size:1.13rem;cursor:pointer}details p{color:var(--mu);padding-top:8px}
+.end{position:relative;overflow:hidden;padding:70px 0 min(430px,80vw);text-align:center;--dn:52%}.end>*:not(.sky){position:relative;z-index:1}.end img.cl{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(560px,96vw);z-index:1}
+footer{background:var(--ink);color:#c9d4ee;padding:34px 0;text-align:center;line-height:2.1}footer a{color:#fff;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:960px){.gg{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:repeat(4,1fr)}.two,.two.r{grid-template-columns:1fr}.two .shot{order:2}.ph{grid-template-columns:repeat(2,1fr)}nav a:not(.lg):not(.btn){display:none}}
+@media(max-width:820px){.hero .sks,.hero .skc.c1{display:none}.end .sks{left:8%;top:4%}.hg{grid-template-columns:1fr;gap:0;text-align:center}.ht{padding:6px 0 4px}.ht p{margin:12px auto 20px;font-size:1.1rem}.cta{justify-content:center}.bird{width:min(35vh,270px);margin-bottom:-40px}.pch{width:min(21vh,170px);margin-bottom:-62px}.st{grid-template-columns:1fr}.lv{grid-template-columns:repeat(2,1fr)}.lv div img{width:78%!important}}
 </style>
 </head>
 <body>
-<header class="nav"><div class="wrap">
-  <a class="logo" href="./about.html"><img src="icons/icon-192.png" alt="">صقر</a>
-  <nav><a href="#feat">المميزات</a><a href="#kids">للطالب وولي الأمر</a><a href="#how">ابدأ</a><a href="#faq">أسئلة</a></nav>
-  <a class="btn b1" href="./">ادخل صقر</a>
-</div></header>
-
 <div class="hero">
-  <div class="wrap">
-    <div>
-      <h1>فصلك كله في مكان واحد،<br>و<b>طلابك يحبونه</b></h1>
-      <p>لكل طالب صقر يكبر بنقاطه. حضّر، كافئ، العب مع الفصل، تابع الواجبات والدرجات، وراسل أولياء الأمور — من جوالك أو من شاشة الفصل.</p>
-      <div class="cta"><a class="btn b1" href="./">ابدأ مجاناً</a><a class="btn b2" href="#demo">▶ شاهد صقر في دقيقة</a></div>
-      <small>مجاني للمعلمين · لكل المواد والمراحل · بدون تثبيت</small>
-    </div>
-    <div class="shots">
-      <img class="lap" src="landing/home.webp" alt="شاشة الفصل في صقر" width="1400" height="875">
-      <img class="ph" src="landing/m_kid.webp" alt="صفحة الطالب" width="600" height="1298">
-    </div>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <nav class="w"><a class="lg" href="./about.html"><img src="icons/icon-192.png" alt="">صقر</a><a href="#games">الألعاب</a><a href="#tools">الأدوات</a><a href="#home">البيت</a><a href="#faq">أسئلة</a><a class="btn" href="./">دخول</a></nav>
+  <div class="hg w">
+    <div class="ht"><h1>لكل طالب صقر يكبر معه</h1><p>صقر يدير فصلك: الحضور والنقاط والألعاب والواجبات والدرجات، من جوالك أو من شاشة الفصل.</p>
+      <div class="cta"><a class="btn" href="./">ابدأ مجاناً</a><a class="btn w2" href="#demo">شاهد الفيديو</a></div></div>
+    <div class="mk"><div class="bird" id="bird"><img src="f3/b1-9a6235.webp" alt="صقر بني مجسّم" id="bimg"></div><img class="pch" src="f3/perch.webp" alt="">
+      <div class="pick"><b>جرّب: لوّنه ولبّسه، ثم اضغط عليه</b><div class="sw" id="sw"></div><div class="ac" id="ac"></div></div></div>
   </div>
-  <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40C240 80 480 0 720 20s480 50 720 10V70H0z" fill="#eef3fb"/></svg>
 </div>
 
-<div class="wrap subj rv">
-  <span>📐 رياضيات</span><span>📖 لغتي</span><span>🔬 علوم</span><span>🇬🇧 إنجليزي</span><span>🕌 دراسات إسلامية</span><span>🌍 اجتماعيات</span><span>💻 حاسب</span><span>🎨 وكل المواد</span>
-</div>
+<section class="grow"><div class="w"><h2>يبدأ فرخاً في بيضته، وينتهي متوّجاً</h2><p class="p" style="color:#6b5630">كل نقطة يكسبها الطالب على مشاركة أو تعاون أو واجب تقرّب صقره من المستوى التالي. ولطلاب المتوسط والثانوي دروع وألقاب تناسب أعمارهم.</p>
+  <div class="lv"><div><img src="f3/b0-3d8be0.webp" alt=""><h3>فرخ صغير</h3><span>البداية</span></div><div><img src="f3/b1-3d8be0.webp" alt=""><h3>صقر</h3><span>10 نقاط</span></div><div><img src="f3/b2-3d8be0.webp" alt=""><h3>صقر جارح</h3><span>30 نقطة</span></div><div><img src="f3/b3-3d8be0-h.webp" alt=""><h3>صقر ذهبي</h3><span>60 نقطة</span></div></div></div></section>
 
-<section id="demo"><div class="wrap">
-  <div class="h2 rv"><h2>صقر في دقيقة</h2><p>جولة سريعة على يوم دراسي مع صقر</p></div>
-  <div class="vid rv"><video src="landing/demo.mp4" poster="landing/poster.jpg" controls muted playsinline preload="none"></video></div>
-</div></section>
+<section><div class="w two"><div><h2>فصلك كله أمامك</h2><p class="p">كل طالب واقف على وكره باسمه ونقاطه. اضغط عليه وامنحه نقطة، فيرفرف صقره أمام زملائه ويصل الخبر إلى بيته.</p></div><div class="shot"><img src="landing/home.webp" alt="شاشة الفصل في صقر" width="1400" height="875" loading="lazy"></div></div></section>
 
-<section id="feat" style="padding-top:20px"><div class="wrap">
-  <div class="feat rv">
-    <div class="ft"><span class="tag" style="background:#fff2c9;color:#8a6000">🦅 النقاط والتحفيز</span>
-      <h3>صقر لكل طالب، يكبر مع كل إنجاز</h3>
-      <p>اضغط على الطالب وأعطه نقطة على المشاركة أو التعاون أو الإبداع. يترقى الصقر من فرخ صغير إلى صقر ذهبي، ويزيّنه الطالب بإكسسوارات يفتحها بمجهوده. ولطلاب المتوسط والثانوي شعار أنيق وألقاب.</p>
-      <ul><li>مهارات إيجابية وملاحظات تعدّلها بنفسك</li><li>نقاط للفصل كله أو لمجموعة بضغطة</li><li>أوسمة وإنجازات تُفتح تلقائياً</li></ul></div>
-    <img src="landing/home.webp" alt="" loading="lazy" width="1400" height="875">
-  </div>
-  <div class="feat rv">
-    <div class="ft"><span class="tag" style="background:#e3f6ea;color:#1b7a43">✅ الحضور</span>
-      <h3>التحضير في ثوانٍ — أو يسجّل الطلاب حضورهم بأنفسهم</h3>
-      <p>حاضر، متأخر، غائب، بعذر. وفي الحصص عن بُعد: يضغط الطالب «أنا حاضر» من جواله فيُسجّل حضوره، ويُعرف المتأخر تلقائياً.</p>
-      <ul><li>يتجاهل الإجازة الأسبوعية</li><li>تقرير حضور لكل طالب</li><li>تبليغ ولي أمر الغائب بالواتساب بضغطة</li></ul></div>
-    <img src="landing/att.webp" alt="" loading="lazy" width="1400" height="875">
-  </div>
-  <div class="feat rv">
-    <div class="ft"><span class="tag" style="background:#ffe6d6;color:#b04a00">🎮 الألعاب</span>
-      <h3>ألعاب جماعية على شاشة الفصل</h3>
-      <p>شد الحبل بين فريقين، سباق، صيد الغيوم، عجلة الصقر، وأكثر. الأسئلة من بنكك، أو يجهّزها لك صقر من أي درس في أي مادة.</p>
-      <ul><li>الطلاب يشاركون من أجهزتهم في الحصص عن بُعد</li><li>تُحسب الدرجات وتتحول إلى نقاط تلقائياً</li><li>أصوات وحركات تشد الانتباه</li></ul></div>
-    <img src="landing/tug.webp" alt="" loading="lazy" width="1400" height="875">
-  </div>
-  <div class="feat rv">
-    <div class="ft"><span class="tag" style="background:#e5ecff;color:#2b4cb0">🃏 صقرقر</span>
-      <h3>اختبار سريع ببطاقات ورقية بدون أجهزة للطلاب</h3>
-      <p>اطبع بطاقة لكل طالب، ثم اسأل فيرفع الطلاب البطاقات. وجّه كاميرا جوالك إليهم ويقرأ صقر الإجابات كلها في لحظة.</p>
-      <ul><li>بطاقة في كل صفحة A4</li><li>نتيجة كل طالب في كل سؤال</li></ul></div>
-    <img src="landing/plk.webp" alt="" loading="lazy" width="1400" height="875">
-  </div>
-  <div class="feat rv">
-    <div class="ft"><span class="tag" style="background:#f0e6ff;color:#6a32b8">📒 الدرجات</span>
-      <h3>كشف الدرجات على توزيع الوزارة</h3>
-      <p>أعمال السنة والاختبارات على التوزيع المعتمد، مع حساب المجموع والتقدير تلقائياً وتصدير التقارير PDF.</p>
-      <ul><li>جدول حصص يفتح الحصة الحالية تلقائياً</li><li>شهادات تقدير وتقارير للطالب</li></ul></div>
-    <img src="landing/gb.webp" alt="" loading="lazy" width="1400" height="875">
-  </div>
-  <div class="feat rv">
-    <div class="ft"><span class="tag" style="background:#ddf7e6;color:#1b7a43">📲 أولياء الأمور</span>
-      <h3>ولي الأمر على اطلاع دائم</h3>
-      <p>رسائل غياب وتأخر وتقرير أسبوعي وشكر — جاهزة بالواتساب. وولي الأمر يدخل بكود ابنه ويتابع النقاط والواجبات ويراسل المعلم.</p>
-      <ul><li>استيراد الطلاب وأرقام أولياء الأمور من ملف نور</li><li>بدون أي بيانات حساسة</li></ul></div>
-    <img src="landing/wa.webp" alt="" loading="lazy" width="1400" height="875">
-  </div>
+<section class="games" id="games"><div class="w"><h2>ألعاب يعرفون أسماءها من أول حصة</h2><p class="p">الأسئلة من بنكك أو يجهّزها لك صقر من أي درس وفي أي مادة، والدرجات تتحول إلى نقاط وحدها.</p>
+  <div class="gg"><div class="g" style="background:#8fd6f8"><img src="f3/c_cloud.webp" alt="" loading="lazy"><div><h3>صيد الغيوم</h3><p>الإجابات في السماء، والصقر يصطاد الصحيحة.</p></div></div><div class="g" style="background:#ffdf9b"><img src="f3/c_tug.webp" alt="" loading="lazy"><div><h3>شد الحبل</h3><p>فريقان، سؤال واحد، والحبل مع الأسرع.</p></div></div><div class="g" style="background:#aee6ee"><img src="f3/c_race.webp" alt="" loading="lazy"><div><h3>سباق الأسراب</h3><p>كل إجابة صحيحة تدفع السرب للأمام.</p></div></div><div class="g" style="background:#cdeeba"><img src="f3/c_egg.webp" alt="" loading="lazy"><div><h3>بيضة المفاجأة</h3><p>تتشقق البيضة ويظهر من عليه الدور.</p></div></div><div class="g" style="background:#ffc4b5"><img src="f3/c_wheel.webp" alt="" loading="lazy"><div><h3>عجلة الصقر</h3><p>نقاط ومفاجآت وأسئلة مضاعفة.</p></div></div><div class="g" style="background:#9be4d9"><img src="f3/c_chest.webp" alt="" loading="lazy"><div><h3>كنز الصحراء</h3><p>من يجيب يختار صندوقاً.</p></div></div><div class="g" style="background:#ffe59b"><img src="f3/c_memory.webp" alt="" loading="lazy"><div><h3>صقر الذاكرة</h3><p>اقلب البطاقات وطابق السؤال بجوابه.</p></div></div><div class="g" style="background:#b8d3f9"><img src="f3/c_jep.webp" alt="" loading="lazy"><div><h3>لوحة التحدي</h3><p>فئات ونقاط من ١٠٠ إلى ٥٠٠.</p></div></div><div class="g" style="background:#aee6ee"><img src="f3/c_word.webp" alt="" loading="lazy"><div><h3>رتّب الحروف</h3><p>كلمة مبعثرة، عربي أو إنجليزي.</p></div></div><div class="g" style="background:#ffd7ad"><img src="f3/c_quiz.webp" alt="" loading="lazy"><div><h3>سؤال الصقر</h3><p>طالب عشوائي وسؤال وعدّاد وقت.</p></div></div></div></div></section>
 
-  <div class="h2 rv" style="margin-top:20px"><h2>والمزيد</h2></div>
-  <div class="grid rv">
-    <div class="card"><i>📝</i><h4>واجبات من البيت</h4><p>من بنك أسئلتك، وتُصحّح تلقائياً.</p></div>
-    <div class="card"><i>🏋️</i><h4>تدريب ذاتي</h4><p>أسئلة تتكيف مع مستوى كل طالب.</p></div>
-    <div class="card"><i>🏆</i><h4>لوحة الصدارة</h4><p>أسبوعية تشعل الحماس في الفصل.</p></div>
-    <div class="card"><i>🧰</i><h4>أدوات الفصل</h4><p>مؤقت، اختيار عشوائي، أسراب، مقياس الهدوء، ترتيب الجلوس.</p></div>
-    <div class="card"><i>🖊️</i><h4>سبورة تفاعلية</h4><p>BoardPlus داخل صقر بنفس الحساب.</p></div>
-    <div class="card"><i>🏫</i><h4>لوحة المدرسة</h4><p>يتابع المدير الفصول، ولا ينضم معلم إلا بموافقته.</p></div>
-    <div class="card"><i>💬</i><h4>رسائل</h4><p>بين المعلم وولي الأمر داخل صقر.</p></div>
-    <div class="card"><i>📱</i><h4>يعمل كتطبيق</h4><p>ثبّته على الجوال أو الكمبيوتر.</p></div>
-  </div>
-</div></section>
+<section class="qr"><div class="w two r"><div class="shot"><img src="landing/plk.webp" alt="نتيجة سؤال بالبطاقات" width="1400" height="875" loading="lazy"></div><div><img src="f3/c_plk.webp" alt="" style="width:min(320px,80%)" loading="lazy"><h2>صقرقر: اختبار بالورق</h2><p class="p" style="margin-top:14px">اطبع بطاقة لكل طالب. اسأل، فيرفعون البطاقات، ووجّه كاميرا جوالك إليهم: تظهر إجابة كل طالب في لحظة، ولا يحتاج أي طالب إلى جهاز.</p></div></div></section>
 
-<section id="kids" class="kids"><div class="wrap">
-  <div class="h2 rv"><h2>يدخل الطالب وولي الأمر بكود بسيط</h2><p>بدون بريد إلكتروني ولا كلمة مرور</p></div>
-  <div class="phones rv">
-    <figure><img src="landing/m_kid.webp" alt="" loading="lazy" width="600" height="1298">صفحة الطالب</figure>
-    <figure><img src="landing/m_wardrobe.webp" alt="" loading="lazy" width="600" height="1298">خزانة الصقر</figure>
-    <figure><img src="landing/m_prac.webp" alt="" loading="lazy" width="600" height="1298">التدريب الذاتي</figure>
-    <figure><img src="landing/m_live.webp" alt="" loading="lazy" width="600" height="1298">اللعب المباشر</figure>
-  </div>
-</div></section>
+<section id="tools"><div class="w"><h2>درج المعلم</h2><p class="p">كل ما تحتاجه في الحصة وبعدها، في مكان واحد.</p><div class="tl"><div><img src="f3/clip.webp" alt="" loading="lazy">الحضور</div><div><img src="f3/clock.webp" alt="" loading="lazy">المؤقت</div><div><img src="f3/dice.webp" alt="" loading="lazy">اختيار عشوائي</div><div><img src="f3/team.webp" alt="" loading="lazy">تقسيم الأسراب</div><div><img src="f3/mic.webp" alt="" loading="lazy">مقياس الهدوء</div><div><img src="f3/seats.webp" alt="" loading="lazy">ترتيب الجلوس</div><div><img src="f3/easel.webp" alt="" loading="lazy">سبورة BoardPlus</div><div><img src="f3/bag.webp" alt="" loading="lazy">الواجبات</div><div><img src="f3/target.webp" alt="" loading="lazy">التدريب الذاتي</div><div><img src="f3/books.webp" alt="" loading="lazy">بنوك الأسئلة</div><div><img src="f3/chart.webp" alt="" loading="lazy">كشف الدرجات</div><div><img src="f3/trophy.webp" alt="" loading="lazy">لوحة الصدارة</div><div><img src="f3/gift.webp" alt="" loading="lazy">متجر المكافآت</div><div><img src="f3/cert.webp" alt="" loading="lazy">شهادات التميّز</div><div><img src="f3/phone.webp" alt="" loading="lazy">رسائل واتساب</div><div><img src="f3/cal.webp" alt="" loading="lazy">جدول الحصص</div></div></div></section>
 
-<section id="how"><div class="wrap">
-  <div class="h2 rv"><h2>ابدأ في ٣ خطوات</h2></div>
-  <div class="steps rv">
-    <div class="step"><h4>ادخل بحساب Google</h4><p>أو جرّب على جهازك بدون حساب.</p></div>
-    <div class="step"><h4>أضف فصلك</h4><p>اكتب الأسماء أو ارفع ملف نور.</p></div>
-    <div class="step"><h4>شارك الأكواد</h4><p>كل طالب وولي أمر له كود دخول خاص.</p></div>
-  </div>
-</div></section>
+<section style="background:var(--sky)"><div class="w two"><div><h2>الحضور والدرجات بلا دفاتر</h2><p class="p">حضّر الفصل بضغطات، أو يسجّل الطلاب حضورهم بأنفسهم في الحصة عن بُعد. وكشف الدرجات على التوزيع المعتمد، ويُملأ من الواجبات والمشاركات تلقائياً.</p></div><div class="shot"><img src="landing/att.webp" alt="شاشة الحضور" width="1400" height="875" loading="lazy"></div></div></section>
 
-<section id="faq" style="padding-top:10px"><div class="wrap">
-  <div class="h2 rv"><h2>أسئلة شائعة</h2></div>
-  <div class="faq rv">
-    <details><summary>هل صقر مجاني؟</summary><p>نعم، صقر مجاني للمعلمين.</p></details>
-    <details><summary>هل يناسب مادتي؟</summary><p>صقر لكل المواد والمراحل. المهارات وبنوك الأسئلة والألعاب تجهّزها كلها حسب مادتك.</p></details>
-    <details><summary>هل أحتاج إلى تثبيت برنامج؟</summary><p>لا، يعمل من المتصفح على الجوال والكمبيوتر والشاشة التفاعلية، ويمكنك تثبيته كتطبيق إذا أردت.</p></details>
-    <details><summary>كيف يدخل الطالب وولي الأمر؟</summary><p>بكود خاص لكل طالب تطبعه أو ترسله من صقر، بدون بريد إلكتروني.</p></details>
-    <details><summary>ما البيانات التي يحفظها صقر؟</summary><p>اسم الطالب ونقاطه وحضوره ودرجاته، ورقم ولي الأمر إذا أضفته. رقم الهوية وأي بيانات أخرى من ملف نور لا تُحفظ.</p></details>
-    <details><summary>هل يناسب الحصص عن بُعد؟</summary><p>نعم، يوجد وضع للتعليم عن بُعد بحالات حضور خاصة، ويسجّل الطلاب حضورهم ويلعبون من أجهزتهم.</p></details>
-  </div>
-</div></section>
+<section class="ppl" id="home"><div class="w"><h2>يكمل الصقر رحلته في البيت</h2><p class="p">يدخل الطالب وولي أمره بكود من ستة أحرف، بلا بريد إلكتروني ولا كلمة مرور.</p>
+  <div class="ph"><div><img src="landing/m_kid.webp" alt="" loading="lazy" width="600" height="1298">صفحة الطالب</div><div><img src="landing/m_wardrobe.webp" alt="" loading="lazy" width="600" height="1298">خزانة الصقر</div><div><img src="landing/m_prac.webp" alt="" loading="lazy" width="600" height="1298">التدريب الذاتي</div><div><img src="landing/m_live.webp" alt="" loading="lazy" width="600" height="1298">اللعب المباشر</div></div></div></section>
 
-<div class="end rv">
-  <h2>هل أنت مستعد لتجربة صقر في فصلك؟</h2>
-  <p>دقيقتان فقط ويحصل طلابك على أول نقطة</p>
-  <a class="btn b1" href="./">ابدأ مجاناً</a>
-</div>
+<section id="demo"><div class="w"><h2>شاهده وهو يعمل</h2><video src="landing/demo.mp4" poster="landing/poster.jpg" controls muted playsinline preload="none"></video></div></section>
 
-<footer>
-  لديك سؤال أو اقتراح؟<br>
-  <a class="wa" href="https://wa.me/966564826388" target="_blank" rel="noopener">💬 تواصل مع المطور</a><br>
-  <a href="privacy.html">الخصوصية والبيانات</a><br>
-  صقر · إعداد المعلم محمد رجب
-</footer>
+<section style="background:var(--sand)"><div class="w"><h2>أول نقطة بعد دقيقتين</h2><div class="st"><div><h3>ادخل</h3><p>بحساب Google، أو جرّب على جهازك بلا حساب.</p></div><div><h3>أضف طلابك</h3><p>اكتب الأسماء أو ارفع ملف نور.</p></div><div><h3>وزّع الأكواد</h3><p>اطبع بطاقات الدخول أو أرسلها بالواتساب.</p></div></div></div></section>
 
+<section id="faq"><div class="w"><h2>أسئلة المعلمين</h2><div class="fq"><details><summary>هل صقر مجاني؟</summary><p>نعم، صقر مجاني للمعلمين.</p></details><details><summary>هل يناسب مادتي؟</summary><p>صقر لكل المواد والمراحل. المهارات وبنوك الأسئلة والألعاب تجهّزها كلها حسب مادتك.</p></details><details><summary>هل أحتاج إلى تثبيت برنامج؟</summary><p>لا، يعمل من المتصفح على الجوال والكمبيوتر والشاشة التفاعلية، ويمكنك تثبيته كتطبيق إذا أردت.</p></details><details><summary>كيف يدخل الطالب وولي الأمر؟</summary><p>بكود خاص لكل طالب تطبعه أو ترسله من صقر، بدون بريد إلكتروني.</p></details><details><summary>ما البيانات التي يحفظها صقر؟</summary><p>اسم الطالب ونقاطه وحضوره ودرجاته، ورقم ولي الأمر إذا أضفته. رقم الهوية وأي بيانات أخرى من ملف نور لا تُحفظ.</p></details><details><summary>هل يناسب الحصص عن بُعد؟</summary><p>نعم، يوجد وضع للتعليم عن بُعد بحالات حضور خاصة، ويسجّل الطلاب حضورهم ويلعبون من أجهزتهم.</p></details></div></div></section>
+
+<div class="end"><div class="sky" id="sky2" aria-hidden="true"></div><div class="w"><h2>طلابك ينتظرون صقورهم</h2><p style="font-size:1.15rem;margin:8px 0 22px">مجاني لكل المعلمين، ولكل المواد والمراحل.</p><a class="btn" href="./">ابدأ مجاناً</a></div><img class="cl" src="f3/c_class.webp" alt="" loading="lazy"></div>
+<footer><div class="w"><a href="https://wa.me/966564826388" target="_blank" rel="noopener">تواصل مع المطوّر على واتساب</a><br><a href="privacy.html">الخصوصية والبيانات</a><br>إعداد المعلم محمد رجب</div></footer>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/*SKYJS*/
+const ph=skyPhase(); document.getElementById("sky").innerHTML=skySVG(ph==="night"||ph==="dusk"?"day":ph); document.getElementById("sky2").innerHTML=skySVG("day");
+const st={idx:1,body:"#9a6235",acc:"none",mood:"idle",v:"p"}, bird=document.getElementById("bird"), img=document.getElementById("bimg"); let live=null;
+const apply=act=>{ if(live){ live.set({...st}); live.play(act); } else if(window.F3&&F3.isReady()) F3.want({...st},u=>img.src=u); else img.src="f3/b1-"+st.body.slice(1)+".webp"; };
+const row=(id,L,k,mk)=>{ const e=document.getElementById(id); L.forEach(x=>{ const b=document.createElement("button"); b.type="button"; mk(b,x); b.setAttribute("aria-pressed",st[k]===x[0]); b.onclick=()=>{ st[k]=x[0]; e.querySelectorAll("button").forEach(q=>q.setAttribute("aria-pressed",q===b)); apply(k==="acc"?"hop":"spin"); }; e.append(b); }); };
+row("sw",[["#9a6235","بني"],["#3d8be0","أزرق"],["#e8833a","برتقالي"],["#3fa864","أخضر"],["#7b5cd6","بنفسجي"],["#e0609a","وردي"],["#46505f","رمادي"]],"body",(b,x)=>{ b.style.background=x[0]; b.setAttribute("aria-label",x[1]); });
+row("ac",[["none","بدون"],["shemagh","شماغ"],["glasses","نظارة"],["grad","قبعة تخرج"],["pilot","طيّار"],["chef","شيف"],["astro","رائد فضاء"]],"acc",(b,x)=>{ b.textContent=x[1]; });
+addEventListener("load",()=>{ const s=document.createElement("script"); s.src="f3.js"; s.onload=async()=>{ if(await F3.init()&&F3.live()){ const c=document.createElement("canvas"); bird.append(c); live=new F3.Live(c,{...st}); live.play("wave"); } else apply(); }; document.head.append(s); });
 </script>
 </body>
 </html>

@@ -8,8 +8,9 @@ os.makedirs(SHOTS, exist_ok=True)
 class Run:
     def __init__(self):
         self.pw = sync_playwright().start()
-        self.br = self.pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        self.br = self.pw.chromium.launch(**({"executable_path":"/usr/bin/google-chrome"} if os.path.exists("/usr/bin/google-chrome") else {}), args=["--no-sandbox"]+(["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"] if os.environ.get("SAQR_GL") else []))
         self.ctx = self.br.new_context(viewport={"width": 420, "height": 860}, device_scale_factor=2, locale="ar-SA")
+        if os.environ.get("SAQR_GL"): self.ctx.add_init_script("try{localStorage.setItem('saqr.f3force','1')}catch(e){}")
         self.errors = []
     def page(self, name):
         p = self.ctx.new_page()

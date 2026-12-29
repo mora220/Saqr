@@ -1,4 +1,5 @@
 # real screenshots of صقر with demo data, for the landing page
+import os; os.environ["SAQR_GL"]="1"
 from helpers import *
 from PIL import Image
 import io, json, datetime
@@ -9,12 +10,14 @@ BANK=[{"id":"b1","title":"علوم خامس","subject":"علوم","grade":"ال�
  {"q":"الكوكب الذي له حلقات واضحة","a":"زحل","ch":["زحل","المريخ","عطارد","الزهرة"]}]}]}]}]
 NAMES=["عبدالله","محمد","فيصل","سلطان","عمر","يوسف","خالد","راكان","تركي","سعود","نواف","إبراهيم","ماجد","بدر","زياد","حمد"]
 def save(page, name, w):
-    page.evaluate(r"""(()=>{ const fix=el=>{ if(el.nodeType===3){ el.nodeValue=el.nodeValue.replace(/https?:\/\/localhost:8765\//g,'https://mora220.github.io/Saqr/'); } else el.childNodes.forEach(fix); }; fix(document.body); })()""")
+    page.evaluate("window.F3&&F3.settled()"); page.wait_for_timeout(500)
+    page.evaluate(r"""(()=>{ const fix=el=>{ if(el.nodeType===3){ el.nodeValue=el.nodeValue.replace(/https?:\/\/localhost:8765\//g,'https://saqr.mawhibax.com/'); } else el.childNodes.forEach(fix); }; fix(document.body); })()""")
     png=page.screenshot()
     im=Image.open(io.BytesIO(png)).convert("RGB"); h=round(im.height*w/im.width); im=im.resize((w,h),Image.LANCZOS)
-    im.save(f"landing/{name}.webp","WEBP",quality=82,method=6); print(name, im.size)
+    im.save(f"../src/landing/{name}.webp","WEBP",quality=82,method=6); print(name, im.size)
 r=Run()
-def ctx(w,h,dpr): return r.br.new_context(viewport={"width":w,"height":h},device_scale_factor=dpr,locale="ar-SA")
+def ctx(w,h,dpr):
+    c=r.br.new_context(viewport={"width":w,"height":h},device_scale_factor=dpr,locale="ar-SA"); c.add_init_script("try{localStorage.setItem('saqr.f3force','1')}catch(e){}"); return c
 # ---- teacher (cloud mock) ----
 D=ctx(1440,900,1.5)
 _np=D.new_page

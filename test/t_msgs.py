@@ -33,7 +33,7 @@ print("grid badge:", p.eval_on_selector_all('.newnote', 'es=>es.map(e=>e.textCon
 # teacher: student without parent -> invite sheet
 t.click('#sheet .x'); t.wait_for_timeout(400)
 t.click('#grid .card[data-id]:not([data-id="__all"]) >> nth=1'); t.wait_for_timeout(600)
-t.click('text=💬 ولي الأمر'); t.wait_for_timeout(600)
+t.click('#sheet button:has-text("ولي الأمر")'); t.wait_for_timeout(600)
 r.shot(t, "m8_invite")
 print(r.ctx.pages[0].evaluate("Object.keys(__mockDB()).filter(k=>k.startsWith('threads'))"))
 r.close()
